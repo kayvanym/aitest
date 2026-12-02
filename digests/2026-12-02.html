@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News digest 2 Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column, dated masthead with a language switch, stacked cards with a coloured category stripe. */
+:root {
+  --bg: #f3f5f8; --surface: #ffffff; --ink: #17212c; --muted: #586473; --line: #dbe1e8; --accent: #1d5bb8;
+  --cat-ai: #4a3fc4; --cat-ai-bg: #ecebfb; --cat-is: #0d7468; --cat-is-bg: #e2f3f0;
+  --cat-field: #9a5a00; --cat-field-bg: #fbf0dc; --cat-video: #b02a4c; --cat-video-bg: #fbe6ec;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-fa: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+    --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+    --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+  --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+  --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+  color-scheme: dark;
+}
+
+/* Daily colour: --h (hue) is set by the script from the digest date. */
+:root { --h: 215; --bg: hsl(var(--h) 30% 96%); --accent: hsl(var(--h) 65% 38%); --hero-a: hsl(var(--h) 70% 42%); --hero-b: hsl(calc(var(--h) + 45) 70% 55%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); } }
+:root[data-theme="dark"] { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.page { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 24px; }
+.switch { display: flex; gap: 8px; justify-content: flex-end; }
+.switch button {
+  font: 600 0.9rem var(--font-body); padding: 6px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.switch button[lang="fa"] { font-family: var(--font-fa); }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang { display: flex; flex-direction: column; gap: 40px; }
+.lang[hidden] { display: none; }
+.lang[lang="fa"] { font-family: var(--font-fa); line-height: 1.9; }
+.lang[lang="fa"] h1, .lang[lang="fa"] h2, .lang[lang="fa"] h3 { font-family: var(--font-fa); font-weight: 700; letter-spacing: 0; }
+.lang[lang="fa"] .label { text-transform: none; letter-spacing: 0; }
+header.masthead { border-bottom: 3px solid var(--ink); padding-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
+.masthead h1 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.masthead .hello { margin: 0; font-size: 1.15rem; color: var(--accent); font-weight: 600; }
+.masthead .date { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.masthead .archive { font-size: 0.9rem; }
+.overview { font-size: 1.1rem; margin: 0; }
+.note { margin: 0; color: var(--muted); font-size: 0.9rem; border-inline-start: 3px solid var(--line); padding-inline-start: 12px; }
+section { display: flex; flex-direction: column; gap: 16px; }
+section > h2 { font-family: var(--font-display); font-size: 1.45rem; margin: 0; text-wrap: balance; }
+.cards { display: flex; flex-direction: column; gap: 16px; list-style: none; margin: 0; padding: 0; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--stripe, var(--line));
+  border-radius: 8px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.card.ai { --stripe: var(--cat-ai); } .card.is { --stripe: var(--cat-is); }
+.card.field { --stripe: var(--cat-field); } .card.video { --stripe: var(--cat-video); }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.pill { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; padding: 3px 10px; border-radius: 999px; }
+.lang[lang="fa"] .pill { letter-spacing: 0; font-size: 0.8rem; }
+.pill.ai { color: var(--cat-ai); background: var(--cat-ai-bg); } .pill.is { color: var(--cat-is); background: var(--cat-is-bg); }
+.pill.field { color: var(--cat-field); background: var(--cat-field-bg); } .pill.video { color: var(--cat-video); background: var(--cat-video-bg); }
+.card h3 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.35; margin: 0; text-wrap: balance; }
+.card p { margin: 0; }
+.label { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); display: block; margin-bottom: 2px; }
+.caveat { color: var(--muted); font-size: 0.92rem; }
+.source { border-top: 1px solid var(--line); padding-top: 10px; font-size: 0.88rem; color: var(--muted); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.9rem; color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 600; }
+.watch { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.watch li { background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; padding: 14px 18px; }
+.watch strong { display: block; margin-bottom: 2px; }
+.archive-list { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 24px; }
+.archive-list h2 { font-size: 1.1rem; margin: 0; }
+.archive-list h2 .fa, .archive-list .fa { font-family: var(--font-fa); }
+.archive-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.archive-list a { display: inline-block; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; text-decoration: none; font-variant-numeric: tabular-nums; }
+.yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; }
+.yt img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.9; transition: opacity .2s; }
+.yt:hover img, .yt:focus-visible img { opacity: 1; }
+.yt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.yt .play { position: absolute; inset: 0; margin: auto; width: 68px; height: 48px; border-radius: 12px; background: rgba(204,0,0,.92); display: grid; place-items: center; }
+.yt .play::after { content: ""; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+.yt-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; display: block; }
+.hero { position: relative; height: 170px; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.quote { margin: 0; padding: 16px 20px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--accent); display: flex; flex-direction: column; gap: 6px; }
+.quote .q-label { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+.quote p { margin: 0; font-size: 1.15rem; line-height: 1.7; }
+.quote cite { font-style: normal; color: var(--muted); font-size: 0.88rem; }
+.icon-tile { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+.icon-tile svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card.ai .icon-tile { background: var(--cat-ai-bg); color: var(--cat-ai); }
+.card.is .icon-tile { background: var(--cat-is-bg); color: var(--cat-is); }
+.card.field .icon-tile { background: var(--cat-field-bg); color: var(--cat-field); }
+.poems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.poems .quote p { font-size: 1.02rem; }
+@media (max-width: 720px) { .poems { grid-template-columns: 1fr; } }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 480px) { .page { padding: 24px 16px 48px; } .card { padding: 16px; } }
+</style>
+</head>
+<body data-date="2026-12-02">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15.5 14.5h2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+</svg>
+
+<div class="page">
+
+<div class="switch" role="group" aria-label="Language">
+  <button type="button" id="btn-en" lang="en" aria-pressed="false">English</button>
+  <button type="button" id="btn-fa" lang="fa" aria-pressed="true">فارسی</button>
+</div>
+
+<div class="hero" aria-hidden="true"><canvas id="hero-art"></canvas></div>
+
+
+
+<!-- ===================== ENGLISH ===================== -->
+<div class="lang" lang="en" dir="ltr" id="content-en" hidden>
+
+<header class="masthead">
+  <p class="hello">Hello Kayvan,</p>
+  <h1>News digest</h1>
+  <div class="date">Wednesday 2 December 2026</div>
+  <a class="archive" href="../index.html#archive">All digests</a>
+</header>
+
+<section>
+  <h2>Poems of the day</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">Khayyam</span>
+      <p>The secrets of eternity: neither you know them nor I;<br>this riddle neither you can read nor I.<br>Behind the curtain there is talk of you and me;<br>when the curtain falls, neither you remain nor I.</p>
+      <cite>Omar Khayyam, Rubaiyat (11th–12th century) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Saadi</span>
+      <p>Cloud and wind, moon, sun and sky are all at work,<br>so that you may earn your bread and not eat it carelessly.</p>
+      <cite>Saadi, Golestan, preface (1258) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Rumi</span>
+      <p>Whoever is kept far from their own source<br>searches again for the day of reunion.</p>
+      <cite>Rumi, Masnavi, book 1 (13th century) · our own translation</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Overview</h2>
+  <p class="overview">The rumour from yesterday turned into research: Anthropic published four papers showing that its unreleased models found a new, purely theoretical quantum attack on the mathematics behind the main post-quantum encryption standards; outside experts say nothing needs to change today. AWS used its re:Invent keynote to sell governance for AI agents and released Ergo, a large open-weight model. For information science, Google now lets people keep their search history without letting it train AI, and Google DeepMind released agents that extract data from papers and check citations. In law, the EU made Meta's promises under the Digital Services Act binding, and the US Congress sent a permitting bill that makes data centres pay for grid upgrades to the President.</p>
+  <p class="note">Several original pages (CNBC, The New Stack, Politico, NPR) blocked our reader today; where we rely on other reports, the card says so.</p>
+</section>
+
+<section>
+  <h2>News</h2>
+  <ol class="cards">
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">01</span><span class="pill ai">Artificial intelligence · security · research</span></div>
+      <h3>Anthropic's AI found a theoretical quantum attack on post-quantum encryption maths, but experts say there is no practical threat</h3>
+      <p><span class="label">What happened</span>Anthropic released four papers, with proofs checked in the Lean proof system, describing a quantum algorithm that attacks certain structured lattice problems, the maths under the NIST standards ML-KEM and ML-DSA. The results were found with unreleased Claude models and shared with cryptographers and the US government first. The independent Cryptography Incident Review Group says the attack is "galactic": against the standards as deployed it is far slower than known attacks, it does not touch RSA or elliptic curves, and it found no new classical attack.</p>
+      <p><span class="label">Why it matters</span>It is one of the first times an AI system has produced a serious result in cryptanalysis; the advice for organisations is unchanged: keep moving to post-quantum and hybrid encryption, and keep systems "crypto-agile" so algorithms can be swapped later.</p>
+      <p class="caveat">Note: some cryptographers criticised the slow, private roll-out, which let false rumours about RSA being broken spread for days. Anthropic says the work lowers its long-term confidence in structured lattices.</p>
+      <p class="source">Source: <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">CIRG initial assessment</a> · 30 Nov 2026; <a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener">Anthropic papers and Lean proofs (GitHub)</a>; <a href="https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc" target="_blank" rel="noopener">Al Jazeera</a> · 1 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><span class="num">02</span><span class="pill is">Information systems · governance · cloud</span></div>
+      <h3>AWS keynote: identities, budgets and checkable rules for AI agents</h3>
+      <p><span class="label">What happened</span>CEO Matt Garman called AI agents "an important new customer". AWS announced IAM for agents (preview), which gives each agent its own traceable identity; Greenlight (preview), which turns plain-language company rules into rules checked by automated reasoning outside the agent; and AWS Context (generally available), a shared graph of business definitions that agents can use. Bedrock Gateway sets dollar budgets per user or role, and OpenAI's GPT-6 Cyber is now on Bedrock as part of a wider OpenAI–AWS security deal.</p>
+      <p><span class="label">Why it matters</span>These are classic information-systems ideas (identity, access control, shared vocabularies, audit trails) applied to software agents; they show what "agent governance" will look like inside organisations.</p>
+      <p class="caveat">Note: most features are previews, and Greenlight has no date, regions or price yet. Performance and savings figures come from AWS.</p>
+      <p class="source">Source: <a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" target="_blank" rel="noopener">About Amazon</a> · 1 Dec 2026, and <a href="https://siliconangle.com/2026/12/01/agents-at-the-center-aws-unveils-technology-structure-for-supporting-its-growing-autonomous-customers/" target="_blank" rel="noopener">SiliconANGLE</a> · 1 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">03</span><span class="pill ai">Artificial intelligence · new model · open weights</span></div>
+      <h3>Amazon releases Ergo, a 1.1-trillion-parameter open-weight model for coding agents</h3>
+      <p><span class="label">What happened</span>Amazon's first open-weight model is a mixture-of-experts model with 1.1 trillion parameters, of which 55 billion are used per token. The weights are on Hugging Face, and on Bedrock it costs $1 per million input tokens and $3 per million output tokens. Amazon says it is the best US open-weight model on seven coding benchmarks and positions it against Chinese open models such as Kimi.</p>
+      <p><span class="label">Why it matters</span>A strong open-weight model from a US company gives universities and public bodies another option they can run and study on their own hardware.</p>
+      <p class="caveat">Note: all benchmark results come from Amazon and have not been checked independently. Our reader could not open CNBC's report; details come from Amazon and from a comparison of several outlets.</p>
+      <p class="source">Source: <a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" target="_blank" rel="noopener">About Amazon</a> · 1 Dec 2026, and <a href="https://newscord.org/article/amazon-unveils-ergo-open-weight-ai-model-for-agentic-coding-at-aws-reinvent-las--Story_20261202_Amazonentersopenweig349d4ca6" target="_blank" rel="noopener">NewsCord (comparison of 14 outlets)</a> · 2 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">04</span><span class="pill is">Information science · privacy</span></div>
+      <h3>Google lets people keep their search history without letting it train AI</h3>
+      <p><span class="label">What happened</span>Earlier this year Google began using activity in Search, Maps, Shopping, News, Translate and other services to train generative AI, and the only way out was to turn off search history completely. After criticism from groups such as the EFF and the Consumer Federation of America, Google is adding a separate setting that stops future Search activity from being used for AI training. It will roll out worldwide over the coming months.</p>
+      <p><span class="label">Why it matters</span>Separating "keep my data for me" from "use my data to train models" is a basic principle of purpose limitation; it is a good teaching example of consent design.</p>
+      <p class="caveat">Note: the setting covers future activity only; it is not clear whether data already used can be removed from training.</p>
+      <p class="source">Source: <a href="https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/" target="_blank" rel="noopener">TechCrunch</a> · 30 Nov 2026, and <a href="https://support.google.com/websearch/answer/17024959" target="_blank" rel="noopener">Google Search Help</a></p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">05</span><span class="pill is">Information science · scholarly communication</span></div>
+      <h3>Google DeepMind releases AI agents that extract data from papers and check citations</h3>
+      <p><span class="label">What happened</span>A new Scientific Literature plugin for Google Antigravity adds a Dataset Curator, which pulls data from PDFs, figures and supplements and links every value to its place in the paper, and a Citation Checker, which checks references against CrossRef and OpenAlex and tests whether each source really supports the claim. DeepMind reports an F1 score of 0.65 for data extraction and 90% precision but 70% recall for finding bad references.</p>
+      <p><span class="label">Why it matters</span>Citation checking and data curation are core library and research-integrity tasks; the published error rates show these agents need human review, and that is useful material for teaching.</p>
+      <p class="caveat">Note: the reference test used only 17 papers, and the tools cannot read paywalled articles.</p>
+      <p class="source">Source: <a href="https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/" target="_blank" rel="noopener">Google DeepMind</a> · 1 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">06</span><span class="pill field">Field-wide · law · platforms</span></div>
+      <h3>EU makes Meta's promises under the Digital Services Act legally binding</h3>
+      <p><span class="label">What happened</span>The European Commission accepted Meta's commitments to make it easier for EU users of Facebook and Instagram to report illegal content and to appeal moderation decisions, and made them binding. Meta has four months to put them in place. This answers the Commission's preliminary findings from October 2025 and lets Meta avoid a possible fine on this point.</p>
+      <p><span class="label">Why it matters</span>It shows how the DSA is enforced in practice: through design changes to reporting and appeal flows, which is directly a UX and information-governance issue.</p>
+      <p class="caveat">Note: the Commission's page does not say which other parts of its investigations into Meta remain open.</p>
+      <p class="source">Source: <a href="https://digital-strategy.ec.europa.eu/en/news/commission-accepts-metas-commitments-under-dsa-simplify-reporting-illegal-content-and-challenging" target="_blank" rel="noopener">European Commission</a> · 30 Nov 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">07</span><span class="pill field">Field-wide · data centres · law</span></div>
+      <h3>US Congress passes permitting bill that makes data centres pay for grid upgrades</h3>
+      <p><span class="label">What happened</span>The House passed the Bipartisan American Affordability and Jobs Act 249–176 on 1 December, after the Senate, so it now goes to President Trump, who supports it. It speeds up permits for energy projects and power lines and shortens the time for court challenges; independent analyses say data centres would pay about $55 billion toward transmission over ten years.</p>
+      <p><span class="label">Why it matters</span>The cost and speed of building AI data centres in the US will shape cloud prices and where computing for research is available.</p>
+      <p class="caveat">Note: most House Democrats, environmental groups and tribal groups opposed the bill. The savings figures are estimates.</p>
+      <p class="source">Source: <a href="https://www.deseret.com/politics/2026/12/01/house-passes-major-permitting-reform-bill/" target="_blank" rel="noopener">Deseret News</a> · 1 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><span class="num">08</span><span class="pill ai">Artificial intelligence · tools · UX</span></div>
+      <h3>Claude now has its own Apple Watch app for voice conversations</h3>
+      <p><span class="label">What happened</span>Anthropic released a Claude app for Apple Watch on all plans, including the free plan. Users talk to Claude by voice; the screen shows whether it is listening, thinking or speaking, and it can use reminders, location and calendar if allowed. It needs watchOS 26 and a paired iPhone with the latest Claude app.</p>
+      <p><span class="label">Why it matters</span>Voice-only assistants on small screens raise new design and privacy questions, for example how users see sources and control what personal data the assistant may read.</p>
+      <p class="source">Source: <a href="https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/" target="_blank" rel="noopener">TechCrunch</a> · 1 Dec 2026</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>Worth watching</h2>
+  <ul class="watch">
+    <li><strong>Jensen Huang testifies in public on Thursday</strong>Huang gave a closed-door interview under oath to two House committees on 1 December; Nvidia's general counsel follows today, and Huang appears before the Senate Banking Committee on 3 December. Export controls on chips to China are expected to be the main topic. <a href="https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-congress-senate-leadership-elections/" target="_blank" rel="noopener">CBS News</a> · 1 Dec 2026</li>
+    <li><strong>Questions about OpenAI's finances</strong>Reports citing the Financial Times and The Information say OpenAI is struggling to close a $20 billion funding round and may burn about $45 billion in cash this year; OpenAI has not confirmed this. <a href="https://www.aiaffairs.com/markets/openai-20-billion-funding-round-investor-concerns/" target="_blank" rel="noopener">AI Affairs</a> · 2 Dec 2026</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Top 3 videos</h2>
+  <p class="note">YouTube blocked view counts today, so all three are "not confirmed". We found no recent video on these subjects from a university or official Anthropic channel, so these come from independent creators.</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
+      <h3>Claude's 7 New Features Explained (And Why You Should Care)</h3>
+      <div class="facts"><span><b>Channel:</b> Eric Tech</span><span><b>Published:</b> 23 Nov 2026</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>A software engineer goes through seven Claude features released within five days, including Meetings, Whiteboards, Sheets, Data, interactive connectors and Claude Code themes. For each one he shows what it can do and where it still falls short compared with paid apps.</p>
+      <p><span class="label">Why it is worth watching</span>A quick and critical overview of the newest things you can do in the Claude app, not just praise.</p>
+      <button type="button" class="yt" data-id="o6gKpAdho6g" aria-label="Play video"><img src="https://i.ytimg.com/vi/o6gKpAdho6g/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=o6gKpAdho6g" target="_blank" rel="noopener">Watch on YouTube</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">Editing video with Claude</span></div>
+      <h3>How to Edit Videos With Claude, Step-by-Step Tutorial.</h3>
+      <div class="facts"><span><b>Channel:</b> Enkay Studio</span><span><b>Published:</b> 16 Oct 2026</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>The tutorial edits a real video with Claude Code and Remotion, from installing Remotion and preparing footage to giving Claude editing instructions. It then reviews and corrects Claude's first draft, compares it with the original and renders the final video.</p>
+      <p><span class="label">Why it is worth watching</span>It shows the whole loop honestly, including the corrections a first AI edit still needs.</p>
+      <button type="button" class="yt" data-id="tgIASFjupN8" aria-label="Play video"><img src="https://i.ytimg.com/vi/tgIASFjupN8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=tgIASFjupN8" target="_blank" rel="noopener">Watch on YouTube</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">Creating AI agents with Claude</span></div>
+      <h3>Build your FIRST AI Agent with Claude (in 5 mins)</h3>
+      <div class="facts"><span><b>Channel:</b> Jay E | RoboNuggets</span><span><b>Published:</b> 25 Nov 2026</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>A short beginner walkthrough: what an agent is, setting up Claude Code, choosing a model, adding memory and building a simple to-do agent. It then controls the agent from a phone, schedules it as a routine and turns it into a reusable skill.</p>
+      <p><span class="label">Why it is worth watching</span>It covers the full path from first agent to scheduled, reusable skill in a few minutes, which suits students new to agents.</p>
+      <button type="button" class="yt" data-id="7cX9Jqgi7_I" aria-label="Play video"><img src="https://i.ytimg.com/vi/7cX9Jqgi7_I/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=7cX9Jqgi7_I" target="_blank" rel="noopener">Watch on YouTube</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>Collected by web search on 2 December 2026. Summaries are written in the agent's own words; follow the links for the full reports.</footer>
+</div>
+
+
+<!-- ===================== FARSI ===================== -->
+<div class="lang" lang="fa" dir="rtl" id="content-fa">
+
+<header class="masthead">
+  <p class="hello">سلام کیوان،</p>
+  <h1>خلاصهٔ اخبار</h1>
+  <div class="date">چهارشنبه ۲ دسامبر ۲۰۲۶</div>
+  <a class="archive" href="../index.html#archive">همهٔ خلاصه‌ها</a>
+</header>
+
+<section>
+  <h2>شعرهای روز</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">خیام</span>
+      <p>اسرار ازل را نه تو دانی و نه من<br>وین حرف معما نه تو خوانی و نه من<br>هست از پس پرده گفتگوی من و تو<br>چون پرده برافتد نه تو مانی و نه من</p>
+      <cite>عمر خیام، رباعیات (سدهٔ یازدهم و دوازدهم میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">سعدی</span>
+      <p>ابر و باد و مه و خورشید و فلک در کارند<br>تا تو نانی به کف آری و به غفلت نخوری</p>
+      <cite>سعدی، گلستان، دیباچه (۱۲۵۸ میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">مولوی</span>
+      <p>هر کسی کو دور ماند از اصل خویش<br>باز جوید روزگار وصل خویش</p>
+      <cite>مولوی، مثنوی معنوی، دفتر اول (سدهٔ سیزدهم میلادی)</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>نگاه کلی</h2>
+  <p class="overview">شایعهٔ دیروز به پژوهش تبدیل شد: Anthropic چهار مقاله منتشر کرد که نشان می‌دهد مدل‌های منتشرنشده‌اش یک حملهٔ کوانتومی تازه و کاملاً نظری به ریاضیات پشت استانداردهای اصلی رمزنگاری پساکوانتومی پیدا کرده‌اند؛ کارشناسان مستقل می‌گویند امروز لازم نیست چیزی تغییر کند. AWS در سخنرانی اصلی re:Invent بر حکمرانی عامل‌های هوش مصنوعی تأکید کرد و Ergo، یک مدل بزرگ با وزن‌های باز، را عرضه کرد. در علم اطلاعات: Google اکنون اجازه می‌دهد سابقهٔ جست‌وجو را نگه دارید بی‌آنکه برای آموزش هوش مصنوعی استفاده شود، و Google DeepMind عامل‌هایی منتشر کرد که از مقاله‌ها داده استخراج می‌کنند و ارجاع‌ها را بررسی می‌کنند. در حوزهٔ قانون، اتحادیهٔ اروپا تعهدهای Meta زیر Digital Services Act را الزام‌آور کرد و کنگرهٔ آمریکا لایحه‌ای را که مراکز داده را به پرداخت هزینهٔ تقویت شبکهٔ برق وامی‌دارد برای امضا نزد رئیس‌جمهور فرستاد.</p>
+  <p class="note">چند صفحهٔ اصلی (CNBC، The New Stack، Politico، NPR) امروز به ابزار خواندن ما دسترسی ندادند؛ هر جا به گزارش‌های دیگر تکیه کرده‌ایم، در کارت گفته شده است.</p>
+</section>
+
+<section>
+  <h2>اخبار</h2>
+  <ol class="cards">
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۱</span><span class="pill ai">هوش مصنوعی · امنیت · پژوهش</span></div>
+      <h3>هوش مصنوعی Anthropic یک حملهٔ کوانتومی نظری به ریاضیات رمزنگاری پساکوانتومی یافت، اما کارشناسان می‌گویند تهدید عملی در کار نیست</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Anthropic چهار مقاله، همراه با اثبات‌هایی که در سامانهٔ اثبات Lean بررسی شده‌اند، منتشر کرد که یک الگوریتم کوانتومی برای حمله به برخی مسئله‌های مشبکه‌ای ساختاریافته را شرح می‌دهد؛ همان ریاضیاتی که زیربنای استانداردهای NIST یعنی ML-KEM و ML-DSA است. این نتایج با مدل‌های منتشرنشدهٔ Claude به دست آمده و پیش از انتشار با رمزنگاران و دولت آمریکا در میان گذاشته شده بود. گروه مستقل Cryptography Incident Review Group می‌گوید این حمله «کهکشانی» است: در برابر استانداردها به شکلی که به کار می‌روند بسیار کندتر از حمله‌های شناخته‌شده است، به RSA و منحنی‌های بیضوی کاری ندارد و هیچ حملهٔ کلاسیک تازه‌ای پیدا نکرده است.</p>
+      <p><span class="label">چرا مهم است</span>این از نخستین بارهایی است که یک سامانهٔ هوش مصنوعی نتیجه‌ای جدی در رمزشکنی به دست می‌آورد؛ توصیه به سازمان‌ها تغییری نکرده است: مهاجرت به رمزنگاری پساکوانتومی و ترکیبی را ادامه دهید و سامانه‌ها را «چابک در رمزنگاری» نگه دارید تا بتوان الگوریتم‌ها را بعداً عوض کرد.</p>
+      <p class="caveat">توجه: برخی رمزنگاران از روند کند و پنهانی انتشار انتقاد کردند که باعث شد شایعه‌های نادرست دربارهٔ شکسته شدن RSA چند روز پخش شود. Anthropic می‌گوید این کار اطمینان بلندمدت آن را به مشبکه‌های ساختاریافته کم کرده است.</p>
+      <p class="source">منبع: <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">ارزیابی اولیهٔ CIRG</a> · ۳۰ نوامبر ۲۰۲۶؛ <a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener">مقاله‌ها و اثبات‌های Lean شرکت Anthropic (GitHub)</a>؛ <a href="https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc" target="_blank" rel="noopener">Al Jazeera</a> · ۱ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><span class="num">۰۲</span><span class="pill is">سامانه‌های اطلاعاتی · حکمرانی · رایانش ابری</span></div>
+      <h3>سخنرانی اصلی AWS: هویت، بودجه و قواعد قابل‌بررسی برای عامل‌های هوش مصنوعی</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Matt Garman، مدیرعامل، عامل‌های هوش مصنوعی را «مشتری تازه و مهم» نامید. AWS از IAM for agents (پیش‌نمایش) رونمایی کرد که به هر عامل هویتی جداگانه و قابل‌ردیابی می‌دهد؛ از Greenlight (پیش‌نمایش) که قواعد شرکت را از زبان ساده به قواعدی تبدیل می‌کند که با استدلال خودکار و بیرون از عامل بررسی می‌شوند؛ و از AWS Context (در دسترس عمومی)، یک گراف مشترک از تعریف‌های کسب‌وکار که عامل‌ها می‌توانند از آن استفاده کنند. Bedrock Gateway برای هر کاربر یا نقش سقف بودجهٔ دلاری تعیین می‌کند، و مدل GPT-6 Cyber شرکت OpenAI اکنون در Bedrock هست، به‌عنوان بخشی از همکاری امنیتی گسترده‌تر OpenAI و AWS.</p>
+      <p><span class="label">چرا مهم است</span>این‌ها ایده‌های کلاسیک سامانه‌های اطلاعاتی (هویت، کنترل دسترسی، واژگان مشترک، ردپای حسابرسی) هستند که برای عامل‌های نرم‌افزاری به کار رفته‌اند؛ نشان می‌دهند «حکمرانی عامل‌ها» در سازمان‌ها چه شکلی خواهد داشت.</p>
+      <p class="caveat">توجه: بیشتر این قابلیت‌ها در مرحلهٔ پیش‌نمایش‌اند و برای Greenlight هنوز تاریخ، منطقه یا قیمتی اعلام نشده است. اعداد کارایی و صرفه‌جویی را خود AWS داده است.</p>
+      <p class="source">منبع: <a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" target="_blank" rel="noopener">About Amazon</a> · ۱ دسامبر ۲۰۲۶، و <a href="https://siliconangle.com/2026/12/01/agents-at-the-center-aws-unveils-technology-structure-for-supporting-its-growing-autonomous-customers/" target="_blank" rel="noopener">SiliconANGLE</a> · ۱ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">۰۳</span><span class="pill ai">هوش مصنوعی · مدل تازه · وزن‌های باز</span></div>
+      <h3>Amazon مدل Ergo را با ۱٫۱ تریلیون پارامتر و وزن‌های باز برای عامل‌های برنامه‌نویس عرضه کرد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>نخستین مدل با وزن‌های باز Amazon یک مدل mixture-of-experts با ۱٫۱ تریلیون پارامتر است که برای هر توکن ۵۵ میلیارد پارامتر را به کار می‌گیرد. وزن‌ها روی Hugging Face منتشر شده و استفاده از آن در Bedrock برای هر میلیون توکن ورودی ۱ دلار و برای هر میلیون توکن خروجی ۳ دلار هزینه دارد. Amazon می‌گوید در هفت معیار برنامه‌نویسی بهترین مدل باز آمریکایی است و آن را در برابر مدل‌های باز چینی مانند Kimi قرار می‌دهد.</p>
+      <p><span class="label">چرا مهم است</span>یک مدل باز قوی از یک شرکت آمریکایی گزینهٔ دیگری به دانشگاه‌ها و نهادهای عمومی می‌دهد که می‌توانند آن را روی سخت‌افزار خود اجرا و بررسی کنند.</p>
+      <p class="caveat">توجه: همهٔ نتایج معیارها را خود Amazon داده و به‌طور مستقل بررسی نشده‌اند. ابزار خواندن ما نتوانست گزارش CNBC را باز کند؛ جزئیات از Amazon و از مقایسهٔ چند رسانه آمده است.</p>
+      <p class="source">منبع: <a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" target="_blank" rel="noopener">About Amazon</a> · ۱ دسامبر ۲۰۲۶، و <a href="https://newscord.org/article/amazon-unveils-ergo-open-weight-ai-model-for-agentic-coding-at-aws-reinvent-las--Story_20261202_Amazonentersopenweig349d4ca6" target="_blank" rel="noopener">NewsCord (مقایسهٔ ۱۴ رسانه)</a> · ۲ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">۰۴</span><span class="pill is">علم اطلاعات · حریم خصوصی</span></div>
+      <h3>Google اجازه می‌دهد سابقهٔ جست‌وجو را نگه دارید بی‌آنکه برای آموزش هوش مصنوعی به کار رود</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Google از اوایل امسال فعالیت کاربران در Search، Maps، Shopping، News، Translate و سرویس‌های دیگر را برای آموزش هوش مصنوعی مولد به کار می‌برد و تنها راه خروج، خاموش کردن کامل سابقهٔ جست‌وجو بود. پس از انتقاد گروه‌هایی مانند EFF و Consumer Federation of America، شرکت Google تنظیمی جداگانه اضافه می‌کند که جلوی استفاده از فعالیت‌های آیندهٔ Search برای آموزش هوش مصنوعی را می‌گیرد. این تنظیم طی چند ماه آینده در سراسر جهان عرضه می‌شود.</p>
+      <p><span class="label">چرا مهم است</span>جدا کردن «داده‌ام را برای خودم نگه دار» از «با داده‌ام مدل آموزش بده» اصل پایه‌ای محدودیت هدف است؛ نمونهٔ خوبی برای آموزش طراحی رضایت است.</p>
+      <p class="caveat">توجه: این تنظیم فقط فعالیت‌های آینده را پوشش می‌دهد؛ روشن نیست داده‌هایی که پیش‌تر استفاده شده‌اند را می‌توان از آموزش کنار گذاشت یا نه.</p>
+      <p class="source">منبع: <a href="https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/" target="_blank" rel="noopener">TechCrunch</a> · ۳۰ نوامبر ۲۰۲۶، و <a href="https://support.google.com/websearch/answer/17024959" target="_blank" rel="noopener">راهنمای Google Search</a></p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">۰۵</span><span class="pill is">علم اطلاعات · ارتباطات علمی</span></div>
+      <h3>Google DeepMind عامل‌هایی منتشر کرد که از مقاله‌ها داده استخراج و ارجاع‌ها را بررسی می‌کنند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>افزونهٔ تازهٔ Scientific Literature برای Google Antigravity یک Dataset Curator دارد که داده‌ها را از PDF، شکل‌ها و فایل‌های پیوست بیرون می‌کشد و هر مقدار را به جای آن در مقاله پیوند می‌دهد، و یک Citation Checker که منابع را با CrossRef و OpenAlex مقایسه می‌کند و می‌سنجد که آیا هر منبع واقعاً ادعای نسبت‌داده‌شده را پشتیبانی می‌کند یا نه. DeepMind امتیاز F1 برابر ۰٫۶۵ برای استخراج داده و دقت ۹۰٪ اما بازیابی ۷۰٪ برای یافتن ارجاع‌های نادرست گزارش می‌کند.</p>
+      <p><span class="label">چرا مهم است</span>بررسی ارجاع و گردآوری داده از کارهای اصلی کتابخانه‌ها و سلامت پژوهش است؛ نرخ‌های خطای منتشرشده نشان می‌دهد این عامل‌ها به بازبینی انسانی نیاز دارند، و این برای آموزش مطلب مفیدی است.</p>
+      <p class="caveat">توجه: آزمون ارجاع‌ها فقط روی ۱۷ مقاله انجام شده و این ابزارها نمی‌توانند مقاله‌های پولی را بخوانند.</p>
+      <p class="source">منبع: <a href="https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/" target="_blank" rel="noopener">Google DeepMind</a> · ۱ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۶</span><span class="pill field">کل حوزه · قانون · پلتفرم‌ها</span></div>
+      <h3>اتحادیهٔ اروپا تعهدهای Meta زیر Digital Services Act را از نظر قانونی الزام‌آور کرد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>کمیسیون اروپا تعهدهای Meta را پذیرفت که گزارش محتوای غیرقانونی و اعتراض به تصمیم‌های نظارت بر محتوا را برای کاربران اروپایی Facebook و Instagram آسان‌تر کند، و آن‌ها را الزام‌آور کرد. Meta چهار ماه فرصت دارد آن‌ها را اجرا کند. این پاسخی به یافته‌های مقدماتی کمیسیون در اکتبر ۲۰۲۵ است و Meta را در این بخش از جریمهٔ احتمالی نجات می‌دهد.</p>
+      <p><span class="label">چرا مهم است</span>نشان می‌دهد DSA در عمل چگونه اجرا می‌شود: با تغییر طراحی مسیرهای گزارش و اعتراض، که مستقیماً موضوعی در تجربهٔ کاربری و حکمرانی اطلاعات است.</p>
+      <p class="caveat">توجه: صفحهٔ کمیسیون نمی‌گوید کدام بخش‌های دیگر تحقیقاتش دربارهٔ Meta هنوز باز است.</p>
+      <p class="source">منبع: <a href="https://digital-strategy.ec.europa.eu/en/news/commission-accepts-metas-commitments-under-dsa-simplify-reporting-illegal-content-and-challenging" target="_blank" rel="noopener">کمیسیون اروپا</a> · ۳۰ نوامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">۰۷</span><span class="pill field">کل حوزه · مراکز داده · قانون</span></div>
+      <h3>کنگرهٔ آمریکا لایحهٔ صدور مجوزی را تصویب کرد که مراکز داده را به پرداخت هزینهٔ تقویت شبکهٔ برق وامی‌دارد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>مجلس نمایندگان در ۱ دسامبر قانون Bipartisan American Affordability and Jobs Act را با ۲۴۹ رأی موافق در برابر ۱۷۶ رأی مخالف، پس از سنا، تصویب کرد؛ بنابراین برای امضا نزد Trump می‌رود که از آن حمایت می‌کند. این قانون صدور مجوز برای پروژه‌های انرژی و خطوط انتقال برق را سریع‌تر و مهلت شکایت در دادگاه را کوتاه‌تر می‌کند؛ بر پایهٔ تحلیل‌های مستقل، مراکز داده در ده سال حدود ۵۵ میلیارد دلار برای خطوط انتقال خواهند پرداخت.</p>
+      <p><span class="label">چرا مهم است</span>هزینه و سرعت ساخت مراکز دادهٔ هوش مصنوعی در آمریکا بر قیمت رایانش ابری و جاهایی که توان محاسباتی برای پژوهش در دسترس است اثر می‌گذارد.</p>
+      <p class="caveat">توجه: بیشتر نمایندگان دموکرات، گروه‌های محیط‌زیستی و گروه‌های بومی با این لایحه مخالف بودند. اعداد صرفه‌جویی برآوردی‌اند.</p>
+      <p class="source">منبع: <a href="https://www.deseret.com/politics/2026/12/01/house-passes-major-permitting-reform-bill/" target="_blank" rel="noopener">Deseret News</a> · ۱ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><span class="num">۰۸</span><span class="pill ai">هوش مصنوعی · ابزارها · تجربهٔ کاربری</span></div>
+      <h3>Claude اکنون برنامهٔ ویژهٔ Apple Watch برای گفت‌وگوی صوتی دارد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Anthropic برنامهٔ Claude را برای Apple Watch در همهٔ طرح‌ها، از جمله طرح رایگان، منتشر کرد. کاربران با صدا با Claude حرف می‌زنند؛ صفحه نشان می‌دهد در حال گوش دادن، فکر کردن یا صحبت کردن است، و در صورت اجازه می‌تواند از یادآورها، مکان و تقویم استفاده کند. این برنامه به watchOS 26 و یک iPhone جفت‌شده با آخرین نسخهٔ برنامهٔ Claude نیاز دارد.</p>
+      <p><span class="label">چرا مهم است</span>دستیارهای فقط‌صوتی روی صفحه‌های کوچک پرسش‌های تازه‌ای در طراحی و حریم خصوصی پیش می‌کشند، مثلاً اینکه کاربر چگونه منابع را ببیند و کنترل کند دستیار به کدام دادهٔ شخصی دسترسی دارد.</p>
+      <p class="source">منبع: <a href="https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/" target="_blank" rel="noopener">TechCrunch</a> · ۱ دسامبر ۲۰۲۶</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>ارزش دنبال کردن</h2>
+  <ul class="watch">
+    <li><strong>Jensen Huang پنجشنبه به‌طور علنی شهادت می‌دهد</strong>Huang در ۱ دسامبر در جلسه‌ای غیرعلنی و زیر سوگند به پرسش‌های دو کمیتهٔ مجلس نمایندگان پاسخ داد؛ امروز مشاور حقوقی ارشد Nvidia و در ۳ دسامبر خود Huang در کمیتهٔ بانکداری سنا حاضر می‌شوند. انتظار می‌رود کنترل صادرات تراشه به چین موضوع اصلی باشد. <a href="https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-congress-senate-leadership-elections/" target="_blank" rel="noopener">CBS News</a> · ۱ دسامبر ۲۰۲۶</li>
+    <li><strong>پرسش‌هایی دربارهٔ وضع مالی OpenAI</strong>گزارش‌هایی به نقل از Financial Times و The Information می‌گویند OpenAI در بستن یک دور سرمایه‌گذاری ۲۰ میلیارد دلاری با دشواری روبه‌روست و ممکن است امسال حدود ۴۵ میلیارد دلار نقدینگی مصرف کند؛ OpenAI این را تأیید نکرده است. <a href="https://www.aiaffairs.com/markets/openai-20-billion-funding-round-investor-concerns/" target="_blank" rel="noopener">AI Affairs</a> · ۲ دسامبر ۲۰۲۶</li>
+  </ul>
+</section>
+
+<section>
+  <h2>سه ویدیوی برتر</h2>
+  <p class="note">امروز YouTube تعداد بازدیدها را نشان نداد، پس بازدید هر سه ویدیو «تأیید نشده» است. ویدیوی تازه‌ای در این موضوع‌ها از دانشگاه‌ها یا کانال رسمی Anthropic پیدا نکردیم، پس این سه از سازندگان مستقل‌اند.</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
+      <h3>Claude's 7 New Features Explained (And Why You Should Care)</h3>
+      <div class="facts"><span><b>کانال:</b> Eric Tech</span><span><b>تاریخ انتشار:</b> ۲۳ نوامبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>یک مهندس نرم‌افزار هفت قابلیت Claude را که در پنج روز منتشر شدند مرور می‌کند، از جمله Meetings، Whiteboards، Sheets، Data، connectorهای تعاملی و تم‌های Claude Code. برای هر کدام نشان می‌دهد چه کاری می‌کند و در مقایسه با برنامه‌های پولی هنوز کجا کم می‌آورد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>مروری سریع و نقادانه بر تازه‌ترین کارهایی که در برنامهٔ Claude می‌شود کرد، نه فقط تعریف و تمجید.</p>
+      <button type="button" class="yt" data-id="o6gKpAdho6g" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/o6gKpAdho6g/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=o6gKpAdho6g" target="_blank" rel="noopener">تماشا در YouTube</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">ویرایش ویدیو با Claude</span></div>
+      <h3>How to Edit Videos With Claude, Step-by-Step Tutorial.</h3>
+      <div class="facts"><span><b>کانال:</b> Enkay Studio</span><span><b>تاریخ انتشار:</b> ۱۶ اکتبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>این آموزش یک ویدیوی واقعی را با Claude Code و Remotion تدوین می‌کند، از نصب Remotion و آماده کردن فیلم‌ها تا دادن دستورهای تدوین به Claude. سپس پیش‌نویس اول Claude را بازبینی و اصلاح می‌کند، آن را با نسخهٔ اصلی مقایسه می‌کند و ویدیوی نهایی را خروجی می‌گیرد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>کل چرخه را صادقانه نشان می‌دهد، از جمله اصلاح‌هایی که اولین تدوین هوش مصنوعی هنوز لازم دارد.</p>
+      <button type="button" class="yt" data-id="tgIASFjupN8" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/tgIASFjupN8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=tgIASFjupN8" target="_blank" rel="noopener">تماشا در YouTube</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">ساخت عامل‌های هوش مصنوعی با Claude</span></div>
+      <h3>Build your FIRST AI Agent with Claude (in 5 mins)</h3>
+      <div class="facts"><span><b>کانال:</b> Jay E | RoboNuggets</span><span><b>تاریخ انتشار:</b> ۲۵ نوامبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>یک راهنمای کوتاه برای مبتدیان: عامل چیست، راه‌اندازی Claude Code، انتخاب مدل، افزودن حافظه و ساخت یک عامل سادهٔ فهرست کارها. سپس عامل را از گوشی فرمان می‌دهد، آن را به‌صورت یک روال زمان‌بندی‌شده اجرا می‌کند و به یک مهارت (skill) قابل استفادهٔ دوباره تبدیل می‌کند.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>در چند دقیقه کل مسیر از اولین عامل تا یک مهارت زمان‌بندی‌شده و قابل استفادهٔ دوباره را نشان می‌دهد و برای دانشجویانی که تازه با عامل‌ها آشنا می‌شوند مناسب است.</p>
+      <button type="button" class="yt" data-id="7cX9Jqgi7_I" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/7cX9Jqgi7_I/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=7cX9Jqgi7_I" target="_blank" rel="noopener">تماشا در YouTube</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>گردآوری‌شده با جست‌وجوی وب در ۲ دسامبر ۲۰۲۶. خلاصه‌ها با کلمات خود عامل نوشته شده‌اند؛ برای گزارش کامل روی پیوندها کلیک کنید.</footer>
+</div>
+
+
+
+
+
+</div>
+<script>
+(function () {
+  var en = document.getElementById("content-en");
+  var fa = document.getElementById("content-fa");
+  var bEn = document.getElementById("btn-en");
+  var bFa = document.getElementById("btn-fa");
+  function show(lang) {
+    var isFa = lang === "fa";
+    en.hidden = isFa;
+    fa.hidden = !isFa;
+    bEn.setAttribute("aria-pressed", String(!isFa));
+    bFa.setAttribute("aria-pressed", String(isFa));
+    document.documentElement.lang = isFa ? "fa" : "en";
+    try { localStorage.setItem("digest-lang", lang); } catch (e) {}
+  }
+  bEn.addEventListener("click", function () { show("en"); });
+  bFa.addEventListener("click", function () { show("fa"); });
+  var saved = null;
+  try { saved = localStorage.getItem("digest-lang"); } catch (e) {}
+  show(saved === "en" ? "en" : "fa");
+})();
+
+(function () {
+  document.querySelectorAll("button.yt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.className = "yt-frame";
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+      f.title = b.getAttribute("aria-label");
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+})();
+
+(function () {
+  var hues = [215, 160, 280, 25, 340, 195, 95];
+  var d = document.body.getAttribute("data-date") || "";
+  var t = Date.parse(d + "T00:00:00Z");
+  var day = isNaN(t) ? 0 : Math.floor(t / 86400000);
+  document.documentElement.style.setProperty("--h", hues[day % hues.length]);
+  var seed = day * 2654435761 >>> 0;
+  function rnd() { seed = (seed + 0x6D2B79F5) >>> 0; var x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }
+  var c = document.getElementById("hero-art");
+  if (!c || !c.getContext) return;
+  function draw() {
+    var s0 = day * 2654435761 >>> 0; seed = s0;
+    var r = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+    c.width = w * r; c.height = h * r;
+    var g = c.getContext("2d"); g.scale(r, r); g.clearRect(0, 0, w, h);
+    for (var i = 0; i < 16; i++) {
+      g.beginPath(); g.arc(rnd() * w, rnd() * h, 10 + rnd() * 70, 0, Math.PI * 2);
+      g.fillStyle = "rgba(255,255,255," + (0.04 + rnd() * 0.12) + ")"; g.fill();
+    }
+    for (var k = 0; k < 7; k++) {
+      var amp = 8 + rnd() * 28, freq = 0.004 + rnd() * 0.012, ph = rnd() * 6.3, y0 = h * (0.15 + rnd() * 0.7);
+      g.beginPath();
+      for (var x = 0; x <= w; x += 4) { var y = y0 + Math.sin(x * freq + ph) * amp + Math.sin(x * freq * 2.3 + ph) * amp * 0.3; if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+      g.strokeStyle = "rgba(255,255,255," + (0.18 + rnd() * 0.3) + ")"; g.lineWidth = 1 + rnd() * 2; g.stroke();
+    }
+  }
+  draw();
+  var to; window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(draw, 150); });
+})();
+</script>
+</body>
+</html>

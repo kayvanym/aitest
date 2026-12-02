@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>News digest 1 Dec 2026</title>
+<title>News digest 2 Dec 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
@@ -118,7 +118,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 @media (max-width: 480px) { .page { padding: 24px 16px 48px; } .card { padding: 16px; } }
 </style>
 </head>
-<body data-date="2026-12-01">
+<body data-date="2026-12-02">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
   <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></symbol>
@@ -151,7 +151,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 <header class="masthead">
   <p class="hello">Hello Kayvan,</p>
   <h1>News digest</h1>
-  <div class="date">Tuesday 1 December 2026</div>
+  <div class="date">Wednesday 2 December 2026</div>
   <a class="archive" href="#archive">All digests</a>
 </header>
 
@@ -159,102 +159,94 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <h2>Poems of the day</h2>
   <div class="poems">
     <figure class="quote">
-      <span class="q-label">Ferdowsi</span>
-      <p>Whoever knows is strong;<br>through knowledge an old heart becomes young again.</p>
-      <cite>Ferdowsi, Shahnameh (around 1010) · our own translation</cite>
+      <span class="q-label">Khayyam</span>
+      <p>The secrets of eternity: neither you know them nor I;<br>this riddle neither you can read nor I.<br>Behind the curtain there is talk of you and me;<br>when the curtain falls, neither you remain nor I.</p>
+      <cite>Omar Khayyam, Rubaiyat (11th–12th century) · our own translation</cite>
     </figure>
     <figure class="quote">
       <span class="q-label">Saadi</span>
-      <p>However much learning you read,<br>if you do not act on it, you are still ignorant.</p>
-      <cite>Saadi, Golestan, chapter 8 (1258) · our own translation</cite>
+      <p>Cloud and wind, moon, sun and sky are all at work,<br>so that you may earn your bread and not eat it carelessly.</p>
+      <cite>Saadi, Golestan, preface (1258) · our own translation</cite>
     </figure>
     <figure class="quote">
-      <span class="q-label">Hafez</span>
-      <p>Not everyone who lights up a face knows how to win a heart;<br>not everyone who makes a mirror knows how to be Alexander.</p>
-      <cite>Hafez, Divan (14th century) · our own translation</cite>
+      <span class="q-label">Rumi</span>
+      <p>Whoever is kept far from their own source<br>searches again for the day of reunion.</p>
+      <cite>Rumi, Masnavi, book 1 (13th century) · our own translation</cite>
     </figure>
   </div>
 </section>
 
 <section>
   <h2>Overview</h2>
-  <p class="overview">The two biggest AI labs talked about slowing down. Anthropic delayed training its next frontier model and asked for laws with waiting periods, and OpenAI answered hours later with its own plan for "evolving limits" on superintelligence, without any role for governments. AWS opened re:Invent with an AI office suite and a tool that uses mathematical proof to find bugs, Nvidia tightened its export-control checks before this week's hearings, and Cursor is now Grok Build. For information science: Apple now feeds licensed news into Siri's AI answers, Google quietly sends calls for old Gemini models to newer ones, and OpenAI argues in India that copyright law cannot reach training done abroad.</p>
-  <p class="note">The EU AI Act rules on deepfakes and machine-readable AI labels start tomorrow, 2 December; they were covered in the last two digests, so they are not repeated here. Several original pages (Apple, Google, Bloomberg, Reuters) blocked our reader today; where we rely on other reports, the card says so.</p>
+  <p class="overview">The rumour from yesterday turned into research: Anthropic published four papers showing that its unreleased models found a new, purely theoretical quantum attack on the mathematics behind the main post-quantum encryption standards; outside experts say nothing needs to change today. AWS used its re:Invent keynote to sell governance for AI agents and released Ergo, a large open-weight model. For information science, Google now lets people keep their search history without letting it train AI, and Google DeepMind released agents that extract data from papers and check citations. In law, the EU made Meta's promises under the Digital Services Act binding, and the US Congress sent a permitting bill that makes data centres pay for grid upgrades to the President.</p>
+  <p class="note">Several original pages (CNBC, The New Stack, Politico, NPR) blocked our reader today; where we rely on other reports, the card says so.</p>
 </section>
 
 <section>
   <h2>News</h2>
   <ol class="cards">
     <li class="card ai">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">01</span><span class="pill ai">Artificial intelligence · safety · regulation</span></div>
-      <h3>Anthropic delays training its next frontier model and asks for laws that would slow the whole field</h3>
-      <p><span class="label">What happened</span>In a new essay on 30 November, CEO Dario Amodei said Anthropic has pushed back pre-training of its next model by at least six weeks, from November to January, and moved more than 100 technical staff to alignment, security and monitoring work. He proposed laws that would stop training or release of models above capability thresholds unless matching safety measures are in place, with government testing and a 60–90 day waiting period; Anthropic itself will wait 14 days before using a new frontier model to help build the next one.</p>
-      <p><span class="label">Why it matters</span>This is the first time a leading lab has slowed its own schedule and tied it to concrete legal proposals; rules like these would shape which models reach universities, libraries and businesses, and when.</p>
-      <p class="caveat">Note: Anthropic says no specific incident caused the delay. Critics quoted by TechCrunch say the company's lobbying in Washington does not match these essays. Reports of the share-price rise differ (from about 7% to about 15%).</p>
-      <p class="source">Source: <a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/" target="_blank" rel="noopener">TechCrunch</a> · 30 Nov 2026</p>
-    </li>
-    <li class="card ai">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">02</span><span class="pill ai">Artificial intelligence · safety</span></div>
-      <h3>OpenAI proposes moving limits on how far superintelligence may exceed people, and reveals a pause since September</h3>
-      <p><span class="label">What happened</span>Hours after Anthropic, Sam Altman and Greg Brockman published "People must remain in control of the future". They propose limits on how much smarter than humans AI may become, raised step by step as safety methods improve, and shared standards so that careful labs are not punished; they suggest a text-prediction measure, perplexity, as the yardstick. OpenAI also said it paused training and testing of its most capable models in September, which TechCrunch links to earlier agent safety incidents.</p>
-      <p><span class="label">Why it matters</span>A capability threshold based on one in-house metric is hard for outsiders to check; how "intelligence" is measured and reported is now a policy question, not only a research one.</p>
-      <p class="caveat">Note: unlike Anthropic, OpenAI proposes no government role and no enforcement. OpenAI's perplexity figures come from its internal data and cannot be checked independently. It is not clear whether OpenAI's pause is still in place.</p>
-      <p class="source">Source: <a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" target="_blank" rel="noopener">OpenAI</a> · 30 Nov 2026, and <a href="https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/" target="_blank" rel="noopener">TechCrunch</a> · 30 Nov 2026</p>
-    </li>
-    <li class="card field">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><span class="num">03</span><span class="pill field">Field-wide · cloud · software</span></div>
-      <h3>AWS re:Invent day one: an AI office suite and a tool that proves where code is wrong</h3>
-      <p><span class="label">What happened</span>AWS announced Quick Docs, Quick Sheets and Quick Slides, documents that people and AI agents edit together with live links to databases and S3; Docs enters preview in December and the others in January 2027. It also showed Project C2, which combines language models with the Lean proof checker to find rare bugs and write tests that trigger them; AWS says it found flaws in 22 open-source projects. Kiro Crews now let teams of coding agents share corrections as reusable skills.</p>
-      <p><span class="label">Why it matters</span>Office documents that agents read and write directly change how organisations store and govern information, and proof-backed bug finding is a practical step toward more reliable information systems.</p>
-      <p class="caveat">Note: C2 is in early access only, and prices for Quick were not given. Matt Garman's main keynote is later today (after this digest).</p>
-      <p class="source">Source: <a href="https://siliconangle.com/2026/11/30/at-reinvent-aws-accelerates-agentic-coding-with-mathematical-bug-hunting-tools-and-self-learning-agents/" target="_blank" rel="noopener">SiliconANGLE</a> · 30 Nov 2026, and <a href="https://www.thestack.technology/re-invent-day-1-aws-wants-a-bite-of-microsoft-office-neptune-gives-agents-baby-graphs-and-more/" target="_blank" rel="noopener">The Stack</a> · 30 Nov 2026</p>
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">01</span><span class="pill ai">Artificial intelligence · security · research</span></div>
+      <h3>Anthropic's AI found a theoretical quantum attack on post-quantum encryption maths, but experts say there is no practical threat</h3>
+      <p><span class="label">What happened</span>Anthropic released four papers, with proofs checked in the Lean proof system, describing a quantum algorithm that attacks certain structured lattice problems, the maths under the NIST standards ML-KEM and ML-DSA. The results were found with unreleased Claude models and shared with cryptographers and the US government first. The independent Cryptography Incident Review Group says the attack is "galactic": against the standards as deployed it is far slower than known attacks, it does not touch RSA or elliptic curves, and it found no new classical attack.</p>
+      <p><span class="label">Why it matters</span>It is one of the first times an AI system has produced a serious result in cryptanalysis; the advice for organisations is unchanged: keep moving to post-quantum and hybrid encryption, and keep systems "crypto-agile" so algorithms can be swapped later.</p>
+      <p class="caveat">Note: some cryptographers criticised the slow, private roll-out, which let false rumours about RSA being broken spread for days. Anthropic says the work lowers its long-term confidence in structured lattices.</p>
+      <p class="source">Source: <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">CIRG initial assessment</a> · 30 Nov 2026; <a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener">Anthropic papers and Lean proofs (GitHub)</a>; <a href="https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc" target="_blank" rel="noopener">Al Jazeera</a> · 1 Dec 2026</p>
     </li>
     <li class="card is">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">04</span><span class="pill is">Information science · retrieval · news</span></div>
-      <h3>Apple signs more than 20 news providers to supply Siri's AI answers</h3>
-      <p><span class="label">What happened</span>Apple says Siri's AI answers about current events will now draw on content from more than 20 news partners. It starts on iOS 27.2 in English, French, Japanese, Korean, Portuguese and Spanish, but not in the EU and not for users under 13. Earlier reports said Apple wanted to pay publishers per use rather than a flat yearly fee.</p>
-      <p><span class="label">Why it matters</span>This is retrieval-augmented answering at very large scale with licensed sources; it raises classic questions about source selection, attribution and how readers reach the original article.</p>
-      <p class="caveat">Note: our reader could not open Apple's page; the details come from news summaries that cite it. The payment model was not confirmed by Apple.</p>
-      <p class="source">Source: <a href="https://apple.com/in/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses" target="_blank" rel="noopener">Apple Newsroom</a> · 30 Nov 2026, and <a href="https://thenextweb.com/news/apple-siri-publisher-deals-pay-per-use" target="_blank" rel="noopener">The Next Web</a> (background)</p>
-    </li>
-    <li class="card is">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><span class="num">05</span><span class="pill is">Information systems · reproducibility</span></div>
-      <h3>Google now sends calls for retired Gemini 2.5 models to newer models, and Gemini 4 prices double</h3>
-      <p><span class="label">What happened</span>According to Google's Gemini API changelog, from 1 December requests to gemini-2.5-pro are answered by gemini-3.8-flash and gemini-2.5-flash requests by gemini-3.5-flash-lite. The calls still succeed and are billed at the answering model's price. Introductory prices for Gemini 4 Argon and Carbon also ended, so they rise from $2/$10 to $4/$20 per million input/output tokens.</p>
-      <p><span class="label">Why it matters</span>Code that asks for one model can silently get another, which breaks the reproducibility of research and evaluations; record which model actually answered, not only which one you asked for.</p>
-      <p class="caveat">Note: the change was announced in the changelog on 2 November; our reader could not open the page today, so figures come from summaries that cite it.</p>
-      <p class="source">Source: <a href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">Google AI for Developers, Gemini API changelog</a> · effective 1 Dec 2026</p>
-    </li>
-    <li class="card field">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-chip"/></svg></span><span class="num">06</span><span class="pill field">Field-wide · AI chips · export rules</span></div>
-      <h3>Nvidia will make cloud firms outside the US prove where its GPUs are, before Huang's hearings</h3>
-      <p><span class="label">What happened</span>Nvidia said "neocloud" providers outside the US must use its Fleet Intelligence software to verify the identity and location of their GPUs, so the US Commerce Department can audit them. It also created a chief compliance officer who reports to the CEO and board. Jensen Huang meets House committees behind closed doors today and testifies publicly to the Senate Banking Committee on 3 December.</p>
-      <p><span class="label">Why it matters</span>Location checks built into hardware are a new kind of technical governance; they affect where universities and companies can rent AI computing.</p>
-      <p class="caveat">Note: yesterday's digest covered the coming hearings; the new facts are the compliance measures. Our reader could not open Bloomberg's article, so details come from summaries that cite it.</p>
-      <p class="source">Source: <a href="https://www.bloomberg.com/news/articles/2026-11-30/nvidia-to-expand-national-security-export-control-compliance" target="_blank" rel="noopener">Bloomberg</a> · 30 Nov 2026</p>
-    </li>
-    <li class="card field">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">07</span><span class="pill field">Field-wide · developer tools · companies</span></div>
-      <h3>Cursor is now "Grok Build" under SpaceX</h3>
-      <p><span class="label">What happened</span>Four months after SpaceX bought Cursor, the Cursor desktop app and the Grok Build terminal tool were merged under the Grok Build name. The update adds shared multi-user projects, an Agents SDK, computer use and agents over SSH, and it keeps models from Anthropic, Google and others. From 7 December, @cursor mentions in Slack, GitHub, Linear and Jira become @build.</p>
-      <p><span class="label">Why it matters</span>One of the most used AI coding tools in teaching and industry is now part of a large conglomerate, which matters for licences, data handling and what students learn to use.</p>
-      <p class="source">Source: <a href="https://grok.com/news/cursor-is-now-grok-build" target="_blank" rel="noopener">Grok (official announcement)</a> · 30 Nov 2026</p>
-    </li>
-    <li class="card field">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">08</span><span class="pill field">Field-wide · law · copyright</span></div>
-      <h3>OpenAI asks an Indian court to rule that copyright law cannot reach AI training done abroad</h3>
-      <p><span class="label">What happened</span>OpenAI has asked the Delhi High Court to overturn part of a July 2026 ruling in the case brought by news agency ANI over ChatGPT's use of its articles. OpenAI argues that Indian copyright law should not apply to training that happened on servers outside India. A hearing is set for 5 December.</p>
-      <p><span class="label">Why it matters</span>If accepted, the argument would let AI firms avoid national copyright rules by training elsewhere, a key question for publishers, libraries and research data policy.</p>
-      <p class="caveat">Note: our reader could not open the Reuters article; details come from summaries that cite it.</p>
-      <p class="source">Source: <a href="https://www.reuters.com/world/openai-asks-indian-court-rule-copyright-law-cannot-cover-overseas-ai-training-2026-11-30/" target="_blank" rel="noopener">Reuters</a> · 30 Nov 2026</p>
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><span class="num">02</span><span class="pill is">Information systems · governance · cloud</span></div>
+      <h3>AWS keynote: identities, budgets and checkable rules for AI agents</h3>
+      <p><span class="label">What happened</span>CEO Matt Garman called AI agents "an important new customer". AWS announced IAM for agents (preview), which gives each agent its own traceable identity; Greenlight (preview), which turns plain-language company rules into rules checked by automated reasoning outside the agent; and AWS Context (generally available), a shared graph of business definitions that agents can use. Bedrock Gateway sets dollar budgets per user or role, and OpenAI's GPT-6 Cyber is now on Bedrock as part of a wider OpenAI–AWS security deal.</p>
+      <p><span class="label">Why it matters</span>These are classic information-systems ideas (identity, access control, shared vocabularies, audit trails) applied to software agents; they show what "agent governance" will look like inside organisations.</p>
+      <p class="caveat">Note: most features are previews, and Greenlight has no date, regions or price yet. Performance and savings figures come from AWS.</p>
+      <p class="source">Source: <a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" target="_blank" rel="noopener">About Amazon</a> · 1 Dec 2026, and <a href="https://siliconangle.com/2026/12/01/agents-at-the-center-aws-unveils-technology-structure-for-supporting-its-growing-autonomous-customers/" target="_blank" rel="noopener">SiliconANGLE</a> · 1 Dec 2026</p>
     </li>
     <li class="card ai">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">09</span><span class="pill ai">Artificial intelligence · security</span></div>
-      <h3>Overloaded security firms turn away hack victims as AI-driven attacks rise</h3>
-      <p><span class="label">What happened</span>Reuters spoke with 16 incident-response firms; they report 30% to 100% more breaches than last year and some now refuse new clients. They link the rise to attackers using AI to find and exploit weaknesses faster.</p>
-      <p><span class="label">Why it matters</span>Universities and public bodies, which had several breaches in recent digests (Turnitin, College Board), may not find outside help quickly; incident plans and backups need to work without it.</p>
-      <p class="caveat">Note: the figures are self-reported by the firms. Our reader could not open the article; details come from summaries that cite it.</p>
-      <p class="source">Source: <a href="https://www.reuters.com/world/overwhelmed-cyber-firms-turn-away-hack-victims-ai-powered-attacks-surge-2026-11-30/" target="_blank" rel="noopener">Reuters</a> · 30 Nov 2026</p>
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">03</span><span class="pill ai">Artificial intelligence · new model · open weights</span></div>
+      <h3>Amazon releases Ergo, a 1.1-trillion-parameter open-weight model for coding agents</h3>
+      <p><span class="label">What happened</span>Amazon's first open-weight model is a mixture-of-experts model with 1.1 trillion parameters, of which 55 billion are used per token. The weights are on Hugging Face, and on Bedrock it costs $1 per million input tokens and $3 per million output tokens. Amazon says it is the best US open-weight model on seven coding benchmarks and positions it against Chinese open models such as Kimi.</p>
+      <p><span class="label">Why it matters</span>A strong open-weight model from a US company gives universities and public bodies another option they can run and study on their own hardware.</p>
+      <p class="caveat">Note: all benchmark results come from Amazon and have not been checked independently. Our reader could not open CNBC's report; details come from Amazon and from a comparison of several outlets.</p>
+      <p class="source">Source: <a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" target="_blank" rel="noopener">About Amazon</a> · 1 Dec 2026, and <a href="https://newscord.org/article/amazon-unveils-ergo-open-weight-ai-model-for-agentic-coding-at-aws-reinvent-las--Story_20261202_Amazonentersopenweig349d4ca6" target="_blank" rel="noopener">NewsCord (comparison of 14 outlets)</a> · 2 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">04</span><span class="pill is">Information science · privacy</span></div>
+      <h3>Google lets people keep their search history without letting it train AI</h3>
+      <p><span class="label">What happened</span>Earlier this year Google began using activity in Search, Maps, Shopping, News, Translate and other services to train generative AI, and the only way out was to turn off search history completely. After criticism from groups such as the EFF and the Consumer Federation of America, Google is adding a separate setting that stops future Search activity from being used for AI training. It will roll out worldwide over the coming months.</p>
+      <p><span class="label">Why it matters</span>Separating "keep my data for me" from "use my data to train models" is a basic principle of purpose limitation; it is a good teaching example of consent design.</p>
+      <p class="caveat">Note: the setting covers future activity only; it is not clear whether data already used can be removed from training.</p>
+      <p class="source">Source: <a href="https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/" target="_blank" rel="noopener">TechCrunch</a> · 30 Nov 2026, and <a href="https://support.google.com/websearch/answer/17024959" target="_blank" rel="noopener">Google Search Help</a></p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">05</span><span class="pill is">Information science · scholarly communication</span></div>
+      <h3>Google DeepMind releases AI agents that extract data from papers and check citations</h3>
+      <p><span class="label">What happened</span>A new Scientific Literature plugin for Google Antigravity adds a Dataset Curator, which pulls data from PDFs, figures and supplements and links every value to its place in the paper, and a Citation Checker, which checks references against CrossRef and OpenAlex and tests whether each source really supports the claim. DeepMind reports an F1 score of 0.65 for data extraction and 90% precision but 70% recall for finding bad references.</p>
+      <p><span class="label">Why it matters</span>Citation checking and data curation are core library and research-integrity tasks; the published error rates show these agents need human review, and that is useful material for teaching.</p>
+      <p class="caveat">Note: the reference test used only 17 papers, and the tools cannot read paywalled articles.</p>
+      <p class="source">Source: <a href="https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/" target="_blank" rel="noopener">Google DeepMind</a> · 1 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">06</span><span class="pill field">Field-wide · law · platforms</span></div>
+      <h3>EU makes Meta's promises under the Digital Services Act legally binding</h3>
+      <p><span class="label">What happened</span>The European Commission accepted Meta's commitments to make it easier for EU users of Facebook and Instagram to report illegal content and to appeal moderation decisions, and made them binding. Meta has four months to put them in place. This answers the Commission's preliminary findings from October 2025 and lets Meta avoid a possible fine on this point.</p>
+      <p><span class="label">Why it matters</span>It shows how the DSA is enforced in practice: through design changes to reporting and appeal flows, which is directly a UX and information-governance issue.</p>
+      <p class="caveat">Note: the Commission's page does not say which other parts of its investigations into Meta remain open.</p>
+      <p class="source">Source: <a href="https://digital-strategy.ec.europa.eu/en/news/commission-accepts-metas-commitments-under-dsa-simplify-reporting-illegal-content-and-challenging" target="_blank" rel="noopener">European Commission</a> · 30 Nov 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">07</span><span class="pill field">Field-wide · data centres · law</span></div>
+      <h3>US Congress passes permitting bill that makes data centres pay for grid upgrades</h3>
+      <p><span class="label">What happened</span>The House passed the Bipartisan American Affordability and Jobs Act 249–176 on 1 December, after the Senate, so it now goes to President Trump, who supports it. It speeds up permits for energy projects and power lines and shortens the time for court challenges; independent analyses say data centres would pay about $55 billion toward transmission over ten years.</p>
+      <p><span class="label">Why it matters</span>The cost and speed of building AI data centres in the US will shape cloud prices and where computing for research is available.</p>
+      <p class="caveat">Note: most House Democrats, environmental groups and tribal groups opposed the bill. The savings figures are estimates.</p>
+      <p class="source">Source: <a href="https://www.deseret.com/politics/2026/12/01/house-passes-major-permitting-reform-bill/" target="_blank" rel="noopener">Deseret News</a> · 1 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><span class="num">08</span><span class="pill ai">Artificial intelligence · tools · UX</span></div>
+      <h3>Claude now has its own Apple Watch app for voice conversations</h3>
+      <p><span class="label">What happened</span>Anthropic released a Claude app for Apple Watch on all plans, including the free plan. Users talk to Claude by voice; the screen shows whether it is listening, thinking or speaking, and it can use reminders, location and calendar if allowed. It needs watchOS 26 and a paired iPhone with the latest Claude app.</p>
+      <p><span class="label">Why it matters</span>Voice-only assistants on small screens raise new design and privacy questions, for example how users see sources and control what personal data the assistant may read.</p>
+      <p class="source">Source: <a href="https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/" target="_blank" rel="noopener">TechCrunch</a> · 1 Dec 2026</p>
     </li>
   </ol>
 </section>
@@ -262,47 +254,46 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 <section>
   <h2>Worth watching</h2>
   <ul class="watch">
-    <li><strong>AWS main keynote today, with Sam Altman as a guest</strong>Matt Garman speaks at 8:30 am Las Vegas time; AWS has hinted at controls for AI agents, such as separate agent identities and independent monitoring, and possibly a new flagship model. <a href="https://itwire.com/business-it-news/data/aws-re-invent-2026-project-c2-hunts-one-in-a-million-bugs-with-maths-and-quick-takes-aim-at-office" target="_blank" rel="noopener">iTWire</a> · 1 Dec 2026</li>
-    <li><strong>Anthropic reportedly plans a post-quantum encryption announcement</strong>Reuters sources say an announcement about security and post-quantum encryption may come by 7 December, after rumours about weaknesses in RSA; nothing is confirmed. <a href="https://www.reuters.com/technology/anthropic-plans-announcement-around-security-post-quantum-encryption-sources-say-2026-11-30/" target="_blank" rel="noopener">Reuters</a> · 30 Nov 2026</li>
-    <li><strong>New CPUs designed for AI agents</strong>Nuvacore, founded by former Apple chip leaders, raised more than $200 million for an Arm-based data-centre CPU aimed at the step-by-step work that agents do. <a href="https://www.thestar.com.my/tech/tech-news/2026/11/30/chip-startup-nuvacore-raises-more-than-200-million-at-22-billion-valuation-to-build-new-cpu" target="_blank" rel="noopener">The Star (Reuters)</a> · 30 Nov 2026</li>
+    <li><strong>Jensen Huang testifies in public on Thursday</strong>Huang gave a closed-door interview under oath to two House committees on 1 December; Nvidia's general counsel follows today, and Huang appears before the Senate Banking Committee on 3 December. Export controls on chips to China are expected to be the main topic. <a href="https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-congress-senate-leadership-elections/" target="_blank" rel="noopener">CBS News</a> · 1 Dec 2026</li>
+    <li><strong>Questions about OpenAI's finances</strong>Reports citing the Financial Times and The Information say OpenAI is struggling to close a $20 billion funding round and may burn about $45 billion in cash this year; OpenAI has not confirmed this. <a href="https://www.aiaffairs.com/markets/openai-20-billion-funding-round-investor-concerns/" target="_blank" rel="noopener">AI Affairs</a> · 2 Dec 2026</li>
   </ul>
 </section>
 
 <section>
   <h2>Top 3 videos</h2>
-  <p class="note">YouTube blocked most of our checks today, so two view counts are "not confirmed". The Claude Desktop video is from a small channel: we found no larger channel with a recent video on the subject. The agents video ID was confirmed on a podcast index page, not on YouTube itself.</p>
+  <p class="note">YouTube blocked view counts today, so all three are "not confirmed". We found no recent video on these subjects from a university or official Anthropic channel, so these come from independent creators.</p>
   <ol class="cards">
     <li class="card video">
       <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
-      <h3>How to Turn Claude Artifacts Into Desktop Apps</h3>
-      <div class="facts"><span><b>Channel:</b> Beyond the AI Bubble</span><span><b>Published:</b> 25 Nov 2026</span><span><b>Views:</b> not confirmed</span></div>
-      <p><span class="label">What it is about</span>The video shows the new "Install as app" beta in the Claude desktop app for Windows and Mac, which turns an artifact into an app with its own icon and window, using a one-prompt photo-renaming tool as the example. It also explains which permissions the app asks for and its limits: you must be online and signed in, usage limits apply, and it is off by default for Enterprise.</p>
-      <p><span class="label">Why it is worth watching</span>A concrete and honest look at the newest thing you can do with Claude Desktop, including its limits.</p>
-      <button type="button" class="yt" data-id="S2Dz5HAe_mg" aria-label="Play video"><img src="https://i.ytimg.com/vi/S2Dz5HAe_mg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
-      <p class="source"><a href="https://www.youtube.com/watch?v=S2Dz5HAe_mg" target="_blank" rel="noopener">Watch on YouTube</a></p>
+      <h3>Claude's 7 New Features Explained (And Why You Should Care)</h3>
+      <div class="facts"><span><b>Channel:</b> Eric Tech</span><span><b>Published:</b> 23 Nov 2026</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>A software engineer goes through seven Claude features released within five days, including Meetings, Whiteboards, Sheets, Data, interactive connectors and Claude Code themes. For each one he shows what it can do and where it still falls short compared with paid apps.</p>
+      <p><span class="label">Why it is worth watching</span>A quick and critical overview of the newest things you can do in the Claude app, not just praise.</p>
+      <button type="button" class="yt" data-id="o6gKpAdho6g" aria-label="Play video"><img src="https://i.ytimg.com/vi/o6gKpAdho6g/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=o6gKpAdho6g" target="_blank" rel="noopener">Watch on YouTube</a></p>
     </li>
     <li class="card video">
       <div class="card-top"><span class="num">V2</span><span class="pill video">Editing video with Claude</span></div>
-      <h3>How to Configure Claude with Davinci Resolve and Edit Videos with AI.</h3>
-      <div class="facts"><span><b>Channel:</b> VID SHEPHERD</span><span><b>Published:</b> 10 Sep 2026</span><span><b>Views:</b> about 25,000</span></div>
-      <p><span class="label">What it is about</span>Claude is connected to DaVinci Resolve 21.1 through Resolve's new MCP server and then edits with plain-language commands. It creates a project, imports footage, removes retakes and silences, syncs a second phone recording by its audio waveform and places it as a picture-in-picture.</p>
-      <p><span class="label">Why it is worth watching</span>It shows Claude working inside a professional editor, not just running scripts.</p>
-      <button type="button" class="yt" data-id="jE9OAeeeB-Y" aria-label="Play video"><img src="https://i.ytimg.com/vi/jE9OAeeeB-Y/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
-      <p class="source"><a href="https://www.youtube.com/watch?v=jE9OAeeeB-Y" target="_blank" rel="noopener">Watch on YouTube</a></p>
+      <h3>How to Edit Videos With Claude, Step-by-Step Tutorial.</h3>
+      <div class="facts"><span><b>Channel:</b> Enkay Studio</span><span><b>Published:</b> 16 Oct 2026</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>The tutorial edits a real video with Claude Code and Remotion, from installing Remotion and preparing footage to giving Claude editing instructions. It then reviews and corrects Claude's first draft, compares it with the original and renders the final video.</p>
+      <p><span class="label">Why it is worth watching</span>It shows the whole loop honestly, including the corrections a first AI edit still needs.</p>
+      <button type="button" class="yt" data-id="tgIASFjupN8" aria-label="Play video"><img src="https://i.ytimg.com/vi/tgIASFjupN8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=tgIASFjupN8" target="_blank" rel="noopener">Watch on YouTube</a></p>
     </li>
     <li class="card video">
       <div class="card-top"><span class="num">V3</span><span class="pill video">Creating AI agents with Claude</span></div>
-      <h3>Claude Managed Agents Q&amp;A: Evals, CI/CD and Multi-Tenancy (Part 4 of 4) — Anthropic</h3>
-      <div class="facts"><span><b>Channel:</b> AI Engineer</span><span><b>Published:</b> 12 Oct 2026</span><span><b>Views:</b> not confirmed</span></div>
-      <p><span class="label">What it is about</span>Anthropic engineers answer questions about running Claude Managed Agents in production: defining agents as YAML in CI/CD pipelines, building evaluations from past sessions with scoring rubrics, and one workspace per customer. They also cover exit criteria for long tasks, coordinator agents that hand work to sub-agents, and self-hosted sandboxes.</p>
-      <p><span class="label">Why it is worth watching</span>The team behind the product answers the real operational questions; it completes the series from earlier digests.</p>
-      <button type="button" class="yt" data-id="QSeaZ6qHyXs" aria-label="Play video"><img src="https://i.ytimg.com/vi/QSeaZ6qHyXs/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
-      <p class="source"><a href="https://www.youtube.com/watch?v=QSeaZ6qHyXs" target="_blank" rel="noopener">Watch on YouTube</a></p>
+      <h3>Build your FIRST AI Agent with Claude (in 5 mins)</h3>
+      <div class="facts"><span><b>Channel:</b> Jay E | RoboNuggets</span><span><b>Published:</b> 25 Nov 2026</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>A short beginner walkthrough: what an agent is, setting up Claude Code, choosing a model, adding memory and building a simple to-do agent. It then controls the agent from a phone, schedules it as a routine and turns it into a reusable skill.</p>
+      <p><span class="label">Why it is worth watching</span>It covers the full path from first agent to scheduled, reusable skill in a few minutes, which suits students new to agents.</p>
+      <button type="button" class="yt" data-id="7cX9Jqgi7_I" aria-label="Play video"><img src="https://i.ytimg.com/vi/7cX9Jqgi7_I/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=7cX9Jqgi7_I" target="_blank" rel="noopener">Watch on YouTube</a></p>
     </li>
   </ol>
 </section>
 
-<footer>Collected by web search on 1 December 2026. Summaries are written in the agent's own words; follow the links for the full reports.</footer>
+<footer>Collected by web search on 2 December 2026. Summaries are written in the agent's own words; follow the links for the full reports.</footer>
 </div>
 
 
@@ -312,7 +303,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 <header class="masthead">
   <p class="hello">سلام کیوان،</p>
   <h1>خلاصهٔ اخبار</h1>
-  <div class="date">سه‌شنبه ۱ دسامبر ۲۰۲۶</div>
+  <div class="date">چهارشنبه ۲ دسامبر ۲۰۲۶</div>
   <a class="archive" href="#archive">همهٔ خلاصه‌ها</a>
 </header>
 
@@ -320,102 +311,94 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <h2>شعرهای روز</h2>
   <div class="poems">
     <figure class="quote">
-      <span class="q-label">فردوسی</span>
-      <p>توانا بود هر که دانا بود<br>ز دانش دل پیر برنا بود</p>
-      <cite>فردوسی، شاهنامه (حدود ۱۰۱۰ میلادی)</cite>
+      <span class="q-label">خیام</span>
+      <p>اسرار ازل را نه تو دانی و نه من<br>وین حرف معما نه تو خوانی و نه من<br>هست از پس پرده گفتگوی من و تو<br>چون پرده برافتد نه تو مانی و نه من</p>
+      <cite>عمر خیام، رباعیات (سدهٔ یازدهم و دوازدهم میلادی)</cite>
     </figure>
     <figure class="quote">
       <span class="q-label">سعدی</span>
-      <p>علم چندان که بیشتر خوانی<br>چون عمل در تو نیست نادانی</p>
-      <cite>سعدی، گلستان، باب هشتم (۱۲۵۸ میلادی)</cite>
+      <p>ابر و باد و مه و خورشید و فلک در کارند<br>تا تو نانی به کف آری و به غفلت نخوری</p>
+      <cite>سعدی، گلستان، دیباچه (۱۲۵۸ میلادی)</cite>
     </figure>
     <figure class="quote">
-      <span class="q-label">حافظ</span>
-      <p>نه هر که چهره برافروخت دلبری داند<br>نه هر که آینه سازد سکندری داند</p>
-      <cite>حافظ، دیوان (سدهٔ چهاردهم میلادی)</cite>
+      <span class="q-label">مولوی</span>
+      <p>هر کسی کو دور ماند از اصل خویش<br>باز جوید روزگار وصل خویش</p>
+      <cite>مولوی، مثنوی معنوی، دفتر اول (سدهٔ سیزدهم میلادی)</cite>
     </figure>
   </div>
 </section>
 
 <section>
   <h2>نگاه کلی</h2>
-  <p class="overview">دو آزمایشگاه بزرگ هوش مصنوعی از کند کردن سرعت حرف زدند. Anthropic آموزش مدل پیشروی بعدی خود را عقب انداخت و خواستار قوانینی با دورهٔ انتظار شد، و OpenAI چند ساعت بعد طرح خودش را برای «محدودیت‌های متغیر» بر ابرهوش ارائه کرد، بی‌آنکه نقشی برای دولت‌ها قائل شود. AWS کنفرانس re:Invent را با یک مجموعهٔ اداری مبتنی بر هوش مصنوعی و ابزاری که با اثبات ریاضی باگ پیدا می‌کند آغاز کرد، Nvidia پیش از جلسه‌های استماع این هفته کنترل‌های صادراتی‌اش را سخت‌تر کرد، و Cursor حالا Grok Build نام دارد. در علم اطلاعات: Apple اکنون اخبار دارای مجوز را به پاسخ‌های هوش مصنوعی Siri می‌دهد، Google بی‌سروصدا درخواست‌های مدل‌های قدیمی Gemini را به مدل‌های تازه‌تر می‌فرستد، و OpenAI در هند استدلال می‌کند که قانون کپی‌رایت به آموزشی که خارج از کشور انجام شده نمی‌رسد.</p>
-  <p class="note">قواعد EU AI Act دربارهٔ دیپ‌فیک و برچسب ماشین‌خوان محتوای هوش مصنوعی از فردا، ۲ دسامبر، اجرا می‌شود؛ این موضوع در دو خلاصهٔ گذشته آمده بود و اینجا تکرار نمی‌شود. چند صفحهٔ اصلی (Apple، Google، Bloomberg، Reuters) امروز به ابزار خواندن ما دسترسی ندادند؛ هر جا به گزارش‌های دیگر تکیه کرده‌ایم، در کارت گفته شده است.</p>
+  <p class="overview">شایعهٔ دیروز به پژوهش تبدیل شد: Anthropic چهار مقاله منتشر کرد که نشان می‌دهد مدل‌های منتشرنشده‌اش یک حملهٔ کوانتومی تازه و کاملاً نظری به ریاضیات پشت استانداردهای اصلی رمزنگاری پساکوانتومی پیدا کرده‌اند؛ کارشناسان مستقل می‌گویند امروز لازم نیست چیزی تغییر کند. AWS در سخنرانی اصلی re:Invent بر حکمرانی عامل‌های هوش مصنوعی تأکید کرد و Ergo، یک مدل بزرگ با وزن‌های باز، را عرضه کرد. در علم اطلاعات: Google اکنون اجازه می‌دهد سابقهٔ جست‌وجو را نگه دارید بی‌آنکه برای آموزش هوش مصنوعی استفاده شود، و Google DeepMind عامل‌هایی منتشر کرد که از مقاله‌ها داده استخراج می‌کنند و ارجاع‌ها را بررسی می‌کنند. در حوزهٔ قانون، اتحادیهٔ اروپا تعهدهای Meta زیر Digital Services Act را الزام‌آور کرد و کنگرهٔ آمریکا لایحه‌ای را که مراکز داده را به پرداخت هزینهٔ تقویت شبکهٔ برق وامی‌دارد برای امضا نزد رئیس‌جمهور فرستاد.</p>
+  <p class="note">چند صفحهٔ اصلی (CNBC، The New Stack، Politico، NPR) امروز به ابزار خواندن ما دسترسی ندادند؛ هر جا به گزارش‌های دیگر تکیه کرده‌ایم، در کارت گفته شده است.</p>
 </section>
 
 <section>
   <h2>اخبار</h2>
   <ol class="cards">
     <li class="card ai">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۱</span><span class="pill ai">هوش مصنوعی · ایمنی · قانون‌گذاری</span></div>
-      <h3>Anthropic آموزش مدل پیشروی بعدی‌اش را عقب انداخت و خواستار قوانینی شد که سرعت کل این حوزه را کم کند</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>Dario Amodei، مدیرعامل، در یادداشتی تازه در ۳۰ نوامبر گفت Anthropic پیش‌آموزش مدل بعدی خود را دست‌کم شش هفته، از نوامبر به ژانویه، عقب انداخته و بیش از ۱۰۰ نفر از کارکنان فنی را به کار هم‌راستاسازی، امنیت و نظارت منتقل کرده است. او قوانینی پیشنهاد کرد که آموزش یا عرضهٔ مدل‌های فراتر از آستانه‌های توانایی را بدون اقدام‌های ایمنی متناسب متوقف کند، همراه با آزمون دولتی و دورهٔ انتظار ۶۰ تا ۹۰ روزه؛ خود Anthropic هم ۱۴ روز صبر می‌کند تا از یک مدل پیشروی تازه برای ساخت مدل بعدی استفاده کند.</p>
-      <p><span class="label">چرا مهم است</span>این نخستین بار است که یک آزمایشگاه پیشرو برنامهٔ خودش را کند می‌کند و آن را به پیشنهادهای قانونی مشخص گره می‌زند؛ چنین قواعدی تعیین می‌کند کدام مدل‌ها و چه زمانی به دانشگاه‌ها، کتابخانه‌ها و کسب‌وکارها برسند.</p>
-      <p class="caveat">توجه: Anthropic می‌گوید هیچ رخداد مشخصی باعث این تأخیر نشده است. منتقدانی که TechCrunch از آن‌ها نقل کرده می‌گویند لابی‌گری این شرکت در Washington با این یادداشت‌ها هم‌خوانی ندارد. گزارش‌ها دربارهٔ افزایش قیمت سهم با هم فرق دارند (از حدود ۷٪ تا حدود ۱۵٪).</p>
-      <p class="source">منبع: <a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/" target="_blank" rel="noopener">TechCrunch</a> · ۳۰ نوامبر ۲۰۲۶</p>
-    </li>
-    <li class="card ai">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۲</span><span class="pill ai">هوش مصنوعی · ایمنی</span></div>
-      <h3>OpenAI برای اینکه ابرهوش تا چه حد از انسان جلو بزند محدودیت‌های متغیر پیشنهاد کرد و از توقفی از ماه سپتامبر خبر داد</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>چند ساعت پس از Anthropic، Sam Altman و Greg Brockman یادداشت «People must remain in control of the future» را منتشر کردند. آن‌ها پیشنهاد می‌کنند برای اینکه هوش مصنوعی چقدر باهوش‌تر از انسان شود محدودیتی گذاشته شود که با بهتر شدن روش‌های ایمنی گام‌به‌گام بالا برود، و استانداردهای مشترکی باشد تا آزمایشگاه‌های محتاط ضرر نکنند؛ آن‌ها یک معیار پیش‌بینی متن به نام perplexity را به‌عنوان مقیاس پیشنهاد می‌کنند. OpenAI همچنین گفت آموزش و آزمون تواناترین مدل‌هایش را از سپتامبر متوقف کرده است، که TechCrunch آن را به رخدادهای ایمنی پیشین عامل‌ها ربط می‌دهد.</p>
-      <p><span class="label">چرا مهم است</span>آستانه‌ای که بر یک معیار داخلی شرکت تکیه دارد برای دیگران به‌سختی قابل بررسی است؛ اینکه «هوش» چگونه سنجیده و گزارش شود اکنون پرسشی سیاستی است، نه فقط پژوهشی.</p>
-      <p class="caveat">توجه: برخلاف Anthropic، شرکت OpenAI هیچ نقشی برای دولت و هیچ سازوکار اجرایی پیشنهاد نمی‌کند. اعداد perplexity شرکت OpenAI از داده‌های داخلی آن آمده و به‌طور مستقل قابل بررسی نیست. روشن نیست توقف OpenAI هنوز ادامه دارد یا نه.</p>
-      <p class="source">منبع: <a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" target="_blank" rel="noopener">OpenAI</a> · ۳۰ نوامبر ۲۰۲۶، و <a href="https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/" target="_blank" rel="noopener">TechCrunch</a> · ۳۰ نوامبر ۲۰۲۶</p>
-    </li>
-    <li class="card field">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><span class="num">۰۳</span><span class="pill field">کل حوزه · رایانش ابری · نرم‌افزار</span></div>
-      <h3>روز اول AWS re:Invent: یک مجموعهٔ اداری هوش مصنوعی و ابزاری که ثابت می‌کند کد کجا اشتباه است</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>شرکت AWS از Quick Docs، Quick Sheets و Quick Slides رونمایی کرد؛ سندهایی که انسان‌ها و عامل‌های هوش مصنوعی با هم ویرایش می‌کنند و پیوند زنده به پایگاه‌های داده و S3 دارند. Docs از دسامبر و بقیه از ژانویهٔ ۲۰۲۷ به‌صورت پیش‌نمایش عرضه می‌شوند. همچنین Project C2 معرفی شد که مدل‌های زبانی را با ابزار اثبات Lean ترکیب می‌کند تا باگ‌های کمیاب را پیدا کند و آزمون‌هایی بنویسد که آن‌ها را آشکار کند؛ AWS می‌گوید در ۲۲ پروژهٔ متن‌باز اشکال پیدا کرده است. Kiro Crews هم اکنون به تیم‌هایی از عامل‌های برنامه‌نویس اجازه می‌دهد اصلاح‌ها را به‌صورت مهارت‌های قابل استفادهٔ دوباره به اشتراک بگذارند.</p>
-      <p><span class="label">چرا مهم است</span>سندهای اداری که عامل‌ها مستقیم می‌خوانند و می‌نویسند شیوهٔ ذخیره و حکمرانی اطلاعات در سازمان‌ها را تغییر می‌دهند، و یافتن باگ با پشتوانهٔ اثبات ریاضی گامی عملی به سوی سامانه‌های اطلاعاتی قابل‌اعتمادتر است.</p>
-      <p class="caveat">توجه: C2 فقط در دسترسی اولیه است و قیمت Quick اعلام نشده است. سخنرانی اصلی Matt Garman امروز، پس از انتشار این خلاصه، برگزار می‌شود.</p>
-      <p class="source">منبع: <a href="https://siliconangle.com/2026/11/30/at-reinvent-aws-accelerates-agentic-coding-with-mathematical-bug-hunting-tools-and-self-learning-agents/" target="_blank" rel="noopener">SiliconANGLE</a> · ۳۰ نوامبر ۲۰۲۶، و <a href="https://www.thestack.technology/re-invent-day-1-aws-wants-a-bite-of-microsoft-office-neptune-gives-agents-baby-graphs-and-more/" target="_blank" rel="noopener">The Stack</a> · ۳۰ نوامبر ۲۰۲۶</p>
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۱</span><span class="pill ai">هوش مصنوعی · امنیت · پژوهش</span></div>
+      <h3>هوش مصنوعی Anthropic یک حملهٔ کوانتومی نظری به ریاضیات رمزنگاری پساکوانتومی یافت، اما کارشناسان می‌گویند تهدید عملی در کار نیست</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Anthropic چهار مقاله، همراه با اثبات‌هایی که در سامانهٔ اثبات Lean بررسی شده‌اند، منتشر کرد که یک الگوریتم کوانتومی برای حمله به برخی مسئله‌های مشبکه‌ای ساختاریافته را شرح می‌دهد؛ همان ریاضیاتی که زیربنای استانداردهای NIST یعنی ML-KEM و ML-DSA است. این نتایج با مدل‌های منتشرنشدهٔ Claude به دست آمده و پیش از انتشار با رمزنگاران و دولت آمریکا در میان گذاشته شده بود. گروه مستقل Cryptography Incident Review Group می‌گوید این حمله «کهکشانی» است: در برابر استانداردها به شکلی که به کار می‌روند بسیار کندتر از حمله‌های شناخته‌شده است، به RSA و منحنی‌های بیضوی کاری ندارد و هیچ حملهٔ کلاسیک تازه‌ای پیدا نکرده است.</p>
+      <p><span class="label">چرا مهم است</span>این از نخستین بارهایی است که یک سامانهٔ هوش مصنوعی نتیجه‌ای جدی در رمزشکنی به دست می‌آورد؛ توصیه به سازمان‌ها تغییری نکرده است: مهاجرت به رمزنگاری پساکوانتومی و ترکیبی را ادامه دهید و سامانه‌ها را «چابک در رمزنگاری» نگه دارید تا بتوان الگوریتم‌ها را بعداً عوض کرد.</p>
+      <p class="caveat">توجه: برخی رمزنگاران از روند کند و پنهانی انتشار انتقاد کردند که باعث شد شایعه‌های نادرست دربارهٔ شکسته شدن RSA چند روز پخش شود. Anthropic می‌گوید این کار اطمینان بلندمدت آن را به مشبکه‌های ساختاریافته کم کرده است.</p>
+      <p class="source">منبع: <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">ارزیابی اولیهٔ CIRG</a> · ۳۰ نوامبر ۲۰۲۶؛ <a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener">مقاله‌ها و اثبات‌های Lean شرکت Anthropic (GitHub)</a>؛ <a href="https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc" target="_blank" rel="noopener">Al Jazeera</a> · ۱ دسامبر ۲۰۲۶</p>
     </li>
     <li class="card is">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">۰۴</span><span class="pill is">علم اطلاعات · بازیابی · اخبار</span></div>
-      <h3>Apple با بیش از ۲۰ تأمین‌کنندهٔ خبر برای پاسخ‌های هوش مصنوعی Siri قرارداد بست</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>Apple می‌گوید پاسخ‌های هوش مصنوعی Siri دربارهٔ رویدادهای روز اکنون از محتوای بیش از ۲۰ شریک خبری استفاده می‌کند. این قابلیت روی iOS 27.2 به زبان‌های انگلیسی، فرانسوی، ژاپنی، کره‌ای، پرتغالی و اسپانیایی آغاز می‌شود، اما در اتحادیهٔ اروپا و برای کاربران زیر ۱۳ سال در دسترس نیست. گزارش‌های پیشین گفته بودند Apple می‌خواهد به‌جای مبلغ ثابت سالانه، به ازای هر بار استفاده به ناشران پول بدهد.</p>
-      <p><span class="label">چرا مهم است</span>این پاسخ‌دهی مبتنی بر بازیابی در مقیاسی بسیار بزرگ با منابع دارای مجوز است و پرسش‌های کلاسیک دربارهٔ انتخاب منبع، استناد و راه رسیدن خواننده به مقالهٔ اصلی را پیش می‌کشد.</p>
-      <p class="caveat">توجه: ابزار خواندن ما نتوانست صفحهٔ Apple را باز کند؛ جزئیات از خلاصه‌های خبری آمده که به آن استناد می‌کنند. مدل پرداخت را Apple تأیید نکرده است.</p>
-      <p class="source">منبع: <a href="https://apple.com/in/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses" target="_blank" rel="noopener">Apple Newsroom</a> · ۳۰ نوامبر ۲۰۲۶، و <a href="https://thenextweb.com/news/apple-siri-publisher-deals-pay-per-use" target="_blank" rel="noopener">The Next Web</a> (پیشینه)</p>
-    </li>
-    <li class="card is">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><span class="num">۰۵</span><span class="pill is">سامانه‌های اطلاعاتی · تکرارپذیری</span></div>
-      <h3>Google اکنون درخواست‌های مدل‌های بازنشستهٔ Gemini 2.5 را به مدل‌های تازه‌تر می‌فرستد و قیمت Gemini 4 دو برابر شد</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>بر پایهٔ changelog رابط Gemini API، از ۱ دسامبر به درخواست‌های gemini-2.5-pro مدل gemini-3.8-flash پاسخ می‌دهد و به درخواست‌های gemini-2.5-flash مدل gemini-3.5-flash-lite. این درخواست‌ها همچنان موفق‌اند و با قیمت مدل پاسخ‌دهنده حساب می‌شوند. قیمت‌های آغازین Gemini 4 Argon و Carbon هم به پایان رسید و از ۲ و ۱۰ دلار به ۴ و ۲۰ دلار برای هر میلیون توکن ورودی و خروجی افزایش یافت.</p>
-      <p><span class="label">چرا مهم است</span>کدی که یک مدل را درخواست می‌کند ممکن است بی‌صدا مدل دیگری بگیرد و این تکرارپذیری پژوهش‌ها و ارزیابی‌ها را از بین می‌برد؛ ثبت کنید کدام مدل واقعاً پاسخ داده، نه فقط کدام را خواسته‌اید.</p>
-      <p class="caveat">توجه: این تغییر در ۲ نوامبر در changelog اعلام شده بود؛ ابزار خواندن ما امروز نتوانست آن صفحه را باز کند، پس اعداد از خلاصه‌هایی آمده که به آن استناد می‌کنند.</p>
-      <p class="source">منبع: <a href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener">Google AI for Developers، changelog رابط Gemini API</a> · اجرا از ۱ دسامبر ۲۰۲۶</p>
-    </li>
-    <li class="card field">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-chip"/></svg></span><span class="num">۰۶</span><span class="pill field">کل حوزه · تراشه‌های هوش مصنوعی · قواعد صادرات</span></div>
-      <h3>Nvidia پیش از جلسه‌های استماع Huang، شرکت‌های ابری خارج از آمریکا را ملزم می‌کند مکان GPUهایشان را ثابت کنند</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>شرکت Nvidia گفت ارائه‌دهندگان «neocloud» خارج از آمریکا باید با نرم‌افزار Fleet Intelligence هویت و مکان GPUهای خود را تأیید کنند تا وزارت بازرگانی آمریکا بتواند آن‌ها را حسابرسی کند. این شرکت همچنین سمت مدیر ارشد انطباق را ایجاد کرده که به مدیرعامل و هیئت‌مدیره گزارش می‌دهد. Jensen Huang امروز در جلسه‌ای غیرعلنی با کمیته‌های مجلس نمایندگان دیدار می‌کند و در ۳ دسامبر به‌طور علنی در کمیتهٔ بانکداری سنا شهادت می‌دهد.</p>
-      <p><span class="label">چرا مهم است</span>کنترل مکان که در سخت‌افزار تعبیه شده نوع تازه‌ای از حکمرانی فنی است و تعیین می‌کند دانشگاه‌ها و شرکت‌ها کجا می‌توانند توان محاسباتی هوش مصنوعی اجاره کنند.</p>
-      <p class="caveat">توجه: خلاصهٔ دیروز به جلسه‌های پیش رو پرداخته بود؛ واقعیت‌های تازه اقدام‌های انطباقی است. ابزار خواندن ما نتوانست مقالهٔ Bloomberg را باز کند، پس جزئیات از خلاصه‌هایی آمده که به آن استناد می‌کنند.</p>
-      <p class="source">منبع: <a href="https://www.bloomberg.com/news/articles/2026-11-30/nvidia-to-expand-national-security-export-control-compliance" target="_blank" rel="noopener">Bloomberg</a> · ۳۰ نوامبر ۲۰۲۶</p>
-    </li>
-    <li class="card field">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">۰۷</span><span class="pill field">کل حوزه · ابزار برنامه‌نویسی · شرکت‌ها</span></div>
-      <h3>Cursor حالا زیر چتر SpaceX «Grok Build» نام دارد</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>چهار ماه پس از خرید Cursor توسط SpaceX، برنامهٔ دسکتاپ Cursor و ابزار ترمینال Grok Build با نام Grok Build یکی شدند. این به‌روزرسانی پروژه‌های مشترک چندکاربره، یک Agents SDK، کار با رایانه (computer use) و عامل‌ها از طریق SSH را اضافه می‌کند و مدل‌های Anthropic، Google و دیگران را نگه می‌دارد. از ۷ دسامبر، اشاره‌های ‎@cursor در Slack، GitHub، Linear و Jira به ‎@build تبدیل می‌شوند.</p>
-      <p><span class="label">چرا مهم است</span>یکی از پرکاربردترین ابزارهای برنامه‌نویسی هوش مصنوعی در آموزش و صنعت اکنون بخشی از یک شرکت بزرگ چندرشته‌ای است، که برای مجوزها، نحوهٔ رفتار با داده‌ها و ابزارهایی که دانشجویان یاد می‌گیرند اهمیت دارد.</p>
-      <p class="source">منبع: <a href="https://grok.com/news/cursor-is-now-grok-build" target="_blank" rel="noopener">Grok (اطلاعیهٔ رسمی)</a> · ۳۰ نوامبر ۲۰۲۶</p>
-    </li>
-    <li class="card field">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۸</span><span class="pill field">کل حوزه · قانون · کپی‌رایت</span></div>
-      <h3>OpenAI از دادگاهی در هند می‌خواهد حکم کند که قانون کپی‌رایت به آموزش هوش مصنوعی در خارج از کشور نمی‌رسد</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>OpenAI از دادگاه عالی Delhi خواسته بخشی از حکم ژوئیهٔ ۲۰۲۶ را در پرونده‌ای که خبرگزاری ANI دربارهٔ استفادهٔ ChatGPT از مطالبش طرح کرده لغو کند. OpenAI استدلال می‌کند قانون کپی‌رایت هند نباید شامل آموزشی شود که روی سرورهای خارج از هند انجام شده است. جلسهٔ رسیدگی برای ۵ دسامبر تعیین شده است.</p>
-      <p><span class="label">چرا مهم است</span>اگر این استدلال پذیرفته شود، شرکت‌های هوش مصنوعی می‌توانند با آموزش در جای دیگر از قواعد ملی کپی‌رایت بگریزند؛ پرسشی کلیدی برای ناشران، کتابخانه‌ها و سیاست دادهٔ پژوهشی.</p>
-      <p class="caveat">توجه: ابزار خواندن ما نتوانست مقالهٔ Reuters را باز کند؛ جزئیات از خلاصه‌هایی آمده که به آن استناد می‌کنند.</p>
-      <p class="source">منبع: <a href="https://www.reuters.com/world/openai-asks-indian-court-rule-copyright-law-cannot-cover-overseas-ai-training-2026-11-30/" target="_blank" rel="noopener">Reuters</a> · ۳۰ نوامبر ۲۰۲۶</p>
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><span class="num">۰۲</span><span class="pill is">سامانه‌های اطلاعاتی · حکمرانی · رایانش ابری</span></div>
+      <h3>سخنرانی اصلی AWS: هویت، بودجه و قواعد قابل‌بررسی برای عامل‌های هوش مصنوعی</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Matt Garman، مدیرعامل، عامل‌های هوش مصنوعی را «مشتری تازه و مهم» نامید. AWS از IAM for agents (پیش‌نمایش) رونمایی کرد که به هر عامل هویتی جداگانه و قابل‌ردیابی می‌دهد؛ از Greenlight (پیش‌نمایش) که قواعد شرکت را از زبان ساده به قواعدی تبدیل می‌کند که با استدلال خودکار و بیرون از عامل بررسی می‌شوند؛ و از AWS Context (در دسترس عمومی)، یک گراف مشترک از تعریف‌های کسب‌وکار که عامل‌ها می‌توانند از آن استفاده کنند. Bedrock Gateway برای هر کاربر یا نقش سقف بودجهٔ دلاری تعیین می‌کند، و مدل GPT-6 Cyber شرکت OpenAI اکنون در Bedrock هست، به‌عنوان بخشی از همکاری امنیتی گسترده‌تر OpenAI و AWS.</p>
+      <p><span class="label">چرا مهم است</span>این‌ها ایده‌های کلاسیک سامانه‌های اطلاعاتی (هویت، کنترل دسترسی، واژگان مشترک، ردپای حسابرسی) هستند که برای عامل‌های نرم‌افزاری به کار رفته‌اند؛ نشان می‌دهند «حکمرانی عامل‌ها» در سازمان‌ها چه شکلی خواهد داشت.</p>
+      <p class="caveat">توجه: بیشتر این قابلیت‌ها در مرحلهٔ پیش‌نمایش‌اند و برای Greenlight هنوز تاریخ، منطقه یا قیمتی اعلام نشده است. اعداد کارایی و صرفه‌جویی را خود AWS داده است.</p>
+      <p class="source">منبع: <a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" target="_blank" rel="noopener">About Amazon</a> · ۱ دسامبر ۲۰۲۶، و <a href="https://siliconangle.com/2026/12/01/agents-at-the-center-aws-unveils-technology-structure-for-supporting-its-growing-autonomous-customers/" target="_blank" rel="noopener">SiliconANGLE</a> · ۱ دسامبر ۲۰۲۶</p>
     </li>
     <li class="card ai">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۹</span><span class="pill ai">هوش مصنوعی · امنیت</span></div>
-      <h3>شرکت‌های امنیتی پرمشغله با افزایش حمله‌های مبتنی بر هوش مصنوعی، قربانیان هک را رد می‌کنند</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>Reuters با ۱۶ شرکت پاسخ به رخداد گفت‌وگو کرد؛ آن‌ها از ۳۰٪ تا ۱۰۰٪ نفوذ بیشتر نسبت به سال گذشته خبر می‌دهند و برخی دیگر مشتری تازه نمی‌پذیرند. آن‌ها این افزایش را به استفادهٔ مهاجمان از هوش مصنوعی برای یافتن و بهره‌برداری سریع‌تر از ضعف‌ها نسبت می‌دهند.</p>
-      <p><span class="label">چرا مهم است</span>دانشگاه‌ها و نهادهای عمومی، که در خلاصه‌های اخیر چند نفوذ داشتند (Turnitin و College Board)، شاید به‌سرعت کمک بیرونی پیدا نکنند؛ برنامه‌های واکنش به رخداد و نسخه‌های پشتیبان باید بدون آن هم کار کنند.</p>
-      <p class="caveat">توجه: اعداد را خود شرکت‌ها گزارش کرده‌اند. ابزار خواندن ما نتوانست مقاله را باز کند؛ جزئیات از خلاصه‌هایی آمده که به آن استناد می‌کنند.</p>
-      <p class="source">منبع: <a href="https://www.reuters.com/world/overwhelmed-cyber-firms-turn-away-hack-victims-ai-powered-attacks-surge-2026-11-30/" target="_blank" rel="noopener">Reuters</a> · ۳۰ نوامبر ۲۰۲۶</p>
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">۰۳</span><span class="pill ai">هوش مصنوعی · مدل تازه · وزن‌های باز</span></div>
+      <h3>Amazon مدل Ergo را با ۱٫۱ تریلیون پارامتر و وزن‌های باز برای عامل‌های برنامه‌نویس عرضه کرد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>نخستین مدل با وزن‌های باز Amazon یک مدل mixture-of-experts با ۱٫۱ تریلیون پارامتر است که برای هر توکن ۵۵ میلیارد پارامتر را به کار می‌گیرد. وزن‌ها روی Hugging Face منتشر شده و استفاده از آن در Bedrock برای هر میلیون توکن ورودی ۱ دلار و برای هر میلیون توکن خروجی ۳ دلار هزینه دارد. Amazon می‌گوید در هفت معیار برنامه‌نویسی بهترین مدل باز آمریکایی است و آن را در برابر مدل‌های باز چینی مانند Kimi قرار می‌دهد.</p>
+      <p><span class="label">چرا مهم است</span>یک مدل باز قوی از یک شرکت آمریکایی گزینهٔ دیگری به دانشگاه‌ها و نهادهای عمومی می‌دهد که می‌توانند آن را روی سخت‌افزار خود اجرا و بررسی کنند.</p>
+      <p class="caveat">توجه: همهٔ نتایج معیارها را خود Amazon داده و به‌طور مستقل بررسی نشده‌اند. ابزار خواندن ما نتوانست گزارش CNBC را باز کند؛ جزئیات از Amazon و از مقایسهٔ چند رسانه آمده است.</p>
+      <p class="source">منبع: <a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" target="_blank" rel="noopener">About Amazon</a> · ۱ دسامبر ۲۰۲۶، و <a href="https://newscord.org/article/amazon-unveils-ergo-open-weight-ai-model-for-agentic-coding-at-aws-reinvent-las--Story_20261202_Amazonentersopenweig349d4ca6" target="_blank" rel="noopener">NewsCord (مقایسهٔ ۱۴ رسانه)</a> · ۲ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">۰۴</span><span class="pill is">علم اطلاعات · حریم خصوصی</span></div>
+      <h3>Google اجازه می‌دهد سابقهٔ جست‌وجو را نگه دارید بی‌آنکه برای آموزش هوش مصنوعی به کار رود</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Google از اوایل امسال فعالیت کاربران در Search، Maps، Shopping، News، Translate و سرویس‌های دیگر را برای آموزش هوش مصنوعی مولد به کار می‌برد و تنها راه خروج، خاموش کردن کامل سابقهٔ جست‌وجو بود. پس از انتقاد گروه‌هایی مانند EFF و Consumer Federation of America، شرکت Google تنظیمی جداگانه اضافه می‌کند که جلوی استفاده از فعالیت‌های آیندهٔ Search برای آموزش هوش مصنوعی را می‌گیرد. این تنظیم طی چند ماه آینده در سراسر جهان عرضه می‌شود.</p>
+      <p><span class="label">چرا مهم است</span>جدا کردن «داده‌ام را برای خودم نگه دار» از «با داده‌ام مدل آموزش بده» اصل پایه‌ای محدودیت هدف است؛ نمونهٔ خوبی برای آموزش طراحی رضایت است.</p>
+      <p class="caveat">توجه: این تنظیم فقط فعالیت‌های آینده را پوشش می‌دهد؛ روشن نیست داده‌هایی که پیش‌تر استفاده شده‌اند را می‌توان از آموزش کنار گذاشت یا نه.</p>
+      <p class="source">منبع: <a href="https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/" target="_blank" rel="noopener">TechCrunch</a> · ۳۰ نوامبر ۲۰۲۶، و <a href="https://support.google.com/websearch/answer/17024959" target="_blank" rel="noopener">راهنمای Google Search</a></p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">۰۵</span><span class="pill is">علم اطلاعات · ارتباطات علمی</span></div>
+      <h3>Google DeepMind عامل‌هایی منتشر کرد که از مقاله‌ها داده استخراج و ارجاع‌ها را بررسی می‌کنند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>افزونهٔ تازهٔ Scientific Literature برای Google Antigravity یک Dataset Curator دارد که داده‌ها را از PDF، شکل‌ها و فایل‌های پیوست بیرون می‌کشد و هر مقدار را به جای آن در مقاله پیوند می‌دهد، و یک Citation Checker که منابع را با CrossRef و OpenAlex مقایسه می‌کند و می‌سنجد که آیا هر منبع واقعاً ادعای نسبت‌داده‌شده را پشتیبانی می‌کند یا نه. DeepMind امتیاز F1 برابر ۰٫۶۵ برای استخراج داده و دقت ۹۰٪ اما بازیابی ۷۰٪ برای یافتن ارجاع‌های نادرست گزارش می‌کند.</p>
+      <p><span class="label">چرا مهم است</span>بررسی ارجاع و گردآوری داده از کارهای اصلی کتابخانه‌ها و سلامت پژوهش است؛ نرخ‌های خطای منتشرشده نشان می‌دهد این عامل‌ها به بازبینی انسانی نیاز دارند، و این برای آموزش مطلب مفیدی است.</p>
+      <p class="caveat">توجه: آزمون ارجاع‌ها فقط روی ۱۷ مقاله انجام شده و این ابزارها نمی‌توانند مقاله‌های پولی را بخوانند.</p>
+      <p class="source">منبع: <a href="https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/" target="_blank" rel="noopener">Google DeepMind</a> · ۱ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۶</span><span class="pill field">کل حوزه · قانون · پلتفرم‌ها</span></div>
+      <h3>اتحادیهٔ اروپا تعهدهای Meta زیر Digital Services Act را از نظر قانونی الزام‌آور کرد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>کمیسیون اروپا تعهدهای Meta را پذیرفت که گزارش محتوای غیرقانونی و اعتراض به تصمیم‌های نظارت بر محتوا را برای کاربران اروپایی Facebook و Instagram آسان‌تر کند، و آن‌ها را الزام‌آور کرد. Meta چهار ماه فرصت دارد آن‌ها را اجرا کند. این پاسخی به یافته‌های مقدماتی کمیسیون در اکتبر ۲۰۲۵ است و Meta را در این بخش از جریمهٔ احتمالی نجات می‌دهد.</p>
+      <p><span class="label">چرا مهم است</span>نشان می‌دهد DSA در عمل چگونه اجرا می‌شود: با تغییر طراحی مسیرهای گزارش و اعتراض، که مستقیماً موضوعی در تجربهٔ کاربری و حکمرانی اطلاعات است.</p>
+      <p class="caveat">توجه: صفحهٔ کمیسیون نمی‌گوید کدام بخش‌های دیگر تحقیقاتش دربارهٔ Meta هنوز باز است.</p>
+      <p class="source">منبع: <a href="https://digital-strategy.ec.europa.eu/en/news/commission-accepts-metas-commitments-under-dsa-simplify-reporting-illegal-content-and-challenging" target="_blank" rel="noopener">کمیسیون اروپا</a> · ۳۰ نوامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">۰۷</span><span class="pill field">کل حوزه · مراکز داده · قانون</span></div>
+      <h3>کنگرهٔ آمریکا لایحهٔ صدور مجوزی را تصویب کرد که مراکز داده را به پرداخت هزینهٔ تقویت شبکهٔ برق وامی‌دارد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>مجلس نمایندگان در ۱ دسامبر قانون Bipartisan American Affordability and Jobs Act را با ۲۴۹ رأی موافق در برابر ۱۷۶ رأی مخالف، پس از سنا، تصویب کرد؛ بنابراین برای امضا نزد Trump می‌رود که از آن حمایت می‌کند. این قانون صدور مجوز برای پروژه‌های انرژی و خطوط انتقال برق را سریع‌تر و مهلت شکایت در دادگاه را کوتاه‌تر می‌کند؛ بر پایهٔ تحلیل‌های مستقل، مراکز داده در ده سال حدود ۵۵ میلیارد دلار برای خطوط انتقال خواهند پرداخت.</p>
+      <p><span class="label">چرا مهم است</span>هزینه و سرعت ساخت مراکز دادهٔ هوش مصنوعی در آمریکا بر قیمت رایانش ابری و جاهایی که توان محاسباتی برای پژوهش در دسترس است اثر می‌گذارد.</p>
+      <p class="caveat">توجه: بیشتر نمایندگان دموکرات، گروه‌های محیط‌زیستی و گروه‌های بومی با این لایحه مخالف بودند. اعداد صرفه‌جویی برآوردی‌اند.</p>
+      <p class="source">منبع: <a href="https://www.deseret.com/politics/2026/12/01/house-passes-major-permitting-reform-bill/" target="_blank" rel="noopener">Deseret News</a> · ۱ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><span class="num">۰۸</span><span class="pill ai">هوش مصنوعی · ابزارها · تجربهٔ کاربری</span></div>
+      <h3>Claude اکنون برنامهٔ ویژهٔ Apple Watch برای گفت‌وگوی صوتی دارد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Anthropic برنامهٔ Claude را برای Apple Watch در همهٔ طرح‌ها، از جمله طرح رایگان، منتشر کرد. کاربران با صدا با Claude حرف می‌زنند؛ صفحه نشان می‌دهد در حال گوش دادن، فکر کردن یا صحبت کردن است، و در صورت اجازه می‌تواند از یادآورها، مکان و تقویم استفاده کند. این برنامه به watchOS 26 و یک iPhone جفت‌شده با آخرین نسخهٔ برنامهٔ Claude نیاز دارد.</p>
+      <p><span class="label">چرا مهم است</span>دستیارهای فقط‌صوتی روی صفحه‌های کوچک پرسش‌های تازه‌ای در طراحی و حریم خصوصی پیش می‌کشند، مثلاً اینکه کاربر چگونه منابع را ببیند و کنترل کند دستیار به کدام دادهٔ شخصی دسترسی دارد.</p>
+      <p class="source">منبع: <a href="https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/" target="_blank" rel="noopener">TechCrunch</a> · ۱ دسامبر ۲۰۲۶</p>
     </li>
   </ol>
 </section>
@@ -423,47 +406,46 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 <section>
   <h2>ارزش دنبال کردن</h2>
   <ul class="watch">
-    <li><strong>سخنرانی اصلی AWS امروز، با حضور Sam Altman</strong>Matt Garman ساعت ۸:۳۰ صبح به وقت Las Vegas سخنرانی می‌کند؛ AWS به کنترل‌هایی برای عامل‌های هوش مصنوعی، مانند هویت جداگانه برای هر عامل و نظارت مستقل، و شاید یک مدل شاخص تازه اشاره کرده است. <a href="https://itwire.com/business-it-news/data/aws-re-invent-2026-project-c2-hunts-one-in-a-million-bugs-with-maths-and-quick-takes-aim-at-office" target="_blank" rel="noopener">iTWire</a> · ۱ دسامبر ۲۰۲۶</li>
-    <li><strong>گزارش: Anthropic اطلاعیه‌ای دربارهٔ رمزنگاری پساکوانتومی در دست دارد</strong>به گفتهٔ منابع Reuters، اطلاعیه‌ای دربارهٔ امنیت و رمزنگاری پساکوانتومی ممکن است تا ۷ دسامبر منتشر شود، پس از شایعه‌هایی دربارهٔ ضعف در RSA؛ هیچ‌چیز تأیید نشده است. <a href="https://www.reuters.com/technology/anthropic-plans-announcement-around-security-post-quantum-encryption-sources-say-2026-11-30/" target="_blank" rel="noopener">Reuters</a> · ۳۰ نوامبر ۲۰۲۶</li>
-    <li><strong>پردازنده‌های تازه برای عامل‌های هوش مصنوعی</strong>Nuvacore، که مدیران پیشین بخش تراشهٔ Apple آن را بنیان گذاشته‌اند، بیش از ۲۰۰ میلیون دلار برای یک CPU مرکز داده بر پایهٔ Arm جذب کرد که برای کارهای گام‌به‌گام عامل‌ها طراحی شده است. <a href="https://www.thestar.com.my/tech/tech-news/2026/11/30/chip-startup-nuvacore-raises-more-than-200-million-at-22-billion-valuation-to-build-new-cpu" target="_blank" rel="noopener">The Star (Reuters)</a> · ۳۰ نوامبر ۲۰۲۶</li>
+    <li><strong>Jensen Huang پنجشنبه به‌طور علنی شهادت می‌دهد</strong>Huang در ۱ دسامبر در جلسه‌ای غیرعلنی و زیر سوگند به پرسش‌های دو کمیتهٔ مجلس نمایندگان پاسخ داد؛ امروز مشاور حقوقی ارشد Nvidia و در ۳ دسامبر خود Huang در کمیتهٔ بانکداری سنا حاضر می‌شوند. انتظار می‌رود کنترل صادرات تراشه به چین موضوع اصلی باشد. <a href="https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-congress-senate-leadership-elections/" target="_blank" rel="noopener">CBS News</a> · ۱ دسامبر ۲۰۲۶</li>
+    <li><strong>پرسش‌هایی دربارهٔ وضع مالی OpenAI</strong>گزارش‌هایی به نقل از Financial Times و The Information می‌گویند OpenAI در بستن یک دور سرمایه‌گذاری ۲۰ میلیارد دلاری با دشواری روبه‌روست و ممکن است امسال حدود ۴۵ میلیارد دلار نقدینگی مصرف کند؛ OpenAI این را تأیید نکرده است. <a href="https://www.aiaffairs.com/markets/openai-20-billion-funding-round-investor-concerns/" target="_blank" rel="noopener">AI Affairs</a> · ۲ دسامبر ۲۰۲۶</li>
   </ul>
 </section>
 
 <section>
   <h2>سه ویدیوی برتر</h2>
-  <p class="note">امروز YouTube بیشتر بررسی‌های ما را مسدود کرد، پس تعداد بازدید دو ویدیو «تأیید نشده» است. ویدیوی Claude Desktop از یک کانال کوچک است: کانال بزرگ‌تری با ویدیوی تازه در این موضوع پیدا نکردیم. شناسهٔ ویدیوی عامل‌ها در یک صفحهٔ فهرست پادکست تأیید شد، نه در خود YouTube.</p>
+  <p class="note">امروز YouTube تعداد بازدیدها را نشان نداد، پس بازدید هر سه ویدیو «تأیید نشده» است. ویدیوی تازه‌ای در این موضوع‌ها از دانشگاه‌ها یا کانال رسمی Anthropic پیدا نکردیم، پس این سه از سازندگان مستقل‌اند.</p>
   <ol class="cards">
     <li class="card video">
       <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
-      <h3>How to Turn Claude Artifacts Into Desktop Apps</h3>
-      <div class="facts"><span><b>کانال:</b> Beyond the AI Bubble</span><span><b>تاریخ انتشار:</b> ۲۵ نوامبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
-      <p><span class="label">دربارهٔ چیست</span>این ویدیو قابلیت آزمایشی تازهٔ «Install as app» را در برنامهٔ دسکتاپ Claude برای Windows و Mac نشان می‌دهد که یک artifact را به برنامه‌ای با آیکون و پنجرهٔ خودش تبدیل می‌کند؛ نمونهٔ آن ابزاری برای تغییر نام عکس‌هاست که با یک دستور ساخته شده. همچنین توضیح می‌دهد برنامه چه مجوزهایی می‌خواهد و چه محدودیت‌هایی دارد: باید آنلاین و واردشده باشید، سقف استفاده اعمال می‌شود و برای Enterprise به‌طور پیش‌فرض خاموش است.</p>
-      <p><span class="label">چرا ارزش دیدن دارد</span>نگاهی ملموس و صادقانه به تازه‌ترین کاری که با Claude Desktop می‌توان کرد، همراه با محدودیت‌هایش.</p>
-      <button type="button" class="yt" data-id="S2Dz5HAe_mg" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/S2Dz5HAe_mg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
-      <p class="source"><a href="https://www.youtube.com/watch?v=S2Dz5HAe_mg" target="_blank" rel="noopener">تماشا در YouTube</a></p>
+      <h3>Claude's 7 New Features Explained (And Why You Should Care)</h3>
+      <div class="facts"><span><b>کانال:</b> Eric Tech</span><span><b>تاریخ انتشار:</b> ۲۳ نوامبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>یک مهندس نرم‌افزار هفت قابلیت Claude را که در پنج روز منتشر شدند مرور می‌کند، از جمله Meetings، Whiteboards، Sheets، Data، connectorهای تعاملی و تم‌های Claude Code. برای هر کدام نشان می‌دهد چه کاری می‌کند و در مقایسه با برنامه‌های پولی هنوز کجا کم می‌آورد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>مروری سریع و نقادانه بر تازه‌ترین کارهایی که در برنامهٔ Claude می‌شود کرد، نه فقط تعریف و تمجید.</p>
+      <button type="button" class="yt" data-id="o6gKpAdho6g" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/o6gKpAdho6g/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=o6gKpAdho6g" target="_blank" rel="noopener">تماشا در YouTube</a></p>
     </li>
     <li class="card video">
       <div class="card-top"><span class="num">V2</span><span class="pill video">ویرایش ویدیو با Claude</span></div>
-      <h3>How to Configure Claude with Davinci Resolve and Edit Videos with AI.</h3>
-      <div class="facts"><span><b>کانال:</b> VID SHEPHERD</span><span><b>تاریخ انتشار:</b> ۱۰ سپتامبر ۲۰۲۶</span><span><b>بازدید:</b> حدود ۲۵ هزار</span></div>
-      <p><span class="label">دربارهٔ چیست</span>Claude از طریق سرور MCP تازهٔ DaVinci Resolve 21.1 به این نرم‌افزار وصل می‌شود و سپس با دستورهای زبان ساده تدوین می‌کند. یک پروژه می‌سازد، فیلم‌ها را وارد می‌کند، برداشت‌های تکراری و سکوت‌ها را حذف می‌کند، ضبط دوم یک گوشی را با شکل موج صدا همگام می‌کند و آن را به‌صورت تصویر در تصویر قرار می‌دهد.</p>
-      <p><span class="label">چرا ارزش دیدن دارد</span>نشان می‌دهد Claude درون یک نرم‌افزار تدوین حرفه‌ای کار می‌کند، نه فقط با اجرای اسکریپت.</p>
-      <button type="button" class="yt" data-id="jE9OAeeeB-Y" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/jE9OAeeeB-Y/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
-      <p class="source"><a href="https://www.youtube.com/watch?v=jE9OAeeeB-Y" target="_blank" rel="noopener">تماشا در YouTube</a></p>
+      <h3>How to Edit Videos With Claude, Step-by-Step Tutorial.</h3>
+      <div class="facts"><span><b>کانال:</b> Enkay Studio</span><span><b>تاریخ انتشار:</b> ۱۶ اکتبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>این آموزش یک ویدیوی واقعی را با Claude Code و Remotion تدوین می‌کند، از نصب Remotion و آماده کردن فیلم‌ها تا دادن دستورهای تدوین به Claude. سپس پیش‌نویس اول Claude را بازبینی و اصلاح می‌کند، آن را با نسخهٔ اصلی مقایسه می‌کند و ویدیوی نهایی را خروجی می‌گیرد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>کل چرخه را صادقانه نشان می‌دهد، از جمله اصلاح‌هایی که اولین تدوین هوش مصنوعی هنوز لازم دارد.</p>
+      <button type="button" class="yt" data-id="tgIASFjupN8" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/tgIASFjupN8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=tgIASFjupN8" target="_blank" rel="noopener">تماشا در YouTube</a></p>
     </li>
     <li class="card video">
       <div class="card-top"><span class="num">V3</span><span class="pill video">ساخت عامل‌های هوش مصنوعی با Claude</span></div>
-      <h3>Claude Managed Agents Q&amp;A: Evals, CI/CD and Multi-Tenancy (Part 4 of 4) — Anthropic</h3>
-      <div class="facts"><span><b>کانال:</b> AI Engineer</span><span><b>تاریخ انتشار:</b> ۱۲ اکتبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
-      <p><span class="label">دربارهٔ چیست</span>مهندسان Anthropic به پرسش‌ها دربارهٔ اجرای Claude Managed Agents در محیط واقعی پاسخ می‌دهند: تعریف عامل‌ها به‌صورت YAML در خط لولهٔ CI/CD، ساخت ارزیابی از نشست‌های گذشته با معیارهای امتیازدهی، و یک فضای کاری برای هر مشتری. آن‌ها همچنین به معیارهای پایان برای کارهای طولانی، عامل‌های هماهنگ‌کننده که کار را به زیرعامل‌ها می‌سپارند و sandboxهای میزبانی‌شده توسط خود کاربر می‌پردازند.</p>
-      <p><span class="label">چرا ارزش دیدن دارد</span>تیم سازندهٔ محصول به پرسش‌های عملیاتی واقعی پاسخ می‌دهد؛ این ویدیو مجموعه‌ای را که در خلاصه‌های پیشین آمده بود کامل می‌کند.</p>
-      <button type="button" class="yt" data-id="QSeaZ6qHyXs" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/QSeaZ6qHyXs/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
-      <p class="source"><a href="https://www.youtube.com/watch?v=QSeaZ6qHyXs" target="_blank" rel="noopener">تماشا در YouTube</a></p>
+      <h3>Build your FIRST AI Agent with Claude (in 5 mins)</h3>
+      <div class="facts"><span><b>کانال:</b> Jay E | RoboNuggets</span><span><b>تاریخ انتشار:</b> ۲۵ نوامبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>یک راهنمای کوتاه برای مبتدیان: عامل چیست، راه‌اندازی Claude Code، انتخاب مدل، افزودن حافظه و ساخت یک عامل سادهٔ فهرست کارها. سپس عامل را از گوشی فرمان می‌دهد، آن را به‌صورت یک روال زمان‌بندی‌شده اجرا می‌کند و به یک مهارت (skill) قابل استفادهٔ دوباره تبدیل می‌کند.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>در چند دقیقه کل مسیر از اولین عامل تا یک مهارت زمان‌بندی‌شده و قابل استفادهٔ دوباره را نشان می‌دهد و برای دانشجویانی که تازه با عامل‌ها آشنا می‌شوند مناسب است.</p>
+      <button type="button" class="yt" data-id="7cX9Jqgi7_I" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/7cX9Jqgi7_I/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=7cX9Jqgi7_I" target="_blank" rel="noopener">تماشا در YouTube</a></p>
     </li>
   </ol>
 </section>
 
-<footer>گردآوری‌شده با جست‌وجوی وب در ۱ دسامبر ۲۰۲۶. خلاصه‌ها با کلمات خود عامل نوشته شده‌اند؛ برای گزارش کامل روی پیوندها کلیک کنید.</footer>
+<footer>گردآوری‌شده با جست‌وجوی وب در ۲ دسامبر ۲۰۲۶. خلاصه‌ها با کلمات خود عامل نوشته شده‌اند؛ برای گزارش کامل روی پیوندها کلیک کنید.</footer>
 </div>
 
 
@@ -471,6 +453,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <h2>All digests · <span class="fa" lang="fa">همهٔ خلاصه‌ها</span></h2>
   <ul>
     <!-- ARCHIVE:START -->
+    <li><a href="digests/2026-12-02.html">2026-12-02</a></li>
     <li><a href="digests/2026-12-01.html">2026-12-01</a></li>
     <li><a href="digests/2026-11-30.html">2026-11-30</a></li>
     <li><a href="digests/2026-11-29.html">2026-11-29</a></li>
