@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News digest 20 Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column, dated masthead with a language switch, stacked cards with a coloured category stripe. */
+:root {
+  --bg: #f3f5f8; --surface: #ffffff; --ink: #17212c; --muted: #586473; --line: #dbe1e8; --accent: #1d5bb8;
+  --cat-ai: #4a3fc4; --cat-ai-bg: #ecebfb; --cat-is: #0d7468; --cat-is-bg: #e2f3f0;
+  --cat-field: #9a5a00; --cat-field-bg: #fbf0dc; --cat-video: #b02a4c; --cat-video-bg: #fbe6ec;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-fa: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+    --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+    --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+  --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+  --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+  color-scheme: dark;
+}
+
+/* Daily colour: --h (hue) is set by the script from the digest date. */
+:root { --h: 215; --bg: hsl(var(--h) 30% 96%); --accent: hsl(var(--h) 65% 38%); --hero-a: hsl(var(--h) 70% 42%); --hero-b: hsl(calc(var(--h) + 45) 70% 55%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); } }
+:root[data-theme="dark"] { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.page { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 24px; }
+.switch { display: flex; gap: 8px; justify-content: flex-end; }
+.switch button {
+  font: 600 0.9rem var(--font-body); padding: 6px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.switch button[lang="fa"] { font-family: var(--font-fa); }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang { display: flex; flex-direction: column; gap: 40px; }
+.lang[hidden] { display: none; }
+.lang[lang="fa"] { font-family: var(--font-fa); line-height: 1.9; }
+.lang[lang="fa"] h1, .lang[lang="fa"] h2, .lang[lang="fa"] h3 { font-family: var(--font-fa); font-weight: 700; letter-spacing: 0; }
+.lang[lang="fa"] .label { text-transform: none; letter-spacing: 0; }
+header.masthead { border-bottom: 3px solid var(--ink); padding-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
+.masthead h1 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.masthead .hello { margin: 0; font-size: 1.15rem; color: var(--accent); font-weight: 600; }
+.masthead .date { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.masthead .archive { font-size: 0.9rem; }
+.overview { font-size: 1.1rem; margin: 0; }
+.note { margin: 0; color: var(--muted); font-size: 0.9rem; border-inline-start: 3px solid var(--line); padding-inline-start: 12px; }
+section { display: flex; flex-direction: column; gap: 16px; }
+section > h2 { font-family: var(--font-display); font-size: 1.45rem; margin: 0; text-wrap: balance; }
+.cards { display: flex; flex-direction: column; gap: 16px; list-style: none; margin: 0; padding: 0; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--stripe, var(--line));
+  border-radius: 8px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.card.ai { --stripe: var(--cat-ai); } .card.is { --stripe: var(--cat-is); }
+.card.field { --stripe: var(--cat-field); } .card.video { --stripe: var(--cat-video); }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.pill { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; padding: 3px 10px; border-radius: 999px; }
+.lang[lang="fa"] .pill { letter-spacing: 0; font-size: 0.8rem; }
+.pill.ai { color: var(--cat-ai); background: var(--cat-ai-bg); } .pill.is { color: var(--cat-is); background: var(--cat-is-bg); }
+.pill.field { color: var(--cat-field); background: var(--cat-field-bg); } .pill.video { color: var(--cat-video); background: var(--cat-video-bg); }
+.card h3 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.35; margin: 0; text-wrap: balance; }
+.card p { margin: 0; }
+.label { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); display: block; margin-bottom: 2px; }
+.caveat { color: var(--muted); font-size: 0.92rem; }
+.source { border-top: 1px solid var(--line); padding-top: 10px; font-size: 0.88rem; color: var(--muted); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.9rem; color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 600; }
+.watch { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.watch li { background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; padding: 14px 18px; }
+.watch strong { display: block; margin-bottom: 2px; }
+.archive-list { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 24px; }
+.archive-list h2 { font-size: 1.1rem; margin: 0; }
+.archive-list h2 .fa, .archive-list .fa { font-family: var(--font-fa); }
+.archive-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.archive-list a { display: inline-block; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; text-decoration: none; font-variant-numeric: tabular-nums; }
+.yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; }
+.yt img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.9; transition: opacity .2s; }
+.yt:hover img, .yt:focus-visible img { opacity: 1; }
+.yt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.yt .play { position: absolute; inset: 0; margin: auto; width: 68px; height: 48px; border-radius: 12px; background: rgba(204,0,0,.92); display: grid; place-items: center; }
+.yt .play::after { content: ""; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+.yt-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; display: block; }
+.hero { position: relative; height: 170px; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.quote { margin: 0; padding: 16px 20px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--accent); display: flex; flex-direction: column; gap: 6px; }
+.quote .q-label { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+.quote p { margin: 0; font-size: 1.15rem; line-height: 1.7; }
+.quote cite { font-style: normal; color: var(--muted); font-size: 0.88rem; }
+.icon-tile { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+.icon-tile svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card.ai .icon-tile { background: var(--cat-ai-bg); color: var(--cat-ai); }
+.card.is .icon-tile { background: var(--cat-is-bg); color: var(--cat-is); }
+.card.field .icon-tile { background: var(--cat-field-bg); color: var(--cat-field); }
+.poems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.poems .quote p { font-size: 1.02rem; }
+@media (max-width: 720px) { .poems { grid-template-columns: 1fr; } }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 480px) { .page { padding: 24px 16px 48px; } .card { padding: 16px; } }
+</style>
+</head>
+<body data-date="2026-12-20">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15.5 14.5h2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+</svg>
+
+<div class="page">
+
+<div class="switch" role="group" aria-label="Language">
+  <button type="button" id="btn-en" lang="en" aria-pressed="false">English</button>
+  <button type="button" id="btn-fa" lang="fa" aria-pressed="true">فارسی</button>
+</div>
+
+<div class="hero" aria-hidden="true"><canvas id="hero-art"></canvas></div>
+
+
+
+<!-- ===================== ENGLISH ===================== -->
+<div class="lang" lang="en" dir="ltr" id="content-en" hidden>
+
+<header class="masthead">
+  <p class="hello">Hello Kayvan,</p>
+  <h1>News digest</h1>
+  <div class="date">Sunday 20 December 2026</div>
+  <a class="archive" href="../index.html#archive">All digests</a>
+</header>
+
+<section>
+  <h2>Poems of the day</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">Ferdowsi</span>
+      <p>In the name of the Lord of soul and wisdom,<br>beyond whom no thought can rise.</p>
+      <cite>Ferdowsi, Shahnameh, opening line (c. 1010) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Saadi</span>
+      <p>As long as a man has not spoken,<br>his faults and his talents stay hidden.</p>
+      <cite>Saadi, Golestan (1258) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Hafez</span>
+      <p>At first, learning love and free thinking looked easy;<br>in the end my soul burned in earning these virtues.</p>
+      <cite>Hafez, Divan (14th century) · our own translation</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Overview</h2>
+  <p class="overview">The big debate of the weekend is about who may use AI to do AI research: Anthropic will block its next Opus model from helping outside users with language-model pretraining, while its own labs stay exempt, and critics call it anti-competitive. Friday also brought new models from Google (Gemini Helium), OpenAI (live video in ChatGPT) and Meta (Muse Glimmer 1.5, an open model that runs on one consumer GPU). For information science, an OpenAI study shows its own researchers often cannot say what their AI agents decided, the EFF wants an off switch for AI in Google Search for everyone, and CockroachDB stops publishing source code for new releases because of AI-driven bug hunting.</p>
+  <p class="note">The previous digest was on 2 December. Because today is Sunday, this digest covers Friday 18 and Saturday 19 December. YouTube blocked our reader today, so video dates and view counts could not be checked on YouTube itself.</p>
+</section>
+
+<section>
+  <h2>News</h2>
+  <ol class="cards">
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">01</span><span class="pill ai">Artificial intelligence · safety · ethics</span></div>
+      <h3>Anthropic will block Claude from helping outside users with AI pretraining research, but not its own labs</h3>
+      <p><span class="label">What happened</span>Co-founder Sam McCandlish said that, starting with the next Opus model, Claude will refuse work on pretraining large language models, such as data, tokenizers, architectures, optimizers and scaling; users will see the block and can continue on an older model. Anthropic says AI could soon find "compute multipliers" (tricks that cut the chips needed for a given capability) in hours, and it wants public models to stay near Claude Opus 5.5 level in this kind of research. Its own internal research is exempt, and the company says it would prefer laws with 60–90 day waiting periods for new models.</p>
+      <p><span class="label">Why it matters</span>A private company is deciding which research questions its tool will answer, and for whom; this raises access, fairness and research-freedom questions for universities that use these models in teaching and research.</p>
+      <p class="caveat">Note: critics, including Tim Sweeney, David Sacks and biologist Carl Bergstrom, call the move anti-competitive. Anthropic admits the filter will sometimes block legitimate work, and it also admitted that a hidden safeguard it used earlier this year was "the wrong choice".</p>
+      <p class="source">Source: <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic</a> · 18 Dec 2026; <a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noopener">TechCrunch</a> · 19 Dec 2026; <a href="https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs/" target="_blank" rel="noopener">The Decoder</a> · 19 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">02</span><span class="pill ai">Artificial intelligence · new model</span></div>
+      <h3>Google releases Gemini Helium, a cheaper, faster model for everyday work and agents</h3>
+      <p><span class="label">What happened</span>Gemini Helium replaces Gemini 4 Hydrogen at the same price ($1.50 per million input tokens, $7.50 per million output tokens) with a 1-million-token context window. It is the default for the new Gemini agent, is in the Gemini app for everyone, and is available through the Gemini API, AI Studio and Antigravity. On the Artificial Analysis Intelligence Index it matches Claude Opus 5.5 at a much lower cost per task.</p>
+      <p><span class="label">Why it matters</span>Strong models at lower prices make it cheaper to run many small agents in parallel, which changes the cost side of building information systems on top of AI.</p>
+      <p class="caveat">Note: the hallucination rate on the AA-Omniscience test rose to 18%, up from 8% for Hydrogen, so better reasoning scores do not mean more reliable facts.</p>
+      <p class="source">Source: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Google blog</a> · 18 Dec 2026; <a href="https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents/" target="_blank" rel="noopener">The Decoder</a> · 18 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">03</span><span class="pill is">Information systems · human oversight · research</span></div>
+      <h3>OpenAI study: its own researchers often cannot say what their AI agents decided</h3>
+      <p><span class="label">What happened</span>OpenAI measured how its research staff supervise the Codex agent. Codex made 16 times more research design decisions in November than in April but reported only about half of them in its final answers. In a quiz with 94 researchers, people were unsure 43% of the time about choices their agents had made, and on the most important decisions they were right only 51% of the time, against 33% by guessing; their own confidence did not predict their scores.</p>
+      <p><span class="label">Why it matters</span>This is a rare measured study of "human in the loop" in practice; it shows that oversight fails when agents do not record and explain their decisions, a core problem of information provenance and audit trails.</p>
+      <p class="caveat">Note: this is OpenAI's internal study of its own staff and has not been independently reviewed.</p>
+      <p class="source">Source: <a href="https://openai.com/index/human-oversight-of-ai-research" target="_blank" rel="noopener">OpenAI</a> · 18 Dec 2026; <a href="https://officechai.com/ai/openai-researchers-couldnt-say-what-decisions-their-ai-agents-made-even-on-key-experiments-internal-study/" target="_blank" rel="noopener">OfficeChai</a> · 19 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><span class="num">04</span><span class="pill is">Information science · search · privacy</span></div>
+      <h3>EFF asks Google to let everyone turn off AI in Search, after schools got that right in a $1 billion settlement</h3>
+      <p><span class="label">What happened</span>In a $1 billion settlement with the US Federal Trade Commission over turning Gemini on by default for children, Google agreed to offer a Search version without AI chatbot modes for under-13 users and to let schools switch AI features off. The Electronic Frontier Foundation now says this proves AI and Search can be separated, and it asks Google to give every user that choice without needing to log in. Meanwhile it offers a free extension, Just the Links, that hides AI summaries on Google and Bing.</p>
+      <p><span class="label">Why it matters</span>Whether users can choose a plain list of links instead of a generated answer is a central question for information retrieval, source attribution and information literacy teaching.</p>
+      <p class="caveat">Note: the FTC order takes effect only after a judge approves it. Google has not answered the EFF's request in the reports we found.</p>
+      <p class="source">Source: <a href="https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/" target="_blank" rel="noopener">TechCrunch</a> · 18 Dec 2026; <a href="https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law" target="_blank" rel="noopener">US FTC</a> · 16 Dec 2026; <a href="https://www.eff.org/press/releases/eff-launches-tool-help-people-take-control-ai" target="_blank" rel="noopener">EFF</a> · 14 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-chip"/></svg></span><span class="num">05</span><span class="pill ai">Artificial intelligence · open weights</span></div>
+      <h3>Meta's open Muse Glimmer 1.5 runs agent and coding work on a single consumer GPU</h3>
+      <p><span class="label">What happened</span>Meta released Muse Glimmer 1.5, a 30-billion-parameter multimodal model under the Apache 2.0 licence, with full-precision and 4-bit versions on Hugging Face. Meta says the 4-bit version can handle a 1-million-token context in about 32 GB of memory, so it runs offline on a single GPU or a Mac. It reports a score of 74.1 on the DeepSWE coding benchmark, ahead of similarly sized open models.</p>
+      <p><span class="label">Why it matters</span>A capable model that runs fully offline lets universities and libraries work with sensitive data without sending it to a cloud service.</p>
+      <p class="caveat">Note: all benchmark results come from Meta and have not been checked independently.</p>
+      <p class="source">Source: <a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener">Meta AI research blog</a> · 18 Dec 2026; <a href="https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/" target="_blank" rel="noopener">SiliconANGLE</a> · 18 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">06</span><span class="pill ai">Artificial intelligence · tools · multimodal</span></div>
+      <h3>ChatGPT can now see, listen and talk at the same time with GPT-Live-1.2</h3>
+      <p><span class="label">What happened</span>OpenAI's new voice model adds "full-duplex" live video: ChatGPT can watch through the phone camera or a shared screen while it listens and speaks. It is the default voice model for paid plans on iOS and Android, a lighter version serves free users, and the old Advanced Voice Mode is retired. Developers get it in the API with ten new voices and a setting that controls how quickly the model jumps in.</p>
+      <p><span class="label">Why it matters</span>Assistants that see a user's surroundings in real time raise new questions about consent, recording and what visual data is stored, which matter for privacy policies in schools and workplaces.</p>
+      <p class="caveat">Note: OpenAI says the camera is only active when the user turns on live video. Its claims of matching rival models on video tests give no published scores.</p>
+      <p class="source">Source: <a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener">OpenAI</a> · 18 Dec 2026; <a href="https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/" target="_blank" rel="noopener">SiliconANGLE</a> · 18 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">07</span><span class="pill field">Field-wide · security</span></div>
+      <h3>Fake "fixes" in GitHub bug reports for Codex and Claude Code spread malware</h3>
+      <p><span class="label">What happened</span>Attackers answered real bug reports with tailored fake fixes that tell users to paste a one-line PowerShell command; the command downloads and runs a malware loader disguised as a Microsoft tool. A researcher found 50 such comments from 36 accounts in 45 repositories, including OpenAI's Codex and Anthropic's Claude Code. The replies copy error messages and version numbers from each report, so they look relevant.</p>
+      <p><span class="label">Why it matters</span>Issue trackers are now an attack channel, and people (or AI agents) that copy commands from them are at risk; this is a good example for teaching about trust in user-generated technical information.</p>
+      <p class="caveat">Note: the final malware payload is not yet known. Moderation differed by project: the Claude Code thread was locked, while some comments on other projects were still visible.</p>
+      <p class="source">Source: <a href="https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/" target="_blank" rel="noopener">BleepingComputer</a> · 19 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">08</span><span class="pill is">Information systems · databases · open source</span></div>
+      <h3>CockroachDB stops publishing source code for new releases, citing AI-driven bug hunting</h3>
+      <p><span class="label">What happened</span>Cockroach Labs will no longer publish the source code of new CockroachDB and Pebble versions; the existing public code stays online but will not be updated. The company says AI tools can now find vulnerabilities in public code faster than customers can install patches, and that AI makes copying public codebases legally unclear. The licence itself does not change.</p>
+      <p><span class="label">Why it matters</span>A widely used distributed database becoming harder to audit is a real cost for researchers, teachers and customers; it may be an early sign that AI security fears push more infrastructure software away from open code.</p>
+      <p class="caveat">Note: critics on Hacker News say less visible code means less independent auditing, not more security.</p>
+      <p class="source">Source: <a href="https://www.cockroachlabs.com/blog/source-code-protection/" target="_blank" rel="noopener">Cockroach Labs blog</a> · 18 Dec 2026; <a href="https://thefactum.ai/articles/17a07a3e-d3ce-41fb-9b77-a8089b40ce75" target="_blank" rel="noopener">The Factum</a> · 18 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="num">09</span><span class="pill field">Field-wide · market</span></div>
+      <h3>Anthropic's market value passes $2 trillion before it joins the Nasdaq-100</h3>
+      <p><span class="label">What happened</span>Anthropic's shares rose about 12.8% on Friday to $155.07, taking its market value to roughly $2.07 trillion for the first time, a month after its November stock-market listing. Reports link the rise to its planned inclusion in the Nasdaq-100 index before the market opens on Monday 21 December, and to new analyst ratings.</p>
+      <p><span class="label">Why it matters</span>Index funds will now hold Anthropic automatically, which ties ordinary savings and pension funds more closely to the AI industry and to the policy decisions of a few AI companies.</p>
+      <p class="caveat">Note: share prices change daily; the figures are for Friday's close as reported by Dealroom, citing CNBC.</p>
+      <p class="source">Source: <a href="https://dealroom.co/news/183435-anthropic-tops-2t-market-cap-for-first-time-after-12-surge/" target="_blank" rel="noopener">Dealroom</a> · 18 Dec 2026</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>Worth watching</h2>
+  <ul class="watch">
+    <li><strong>Newsweek's class action against OpenAI</strong>Newsweek filed a proposed class action in New York on behalf of owners of newspapers, magazines and other periodicals whose work was used to train OpenAI's models; the lawyers say some academic publications fall in the class. The claims are not yet tested in court. <a href="https://casrai.org/news/newsweek-openai-publisher-copyright-class-action-2026" target="_blank" rel="noopener">CASRAI</a> · 18 Dec 2026, and <a href="https://www.cohenmilstein.com/newsweek-files-first-in-the-nation-copyright-class-action-against-openai/" target="_blank" rel="noopener">Cohen Milstein</a></li>
+    <li><strong>"Reject all" often does not stop tracking</strong>A large crawl of 40,215 websites, visited from the EU, found that 42% of sites where the "Reject all" button worked still loaded well-known trackers afterwards. The study is not peer-reviewed and its sample is not representative, but it drew wide attention on Hacker News this weekend. <a href="https://opendingo.com/research/2026-11-popular-websites" target="_blank" rel="noopener">OpenDingo</a> · updated 8 Dec 2026</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Top 3 videos</h2>
+  <p class="note">YouTube blocked our reader today, so view counts are "not confirmed" and dates come from other pages, as noted on each card. V1 is from Anthropic's official channel and V3 is a conference talk.</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
+      <h3>Five brand new ways to use Claude at work</h3>
+      <div class="facts"><span><b>Channel:</b> Anthropic (official)</span><span><b>Published:</b> not confirmed (November 2026, after the features launched)</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>A short official tour of five new things you can do in the Claude app: Meetings, Whiteboards, Sheets, Data and interactive connectors. Each one is shown with a concrete work task, from turning a call into a plan to analysing a table.</p>
+      <p><span class="label">Why it is worth watching</span>In four minutes it shows what the desktop app can now do, straight from the company that makes it.</p>
+      <button type="button" class="yt" data-id="t2Zo3YAJdj4" aria-label="Play video"><img src="https://i.ytimg.com/vi/t2Zo3YAJdj4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=t2Zo3YAJdj4" target="_blank" rel="noopener">Watch on YouTube</a> · listed on <a href="https://claude.com/resources/videos" target="_blank" rel="noopener">claude.com/resources/videos</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">Editing video with Claude</span></div>
+      <h3>How I Edit YouTube Videos With Claude Opus 5.5 (9 Tips + Free Prompt)</h3>
+      <div class="facts"><span><b>Channel:</b> Learn With Seb</span><span><b>Published:</b> not confirmed (the companion article is dated 19 Oct 2026)</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>A creator shows how he edits talking-head tutorials with Claude Code and the HyperFrames skill, from attaching separate camera and screen recordings to cutting bad takes and filler words. He also explains when to use a stronger or cheaper model and how to keep the presenter's face and voice unchanged.</p>
+      <p><span class="label">Why it is worth watching</span>It gives practical rules for an AI editing workflow, including a reusable prompt, instead of a one-off demo.</p>
+      <button type="button" class="yt" data-id="3hezDeLa354" aria-label="Play video"><img src="https://i.ytimg.com/vi/3hezDeLa354/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=3hezDeLa354" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://www.learnwithseb.com/blog/edit-youtube-videos-with-claude-opus-5-5/" target="_blank" rel="noopener">companion article</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">Creating AI agents with Claude</span></div>
+      <h3>1,000 Claude Agents Formalized Fermat's Last Theorem</h3>
+      <div class="facts"><span><b>Channel:</b> AI Engineer (talk by Lance Martin, Anthropic)</span><span><b>Published:</b> not confirmed (recorded at AI Engineer Code Summit, 10–12 Nov 2026)</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>An Anthropic engineer explains how one lead Claude agent and 999 helpers, each in its own sandbox with a shared Git repository and SQL database, split a huge Lean proof into small tasks. He shows why the first coordination design failed, how agents kept notes between sessions, and how every tool call was monitored.</p>
+      <p><span class="label">Why it is worth watching</span>It is a rare first-hand account of how a very large multi-agent system is organised, with lessons on shared state, memory and oversight.</p>
+      <button type="button" class="yt" data-id="wrfbI5eyLAI" aria-label="Play video"><img src="https://i.ytimg.com/vi/wrfbI5eyLAI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=wrfbI5eyLAI" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://ai.engineer/talks/wrfbI5eyLAI-1-000-claude-agents-formalized-fermats-last" target="_blank" rel="noopener">talk page</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>Collected by web search on 20 December 2026. Summaries are written in the agent's own words; follow the links for the full reports.</footer>
+</div>
+
+
+<!-- ===================== FARSI ===================== -->
+<div class="lang" lang="fa" dir="rtl" id="content-fa">
+
+<header class="masthead">
+  <p class="hello">سلام کیوان،</p>
+  <h1>خلاصهٔ اخبار</h1>
+  <div class="date">یکشنبه ۲۰ دسامبر ۲۰۲۶</div>
+  <a class="archive" href="../index.html#archive">همهٔ خلاصه‌ها</a>
+</header>
+
+<section>
+  <h2>شعرهای روز</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">فردوسی</span>
+      <p>به نام خداوند جان و خرد<br>کزین برتر اندیشه برنگذرد</p>
+      <cite>فردوسی، شاهنامه، بیت آغازین (حدود ۱۰۱۰ میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">سعدی</span>
+      <p>تا مرد سخن نگفته باشد<br>عیب و هنرش نهفته باشد</p>
+      <cite>سعدی، گلستان (۱۲۵۸ میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">حافظ</span>
+      <p>تحصیل عشق و رندی آسان نمود اول<br>آخر بسوخت جانم در کسب این فضایل</p>
+      <cite>حافظ، دیوان (سدهٔ چهاردهم میلادی)</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>نگاه کلی</h2>
+  <p class="overview">بحث اصلی این آخر هفته این است که چه کسی اجازه دارد با هوش مصنوعی پژوهش هوش مصنوعی کند: Anthropic مدل Opus بعدی خود را از کمک به کاربران بیرونی در پیش‌آموزش مدل‌های زبانی بازمی‌دارد، در حالی که آزمایشگاه‌های خودش معاف‌اند، و منتقدان این را ضدرقابتی می‌دانند. جمعه همچنین مدل‌های تازه‌ای از Google (یعنی Gemini Helium)، شرکت OpenAI (ویدیوی زنده در ChatGPT) و Meta (مدل باز Muse Glimmer 1.5 که روی یک کارت گرافیک خانگی اجرا می‌شود) آورد. در علم اطلاعات: پژوهشی از OpenAI نشان می‌دهد پژوهشگران خودش اغلب نمی‌دانند عامل‌های هوش مصنوعی‌شان چه تصمیم‌هایی گرفته‌اند، EFF می‌خواهد همه بتوانند هوش مصنوعی را در Google Search خاموش کنند، و CockroachDB به دلیل یافتن خودکار باگ‌ها با هوش مصنوعی، کد منبع نسخه‌های تازه را دیگر منتشر نمی‌کند.</p>
+  <p class="note">خلاصهٔ قبلی در ۲ دسامبر منتشر شد. چون امروز یکشنبه است، این خلاصه جمعه ۱۸ و شنبه ۱۹ دسامبر را پوشش می‌دهد. امروز YouTube به ابزار خواندن ما دسترسی نداد، پس تاریخ و تعداد بازدید ویدیوها در خود YouTube بررسی نشد.</p>
+</section>
+
+<section>
+  <h2>اخبار</h2>
+  <ol class="cards">
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۱</span><span class="pill ai">هوش مصنوعی · ایمنی · اخلاق</span></div>
+      <h3>Anthropic جلوی کمک Claude به پژوهش پیش‌آموزش هوش مصنوعی برای کاربران بیرونی را می‌گیرد، اما نه برای آزمایشگاه‌های خودش</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Sam McCandlish، از بنیان‌گذاران شرکت، گفت از مدل Opus بعدی، Claude کار روی پیش‌آموزش مدل‌های زبانی بزرگ، مانند داده، توکن‌سازها، معماری، بهینه‌سازها و مقیاس‌پذیری، را رد می‌کند؛ کاربران این مسدودسازی را می‌بینند و می‌توانند کار را با یک مدل قدیمی‌تر ادامه دهند. Anthropic می‌گوید هوش مصنوعی به‌زودی می‌تواند «ضریب‌های محاسباتی» (ترفندهایی که تراشهٔ لازم برای یک توانایی را کم می‌کنند) را در چند ساعت پیدا کند، و می‌خواهد مدل‌های عمومی در این نوع پژوهش نزدیک سطح Claude Opus 5.5 بمانند. پژوهش داخلی خود شرکت معاف است و شرکت می‌گوید قوانینی با دورهٔ انتظار ۶۰ تا ۹۰ روزه برای مدل‌های تازه را ترجیح می‌دهد.</p>
+      <p><span class="label">چرا مهم است</span>یک شرکت خصوصی تصمیم می‌گیرد ابزارش به کدام پرسش‌های پژوهشی و برای چه کسانی پاسخ دهد؛ این برای دانشگاه‌هایی که از این مدل‌ها در آموزش و پژوهش استفاده می‌کنند، پرسش‌هایی دربارهٔ دسترسی، انصاف و آزادی پژوهش پیش می‌کشد.</p>
+      <p class="caveat">توجه: منتقدانی از جمله Tim Sweeney، David Sacks و زیست‌شناس Carl Bergstrom این کار را ضدرقابتی می‌دانند. Anthropic می‌پذیرد که این فیلتر گاهی کار مشروع را هم مسدود می‌کند، و همچنین پذیرفت که یک سازوکار پنهان ایمنی که اوایل امسال به کار برده بود «انتخاب نادرستی» بود.</p>
+      <p class="source">منبع: <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic</a> · ۱۸ دسامبر ۲۰۲۶؛ <a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noopener">TechCrunch</a> · ۱۹ دسامبر ۲۰۲۶؛ <a href="https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs/" target="_blank" rel="noopener">The Decoder</a> · ۱۹ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">۰۲</span><span class="pill ai">هوش مصنوعی · مدل تازه</span></div>
+      <h3>Google مدل Gemini Helium را عرضه کرد؛ مدلی ارزان‌تر و سریع‌تر برای کارهای روزمره و عامل‌ها</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>مدل Gemini Helium با همان قیمت (۱٫۵۰ دلار برای هر میلیون توکن ورودی و ۷٫۵۰ دلار برای هر میلیون توکن خروجی) و پنجرهٔ زمینهٔ یک‌میلیون توکنی جای Gemini 4 Hydrogen را می‌گیرد. این مدل پیش‌فرض عامل تازهٔ Gemini است، در برنامهٔ Gemini برای همه در دسترس است و از راه Gemini API، AI Studio و Antigravity هم ارائه می‌شود. در شاخص Artificial Analysis Intelligence Index هم‌تراز Claude Opus 5.5 است، با هزینهٔ بسیار کمتر برای هر کار.</p>
+      <p><span class="label">چرا مهم است</span>مدل‌های قوی با قیمت کمتر اجرای هم‌زمان تعداد زیادی عامل کوچک را ارزان‌تر می‌کنند و بخش هزینهٔ ساخت سامانه‌های اطلاعاتی مبتنی بر هوش مصنوعی را تغییر می‌دهند.</p>
+      <p class="caveat">توجه: نرخ توهم (پاسخ ساختگی) در آزمون AA-Omniscience از ۸٪ در Hydrogen به ۱۸٪ رسیده است؛ یعنی امتیاز بهتر در استدلال به معنای درستی بیشتر اطلاعات نیست.</p>
+      <p class="source">منبع: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">وبلاگ Google</a> · ۱۸ دسامبر ۲۰۲۶؛ <a href="https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents/" target="_blank" rel="noopener">The Decoder</a> · ۱۸ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">۰۳</span><span class="pill is">سامانه‌های اطلاعاتی · نظارت انسانی · پژوهش</span></div>
+      <h3>پژوهش OpenAI: پژوهشگران خودش اغلب نمی‌دانند عامل‌های هوش مصنوعی‌شان چه تصمیمی گرفته‌اند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>OpenAI سنجید که کارکنان پژوهشی‌اش چگونه بر عامل Codex نظارت می‌کنند. Codex در نوامبر ۱۶ برابر آوریل تصمیم طراحی پژوهش گرفت، اما فقط حدود نیمی از آن‌ها را در پاسخ نهایی گزارش کرد. در آزمونی با ۹۴ پژوهشگر، آن‌ها در ۴۳٪ موارد دربارهٔ انتخاب‌های عامل‌هایشان مطمئن نبودند و در مهم‌ترین تصمیم‌ها فقط ۵۱٪ پاسخ درست دادند، در برابر ۳۳٪ با حدس تصادفی؛ اطمینان خودشان هم نمره‌شان را پیش‌بینی نمی‌کرد.</p>
+      <p><span class="label">چرا مهم است</span>این پژوهشی کم‌نظیر و سنجش‌شده از «انسان در حلقه» در عمل است؛ نشان می‌دهد وقتی عامل‌ها تصمیم‌هایشان را ثبت و توضیح ندهند، نظارت شکست می‌خورد، و این مسئلهٔ اصلی خاستگاه اطلاعات و ردپای حسابرسی است.</p>
+      <p class="caveat">توجه: این پژوهش داخلی OpenAI روی کارکنان خودش است و به‌طور مستقل داوری نشده است.</p>
+      <p class="source">منبع: <a href="https://openai.com/index/human-oversight-of-ai-research" target="_blank" rel="noopener">OpenAI</a> · ۱۸ دسامبر ۲۰۲۶؛ <a href="https://officechai.com/ai/openai-researchers-couldnt-say-what-decisions-their-ai-agents-made-even-on-key-experiments-internal-study/" target="_blank" rel="noopener">OfficeChai</a> · ۱۹ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><span class="num">۰۴</span><span class="pill is">علم اطلاعات · جست‌وجو · حریم خصوصی</span></div>
+      <h3>EFF از Google می‌خواهد همه بتوانند هوش مصنوعی را در جست‌وجو خاموش کنند، پس از آنکه مدرسه‌ها در یک توافق یک‌میلیارددلاری این حق را گرفتند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>شرکت Google در توافقی یک‌میلیارددلاری با کمیسیون تجارت فدرال آمریکا (FTC)، به دلیل روشن کردن پیش‌فرض Gemini برای کودکان، پذیرفت برای کاربران زیر ۱۳ سال نسخه‌ای از Search بدون حالت‌های گفت‌وگوی هوش مصنوعی ارائه دهد و به مدرسه‌ها اجازه دهد قابلیت‌های هوش مصنوعی را خاموش کنند. بنیاد Electronic Frontier Foundation اکنون می‌گوید این ثابت می‌کند هوش مصنوعی و جست‌وجو جداشدنی‌اند و از Google می‌خواهد این انتخاب را بدون نیاز به ورود به حساب به همهٔ کاربران بدهد. در این میان، افزونهٔ رایگان Just the Links را ارائه می‌کند که خلاصه‌های هوش مصنوعی را در Google و Bing پنهان می‌کند.</p>
+      <p><span class="label">چرا مهم است</span>اینکه کاربران بتوانند به‌جای پاسخ تولیدشده یک فهرست سادهٔ پیوندها را انتخاب کنند، پرسشی محوری برای بازیابی اطلاعات، ذکر منبع و آموزش سواد اطلاعاتی است.</p>
+      <p class="caveat">توجه: حکم FTC فقط پس از تأیید قاضی اجرایی می‌شود. در گزارش‌هایی که یافتیم، Google به درخواست EFF پاسخی نداده است.</p>
+      <p class="source">منبع: <a href="https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/" target="_blank" rel="noopener">TechCrunch</a> · ۱۸ دسامبر ۲۰۲۶؛ <a href="https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law" target="_blank" rel="noopener">FTC آمریکا</a> · ۱۶ دسامبر ۲۰۲۶؛ <a href="https://www.eff.org/press/releases/eff-launches-tool-help-people-take-control-ai" target="_blank" rel="noopener">EFF</a> · ۱۴ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-chip"/></svg></span><span class="num">۰۵</span><span class="pill ai">هوش مصنوعی · وزن‌های باز</span></div>
+      <h3>مدل باز Muse Glimmer 1.5 شرکت Meta کارهای عامل و برنامه‌نویسی را روی یک کارت گرافیک خانگی اجرا می‌کند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>شرکت Meta مدل Muse Glimmer 1.5 را منتشر کرد؛ یک مدل چندوجهی ۳۰ میلیارد پارامتری با مجوز Apache 2.0 که نسخه‌های کامل و ۴ بیتی آن روی Hugging Face است. به گفتهٔ Meta، نسخهٔ ۴ بیتی با حدود ۳۲ گیگابایت حافظه می‌تواند زمینهٔ یک‌میلیون توکنی را پردازش کند، پس روی یک کارت گرافیک یا یک Mac و بدون اینترنت اجرا می‌شود. Meta امتیاز ۷۴٫۱ در معیار برنامه‌نویسی DeepSWE را گزارش می‌کند که از مدل‌های باز هم‌اندازه بالاتر است.</p>
+      <p><span class="label">چرا مهم است</span>مدلی توانا که کاملاً آفلاین اجرا می‌شود به دانشگاه‌ها و کتابخانه‌ها امکان می‌دهد با داده‌های حساس کار کنند بی‌آنکه آن‌ها را به یک سرویس ابری بفرستند.</p>
+      <p class="caveat">توجه: همهٔ نتایج معیارها را خود Meta داده و به‌طور مستقل بررسی نشده‌اند.</p>
+      <p class="source">منبع: <a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener">وبلاگ پژوهشی Meta AI</a> · ۱۸ دسامبر ۲۰۲۶؛ <a href="https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/" target="_blank" rel="noopener">SiliconANGLE</a> · ۱۸ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">۰۶</span><span class="pill ai">هوش مصنوعی · ابزارها · چندوجهی</span></div>
+      <h3>ChatGPT با GPT-Live-1.2 اکنون هم‌زمان می‌بیند، می‌شنود و حرف می‌زند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>مدل صوتی تازهٔ OpenAI ویدیوی زندهٔ «دوطرفهٔ کامل» اضافه می‌کند: ChatGPT می‌تواند از راه دوربین گوشی یا صفحهٔ به‌اشتراک‌گذاشته‌شده ببیند و هم‌زمان گوش دهد و صحبت کند. این مدل پیش‌فرض صوتی طرح‌های پولی در iOS و Android است، نسخه‌ای سبک‌تر به کاربران رایگان می‌رسد و Advanced Voice Mode قدیمی کنار گذاشته شده است. توسعه‌دهندگان آن را با ده صدای تازه و تنظیمی برای سرعت وارد شدن مدل به گفت‌وگو در API دریافت می‌کنند.</p>
+      <p><span class="label">چرا مهم است</span>دستیارهایی که محیط کاربر را به‌طور زنده می‌بینند پرسش‌های تازه‌ای دربارهٔ رضایت، ضبط و نگهداری دادهٔ تصویری پیش می‌کشند که برای سیاست‌های حریم خصوصی در مدرسه‌ها و محل کار مهم است.</p>
+      <p class="caveat">توجه: OpenAI می‌گوید دوربین فقط وقتی کاربر ویدیوی زنده را روشن کند فعال است. ادعای هم‌ترازی با مدل‌های رقیب در آزمون‌های ویدیویی بدون انتشار امتیازها مطرح شده است.</p>
+      <p class="source">منبع: <a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener">OpenAI</a> · ۱۸ دسامبر ۲۰۲۶؛ <a href="https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/" target="_blank" rel="noopener">SiliconANGLE</a> · ۱۸ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۷</span><span class="pill field">کل حوزه · امنیت</span></div>
+      <h3>«راه‌حل‌های» جعلی در گزارش‌های باگ GitHub برای Codex و Claude Code بدافزار پخش می‌کنند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>مهاجمان به گزارش‌های واقعی باگ با راه‌حل‌های جعلی و متناسب پاسخ دادند که از کاربر می‌خواهد یک فرمان یک‌خطی PowerShell را اجرا کند؛ این فرمان یک بارگذار بدافزار را که خود را ابزار Microsoft جا می‌زند دانلود و اجرا می‌کند. یک پژوهشگر ۵۰ دیدگاه از این نوع از ۳۶ حساب در ۴۵ مخزن یافت، از جمله Codex شرکت OpenAI و Claude Code شرکت Anthropic. این پاسخ‌ها پیام‌های خطا و شمارهٔ نسخه را از هر گزارش کپی می‌کنند تا مرتبط به نظر برسند.</p>
+      <p><span class="label">چرا مهم است</span>سامانه‌های پیگیری مسئله اکنون یک مسیر حمله‌اند و افراد (یا عامل‌های هوش مصنوعی) که از آن‌ها فرمان کپی می‌کنند در خطرند؛ نمونهٔ خوبی برای آموزش اعتماد به اطلاعات فنی تولیدشده به دست کاربران است.</p>
+      <p class="caveat">توجه: بدافزار نهایی هنوز شناخته نشده است. برخورد پروژه‌ها متفاوت بود: گفت‌وگوی Claude Code قفل شد، اما برخی دیدگاه‌ها در پروژه‌های دیگر هنوز دیده می‌شدند.</p>
+      <p class="source">منبع: <a href="https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/" target="_blank" rel="noopener">BleepingComputer</a> · ۱۹ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">۰۸</span><span class="pill is">سامانه‌های اطلاعاتی · پایگاه داده · متن‌باز</span></div>
+      <h3>CockroachDB با اشاره به باگ‌یابی با هوش مصنوعی، انتشار کد منبع نسخه‌های تازه را متوقف می‌کند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>شرکت Cockroach Labs دیگر کد منبع نسخه‌های تازهٔ CockroachDB و Pebble را منتشر نمی‌کند؛ کد عمومی موجود آنلاین می‌ماند اما به‌روز نمی‌شود. شرکت می‌گوید ابزارهای هوش مصنوعی اکنون آسیب‌پذیری‌ها را در کد عمومی سریع‌تر از آنکه مشتریان وصله نصب کنند پیدا می‌کنند، و هوش مصنوعی وضعیت حقوقی کپی‌برداری از کدهای عمومی را مبهم کرده است. خود مجوز تغییری نمی‌کند.</p>
+      <p><span class="label">چرا مهم است</span>دشوارتر شدن ممیزی یک پایگاه دادهٔ توزیع‌شدهٔ پرکاربرد هزینه‌ای واقعی برای پژوهشگران، مدرسان و مشتریان است؛ شاید نشانهٔ اولیه‌ای باشد که نگرانی‌های امنیتی ناشی از هوش مصنوعی نرم‌افزارهای زیرساختی بیشتری را از کد باز دور کند.</p>
+      <p class="caveat">توجه: منتقدان در Hacker News می‌گویند کد کمتر دیدنی یعنی ممیزی مستقل کمتر، نه امنیت بیشتر.</p>
+      <p class="source">منبع: <a href="https://www.cockroachlabs.com/blog/source-code-protection/" target="_blank" rel="noopener">وبلاگ Cockroach Labs</a> · ۱۸ دسامبر ۲۰۲۶؛ <a href="https://thefactum.ai/articles/17a07a3e-d3ce-41fb-9b77-a8089b40ce75" target="_blank" rel="noopener">The Factum</a> · ۱۸ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="num">۰۹</span><span class="pill field">کل حوزه · بازار</span></div>
+      <h3>ارزش بازار Anthropic پیش از ورود به شاخص Nasdaq-100 از ۲ تریلیون دلار گذشت</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>سهام Anthropic روز جمعه حدود ۱۲٫۸٪ بالا رفت و به ۱۵۵٫۰۷ دلار رسید و ارزش بازار آن برای نخستین بار به حدود ۲٫۰۷ تریلیون دلار رسید؛ یک ماه پس از ورود شرکت به بورس در نوامبر. گزارش‌ها این رشد را به ورود برنامه‌ریزی‌شدهٔ آن به شاخص Nasdaq-100 پیش از گشایش بازار در دوشنبه ۲۱ دسامبر و به ارزیابی‌های تازهٔ تحلیلگران مرتبط می‌دانند.</p>
+      <p><span class="label">چرا مهم است</span>صندوق‌های شاخصی اکنون به‌طور خودکار سهام Anthropic را نگه می‌دارند و این، پس‌اندازها و صندوق‌های بازنشستگی معمولی را بیشتر به صنعت هوش مصنوعی و به تصمیم‌های سیاستی چند شرکت هوش مصنوعی گره می‌زند.</p>
+      <p class="caveat">توجه: قیمت سهام هر روز تغییر می‌کند؛ این اعداد مربوط به پایان معاملات جمعه به گزارش Dealroom و به نقل از CNBC است.</p>
+      <p class="source">منبع: <a href="https://dealroom.co/news/183435-anthropic-tops-2t-market-cap-for-first-time-after-12-surge/" target="_blank" rel="noopener">Dealroom</a> · ۱۸ دسامبر ۲۰۲۶</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>ارزش دنبال کردن</h2>
+  <ul class="watch">
+    <li><strong>دعوای گروهی Newsweek علیه OpenAI</strong>شرکت Newsweek در نیویورک یک دعوای گروهی پیشنهادی از طرف صاحبان روزنامه‌ها، مجله‌ها و دیگر نشریات ادواری که آثارشان برای آموزش مدل‌های OpenAI به کار رفته ثبت کرد؛ وکلا می‌گویند برخی نشریات دانشگاهی هم در این گروه جا می‌گیرند. این ادعاها هنوز در دادگاه بررسی نشده‌اند. <a href="https://casrai.org/news/newsweek-openai-publisher-copyright-class-action-2026" target="_blank" rel="noopener">CASRAI</a> · ۱۸ دسامبر ۲۰۲۶، و <a href="https://www.cohenmilstein.com/newsweek-files-first-in-the-nation-copyright-class-action-against-openai/" target="_blank" rel="noopener">Cohen Milstein</a></li>
+    <li><strong>دکمهٔ «Reject all» اغلب ردیابی را متوقف نمی‌کند</strong>یک بررسی گسترده روی ۴۰٬۲۱۵ وب‌سایت که از اتحادیهٔ اروپا بازدید شدند نشان داد در ۴۲٪ سایت‌هایی که دکمهٔ «Reject all» کار می‌کرد، ردیاب‌های شناخته‌شده پس از کلیک هم بارگذاری می‌شدند. این پژوهش داوری‌نشده است و نمونه‌اش نماینده نیست، اما این آخر هفته در Hacker News توجه زیادی جلب کرد. <a href="https://opendingo.com/research/2026-11-popular-websites" target="_blank" rel="noopener">OpenDingo</a> · به‌روزشده در ۸ دسامبر ۲۰۲۶</li>
+  </ul>
+</section>
+
+<section>
+  <h2>سه ویدیوی برتر</h2>
+  <p class="note">امروز YouTube به ابزار خواندن ما دسترسی نداد، پس تعداد بازدیدها «تأیید نشده» است و تاریخ‌ها از صفحه‌های دیگر آمده‌اند، همان‌طور که روی هر کارت گفته شده. V1 از کانال رسمی Anthropic و V3 یک سخنرانی کنفرانس است.</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
+      <h3>Five brand new ways to use Claude at work</h3>
+      <div class="facts"><span><b>کانال:</b> Anthropic (رسمی)</span><span><b>تاریخ انتشار:</b> تأیید نشده (نوامبر ۲۰۲۶، پس از عرضهٔ این قابلیت‌ها)</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>یک معرفی کوتاه و رسمی از پنج کار تازه که در برنامهٔ Claude می‌شود کرد: Meetings، Whiteboards، Sheets، Data و connectorهای تعاملی. هر کدام با یک کار واقعی نشان داده می‌شود، از تبدیل یک تماس به برنامهٔ کار تا تحلیل یک جدول.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>در چهار دقیقه، مستقیم از سازندهٔ برنامه، نشان می‌دهد برنامهٔ دسکتاپ اکنون چه کارهایی می‌کند.</p>
+      <button type="button" class="yt" data-id="t2Zo3YAJdj4" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/t2Zo3YAJdj4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=t2Zo3YAJdj4" target="_blank" rel="noopener">تماشا در YouTube</a> · فهرست‌شده در <a href="https://claude.com/resources/videos" target="_blank" rel="noopener">claude.com/resources/videos</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">ویرایش ویدیو با Claude</span></div>
+      <h3>How I Edit YouTube Videos With Claude Opus 5.5 (9 Tips + Free Prompt)</h3>
+      <div class="facts"><span><b>کانال:</b> Learn With Seb</span><span><b>تاریخ انتشار:</b> تأیید نشده (مقالهٔ همراه آن ۱۹ اکتبر ۲۰۲۶ تاریخ دارد)</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>یک سازندهٔ محتوا نشان می‌دهد چگونه آموزش‌های چهره‌به‌دوربین خود را با Claude Code و مهارت HyperFrames تدوین می‌کند، از پیوست کردن جداگانهٔ فیلم دوربین و صفحه تا حذف برداشت‌های بد و کلمه‌های زائد. او همچنین توضیح می‌دهد کی از مدل قوی‌تر یا ارزان‌تر استفاده کند و چگونه چهره و صدای گوینده دست‌نخورده بماند.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>به‌جای یک نمایش یک‌باره، قاعده‌های عملی یک روند تدوین با هوش مصنوعی را همراه با یک دستور (prompt) قابل استفادهٔ دوباره می‌دهد.</p>
+      <button type="button" class="yt" data-id="3hezDeLa354" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/3hezDeLa354/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=3hezDeLa354" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://www.learnwithseb.com/blog/edit-youtube-videos-with-claude-opus-5-5/" target="_blank" rel="noopener">مقالهٔ همراه</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">ساخت عامل‌های هوش مصنوعی با Claude</span></div>
+      <h3>1,000 Claude Agents Formalized Fermat's Last Theorem</h3>
+      <div class="facts"><span><b>کانال:</b> AI Engineer (سخنرانی Lance Martin از Anthropic)</span><span><b>تاریخ انتشار:</b> تأیید نشده (ضبط‌شده در AI Engineer Code Summit، ۱۰ تا ۱۲ نوامبر ۲۰۲۶)</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>یک مهندس Anthropic توضیح می‌دهد چگونه یک عامل اصلی Claude و ۹۹۹ عامل کمکی، هر کدام در محیط ایزولهٔ خود و با یک مخزن Git و پایگاه دادهٔ SQL مشترک، یک اثبات بزرگ در Lean را به کارهای کوچک تقسیم کردند. او نشان می‌دهد چرا طرح اول هماهنگی شکست خورد، عامل‌ها چگونه میان نشست‌ها یادداشت نگه داشتند و چگونه بر هر فراخوانی ابزار نظارت شد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>روایتی کم‌یاب و دست‌اول از سازمان‌دهی یک سامانهٔ چندعاملی بسیار بزرگ است، با درس‌هایی دربارهٔ وضعیت مشترک، حافظه و نظارت.</p>
+      <button type="button" class="yt" data-id="wrfbI5eyLAI" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/wrfbI5eyLAI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=wrfbI5eyLAI" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://ai.engineer/talks/wrfbI5eyLAI-1-000-claude-agents-formalized-fermats-last" target="_blank" rel="noopener">صفحهٔ سخنرانی</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>گردآوری‌شده با جست‌وجوی وب در ۲۰ دسامبر ۲۰۲۶. خلاصه‌ها با کلمات خود عامل نوشته شده‌اند؛ برای گزارش کامل روی پیوندها کلیک کنید.</footer>
+</div>
+
+
+
+
+
+</div>
+<script>
+(function () {
+  var en = document.getElementById("content-en");
+  var fa = document.getElementById("content-fa");
+  var bEn = document.getElementById("btn-en");
+  var bFa = document.getElementById("btn-fa");
+  function show(lang) {
+    var isFa = lang === "fa";
+    en.hidden = isFa;
+    fa.hidden = !isFa;
+    bEn.setAttribute("aria-pressed", String(!isFa));
+    bFa.setAttribute("aria-pressed", String(isFa));
+    document.documentElement.lang = isFa ? "fa" : "en";
+    try { localStorage.setItem("digest-lang", lang); } catch (e) {}
+  }
+  bEn.addEventListener("click", function () { show("en"); });
+  bFa.addEventListener("click", function () { show("fa"); });
+  var saved = null;
+  try { saved = localStorage.getItem("digest-lang"); } catch (e) {}
+  show(saved === "en" ? "en" : "fa");
+})();
+
+(function () {
+  document.querySelectorAll("button.yt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.className = "yt-frame";
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+      f.title = b.getAttribute("aria-label");
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+})();
+
+(function () {
+  var hues = [215, 160, 280, 25, 340, 195, 95];
+  var d = document.body.getAttribute("data-date") || "";
+  var t = Date.parse(d + "T00:00:00Z");
+  var day = isNaN(t) ? 0 : Math.floor(t / 86400000);
+  document.documentElement.style.setProperty("--h", hues[day % hues.length]);
+  var seed = day * 2654435761 >>> 0;
+  function rnd() { seed = (seed + 0x6D2B79F5) >>> 0; var x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }
+  var c = document.getElementById("hero-art");
+  if (!c || !c.getContext) return;
+  function draw() {
+    var s0 = day * 2654435761 >>> 0; seed = s0;
+    var r = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+    c.width = w * r; c.height = h * r;
+    var g = c.getContext("2d"); g.scale(r, r); g.clearRect(0, 0, w, h);
+    for (var i = 0; i < 16; i++) {
+      g.beginPath(); g.arc(rnd() * w, rnd() * h, 10 + rnd() * 70, 0, Math.PI * 2);
+      g.fillStyle = "rgba(255,255,255," + (0.04 + rnd() * 0.12) + ")"; g.fill();
+    }
+    for (var k = 0; k < 7; k++) {
+      var amp = 8 + rnd() * 28, freq = 0.004 + rnd() * 0.012, ph = rnd() * 6.3, y0 = h * (0.15 + rnd() * 0.7);
+      g.beginPath();
+      for (var x = 0; x <= w; x += 4) { var y = y0 + Math.sin(x * freq + ph) * amp + Math.sin(x * freq * 2.3 + ph) * amp * 0.3; if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+      g.strokeStyle = "rgba(255,255,255," + (0.18 + rnd() * 0.3) + ")"; g.lineWidth = 1 + rnd() * 2; g.stroke();
+    }
+  }
+  draw();
+  var to; window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(draw, 150); });
+})();
+</script>
+</body>
+</html>
