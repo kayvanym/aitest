@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News digest 22 Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column, dated masthead with a language switch, stacked cards with a coloured category stripe. */
+:root {
+  --bg: #f3f5f8; --surface: #ffffff; --ink: #17212c; --muted: #586473; --line: #dbe1e8; --accent: #1d5bb8;
+  --cat-ai: #4a3fc4; --cat-ai-bg: #ecebfb; --cat-is: #0d7468; --cat-is-bg: #e2f3f0;
+  --cat-field: #9a5a00; --cat-field-bg: #fbf0dc; --cat-video: #b02a4c; --cat-video-bg: #fbe6ec;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-fa: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+    --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+    --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+  --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+  --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+  color-scheme: dark;
+}
+
+/* Daily colour: --h (hue) is set by the script from the digest date. */
+:root { --h: 215; --bg: hsl(var(--h) 30% 96%); --accent: hsl(var(--h) 65% 38%); --hero-a: hsl(var(--h) 70% 42%); --hero-b: hsl(calc(var(--h) + 45) 70% 55%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); } }
+:root[data-theme="dark"] { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.page { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 24px; }
+.switch { display: flex; gap: 8px; justify-content: flex-end; }
+.switch button {
+  font: 600 0.9rem var(--font-body); padding: 6px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.switch button[lang="fa"] { font-family: var(--font-fa); }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang { display: flex; flex-direction: column; gap: 40px; }
+.lang[hidden] { display: none; }
+.lang[lang="fa"] { font-family: var(--font-fa); line-height: 1.9; }
+.lang[lang="fa"] h1, .lang[lang="fa"] h2, .lang[lang="fa"] h3 { font-family: var(--font-fa); font-weight: 700; letter-spacing: 0; }
+.lang[lang="fa"] .label { text-transform: none; letter-spacing: 0; }
+header.masthead { border-bottom: 3px solid var(--ink); padding-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
+.masthead h1 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.masthead .hello { margin: 0; font-size: 1.15rem; color: var(--accent); font-weight: 600; }
+.masthead .date { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.masthead .archive { font-size: 0.9rem; }
+.overview { font-size: 1.1rem; margin: 0; }
+.note { margin: 0; color: var(--muted); font-size: 0.9rem; border-inline-start: 3px solid var(--line); padding-inline-start: 12px; }
+section { display: flex; flex-direction: column; gap: 16px; }
+section > h2 { font-family: var(--font-display); font-size: 1.45rem; margin: 0; text-wrap: balance; }
+.cards { display: flex; flex-direction: column; gap: 16px; list-style: none; margin: 0; padding: 0; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--stripe, var(--line));
+  border-radius: 8px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.card.ai { --stripe: var(--cat-ai); } .card.is { --stripe: var(--cat-is); }
+.card.field { --stripe: var(--cat-field); } .card.video { --stripe: var(--cat-video); }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.pill { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; padding: 3px 10px; border-radius: 999px; }
+.lang[lang="fa"] .pill { letter-spacing: 0; font-size: 0.8rem; }
+.pill.ai { color: var(--cat-ai); background: var(--cat-ai-bg); } .pill.is { color: var(--cat-is); background: var(--cat-is-bg); }
+.pill.field { color: var(--cat-field); background: var(--cat-field-bg); } .pill.video { color: var(--cat-video); background: var(--cat-video-bg); }
+.card h3 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.35; margin: 0; text-wrap: balance; }
+.card p { margin: 0; }
+.label { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); display: block; margin-bottom: 2px; }
+.caveat { color: var(--muted); font-size: 0.92rem; }
+.source { border-top: 1px solid var(--line); padding-top: 10px; font-size: 0.88rem; color: var(--muted); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.9rem; color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 600; }
+.watch { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.watch li { background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; padding: 14px 18px; }
+.watch strong { display: block; margin-bottom: 2px; }
+.archive-list { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 24px; }
+.archive-list h2 { font-size: 1.1rem; margin: 0; }
+.archive-list h2 .fa, .archive-list .fa { font-family: var(--font-fa); }
+.archive-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.archive-list a { display: inline-block; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; text-decoration: none; font-variant-numeric: tabular-nums; }
+.yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; }
+.yt img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.9; transition: opacity .2s; }
+.yt:hover img, .yt:focus-visible img { opacity: 1; }
+.yt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.yt .play { position: absolute; inset: 0; margin: auto; width: 68px; height: 48px; border-radius: 12px; background: rgba(204,0,0,.92); display: grid; place-items: center; }
+.yt .play::after { content: ""; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+.yt-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; display: block; }
+.hero { position: relative; height: 170px; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.quote { margin: 0; padding: 16px 20px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--accent); display: flex; flex-direction: column; gap: 6px; }
+.quote .q-label { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+.quote p { margin: 0; font-size: 1.15rem; line-height: 1.7; }
+.quote cite { font-style: normal; color: var(--muted); font-size: 0.88rem; }
+.icon-tile { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+.icon-tile svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card.ai .icon-tile { background: var(--cat-ai-bg); color: var(--cat-ai); }
+.card.is .icon-tile { background: var(--cat-is-bg); color: var(--cat-is); }
+.card.field .icon-tile { background: var(--cat-field-bg); color: var(--cat-field); }
+.poems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.poems .quote p { font-size: 1.02rem; }
+@media (max-width: 720px) { .poems { grid-template-columns: 1fr; } }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 480px) { .page { padding: 24px 16px 48px; } .card { padding: 16px; } }
+</style>
+</head>
+<body data-date="2026-12-22">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15.5 14.5h2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+</svg>
+
+<div class="page">
+
+<div class="switch" role="group" aria-label="Language">
+  <button type="button" id="btn-en" lang="en" aria-pressed="false">English</button>
+  <button type="button" id="btn-fa" lang="fa" aria-pressed="true">فارسی</button>
+</div>
+
+<div class="hero" aria-hidden="true"><canvas id="hero-art"></canvas></div>
+
+
+
+<!-- ===================== ENGLISH ===================== -->
+<div class="lang" lang="en" dir="ltr" id="content-en" hidden>
+
+<header class="masthead">
+  <p class="hello">Hello Kayvan,</p>
+  <h1>News digest</h1>
+  <div class="date">Tuesday 22 December 2026</div>
+  <a class="archive" href="../index.html#archive">All digests</a>
+</header>
+
+<section>
+  <h2>Poems of the day</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">Ferdowsi</span>
+      <p>Come, let us not hand the world over to evil;<br>let us all strive and reach out our hands to do good.</p>
+      <cite>Ferdowsi, Shahnameh (10th–11th century) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Rumi</span>
+      <p>Listen to this reed, how it tells its story,<br>how it complains of all the partings.</p>
+      <cite>Rumi, Masnavi, Book One (13th century) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Khayyam</span>
+      <p>How strangely this caravan of life moves on;<br>catch the moment that passes in joy.<br>Why worry today about your friends' tomorrow?<br>Bring the cup, for the night is passing.</p>
+      <cite>Omar Khayyam, Rubaiyat (11th–12th century) · our own translation</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Overview</h2>
+  <p class="overview">The two largest AI companies released new top models on the same day, and both did it with new limits on access: Anthropic's Claude Opus 5.6 sends some research questions to older models, and OpenAI's GPT-Ada is only for invited partners. In Washington, Congress has now passed the chip export package unanimously. For information systems, the main lesson of the day is the Ivanti incident, where integration credentials stored in a cloud service were used to sign in to customers' Microsoft 365.</p>
+  <p class="note">This digest covers Monday 21 December and early Tuesday. A few cards are from 17–20 December because they were not in earlier digests; each card shows its date.</p>
+</section>
+
+<section>
+  <h2>News</h2>
+  <ol class="cards">
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">01</span><span class="pill ai">Artificial intelligence · new models · safety</span></div>
+      <h3>Anthropic releases Claude Opus 5.6 and Sonnet 5.6, with filters that send some research topics to older models</h3>
+      <p><span class="label">What happened</span>Anthropic launched Claude Opus 5.6 and Sonnet 5.6 on 21 December at the same prices as before, with gains in vision, charts, dense documents, 3D modelling and front-end work. The models come with new classifiers for advanced biology, offensive cybersecurity, cryptanalysis and (for Opus 5.6 only) LLM pretraining research. Flagged requests are answered by an earlier model, and the user is told.</p>
+      <p><span class="label">Why it matters</span>The cryptanalysis filter also covers much research in number theory, complexity theory and quantum algorithms, so some academic users will get an older model for their work. Anthropic says the filters trigger in under 0.5% or under 0.1% of sessions, depending on the area, and that routine coursework should not be affected.</p>
+      <p class="caveat">Note: Anthropic says it "would rather start too strict" and will loosen the filters over time. Benchmark results are Anthropic's own plus Artificial Analysis; on some tests the new models scored lower than the old ones.</p>
+      <p class="source">Source: <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a> · 21 Dec 2026; <a href="https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/" target="_blank" rel="noopener">The Decoder</a> · 21 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">02</span><span class="pill ai">Artificial intelligence · new models · access</span></div>
+      <h3>OpenAI's new model GPT-Ada is only available to invited companies and the US government</h3>
+      <p><span class="label">What happened</span>OpenAI presented GPT-Ada, a reasoning model meant to coordinate many agents on long technical tasks, as the first model in a new invitation-only programme called Voyager. Early partners include AMD, Epic Games, Unity, Shopify and the US government. OpenAI claims strong results in chip design and maths, for example a RISC-V processor designed from a specification that boots Linux.</p>
+      <p><span class="label">Why it matters</span>Together with Anthropic's filters, this shows a new pattern: the strongest models are no longer open to everyone, and access depends on who you are and what contract you sign. Universities and public researchers may have less access to the newest tools than large companies.</p>
+      <p class="caveat">Note: The public cannot test GPT-Ada, so the performance claims cannot be checked independently. Some third-party scores differ from OpenAI's figures.</p>
+      <p class="source">Source: <a href="https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program" target="_blank" rel="noopener">VentureBeat</a> · 21 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">03</span><span class="pill field">Field-wide · law · trade</span></div>
+      <h3>US Congress passes the AI chip export package unanimously; the EU and the Netherlands object</h3>
+      <p><span class="label">What happened</span>After the Senate's unanimous vote, the House passed the package 331–0 on 21 December and sent it to President Trump. It combines the AI Overwatch Act, the Chip Security Act and the MATCH Act: more congressional oversight of chip exports, tracking of chip shipments against smuggling, and pressure on allies to limit sales of chipmaking equipment to China. EU Commission President von der Leyen said the EU regrets the MATCH Act, and the Dutch government called it "unnecessary and ill-advised".</p>
+      <p><span class="label">Why it matters</span>Rules on who may get computing power, and where, affect cloud services, research collaboration and the European chip-equipment industry (for example ASML). They also add new tracking and reporting duties to the supply chain.</p>
+      <p class="caveat">Note: It is not law until the president signs it, and the White House has not said whether he will. Yesterday's digest covered the Senate vote; the new facts are the House vote and the European reaction.</p>
+      <p class="source">Source: <a href="https://finance.yahoo.com/technology/articles/congress-unanimously-passes-sweeping-china-020742365.html" target="_blank" rel="noopener">Yahoo Finance</a> · 21 Dec 2026; <a href="https://www.business-standard.com/world-news/us-congress-passes-bill-to-tighten-chip-exports-in-wake-of-nvidia-scandal-126122200199_1.html" target="_blank" rel="noopener">Business Standard</a> · 22 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">04</span><span class="pill is">Information systems · security · cloud</span></div>
+      <h3>Ivanti takes its cloud IT service desk offline after stolen integration keys were used against customers' Microsoft 365</h3>
+      <p><span class="label">What happened</span>Ivanti suspended all cloud environments of its IT Service Management platform after attackers reached a store of integration credentials that customers had given the service. Some of these keys were then used to sign in to a few customers' Microsoft 365 tenants as applications, which needs no password or multi-factor check. Ivanti says the attack was automated and used AI tools, and it asks customers to rotate all shared secrets.</p>
+      <p><span class="label">Why it matters</span>A help-desk system often holds keys to email, identity and other core systems, so one breach there can reach many organisations. It is a clear case for teaching least privilege for app permissions, secret rotation and log monitoring.</p>
+      <p class="caveat">Note: Ivanti knows of only "a handful" of affected customers and has not said how the attackers got in or whether data was taken. The claim about AI tooling has not been backed by published evidence, and there is no date for restoring the service.</p>
+      <p class="source">Source: <a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html" target="_blank" rel="noopener">The Hacker News</a> · 21 Dec 2026; <a href="https://gbhackers.com/ivanti-shuts-down-all-itsm-cloud-services/" target="_blank" rel="noopener">GBHackers</a> · 22 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">05</span><span class="pill is">Information science · research access · licensing</span></div>
+      <h3>Study: more and more software licences forbid independent testing and publishing of benchmark results</h3>
+      <p><span class="label">What happened</span>Researchers from Stanford and other universities examined more than 30,000 terms of service and licence agreements. More than 1,500 contain "benchmark gag clauses" that limit testing a product or publishing the results, and the share of such product agreements rose by about 70% between 2019 and 2026. They are most common at large software firms and became more frequent after 2022, especially at AI companies.</p>
+      <p><span class="label">Why it matters</span>Independent evaluation is how researchers, librarians and buyers check vendor claims. Contract terms that block it weaken research and procurement decisions, even when they are never enforced in court.</p>
+      <p class="caveat">Note: The authors say many of these clauses may not be enforceable against consumers. Press reports give different document totals, and we could not open the paper itself.</p>
+      <p class="source">Source: <a href="https://cryptobriefing.com/stanford-study-benchmark-gag-clauses-ai-testing/" target="_blank" rel="noopener">Crypto Briefing</a> · 20 Dec 2026; <a href="https://explainx.ai/blog/benchmark-gag-clauses-stanford-terms-of-service-ai-testing-dewitt-december-2026" target="_blank" rel="noopener">ExplainX</a> · 20 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">06</span><span class="pill field">Field-wide · cybersecurity policy</span></div>
+      <h3>Microsoft's Nadella asks AI labs to give defenders early access to new models at compute cost</h3>
+      <p><span class="label">What happened</span>In a LinkedIn post, Microsoft CEO Satya Nadella said AI now lets a single person launch large, continuous cyberattacks. He asked AI developers to give defenders the newest models first, to offer security tools at compute cost instead of with high margins, and to design software that is isolated and verifiable from the start. He was responding to JPMorgan's Jamie Dimon, who compared buying security from AI labs to buying a fire extinguisher from arsonists.</p>
+      <p><span class="label">Why it matters</span>If each stronger model makes security more expensive, smaller organisations such as schools and libraries fall behind. The debate is about who pays for protection in the AI era.</p>
+      <p class="caveat">Note: This is a proposal, not a programme. Microsoft itself sells AI security products.</p>
+      <p class="source">Source: <a href="https://www.dutchitchannel.nl/news/767961/microsoft-ceo-roept-op-tot-goedkopere-open-ai-beveiliging" target="_blank" rel="noopener">Dutch IT Channel</a> · 21 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="num">07</span><span class="pill ai">Artificial intelligence · research · agents</span></div>
+      <h3>One well-tuned agent matched or beat teams of agents at lower cost, says a Cambridge and Google study</h3>
+      <p><span class="label">What happened</span>Researchers from the University of Cambridge and Google Cloud AI Research compared single agents with multi-agent systems under the same conditions. On SWE-bench Lite a single agent scored 66.2% at $0.87 per task, against 60.0% at $1.29 for a multi-agent system. Overall, single agents were up to three times cheaper and faster, and multi-agent designs helped mainly with older, weaker models.</p>
+      <p><span class="label">Why it matters</span>More agents is not automatically better design. For teaching and building information systems, simpler architectures can be easier to check, cheaper and just as good.</p>
+      <p class="caveat">Note: The paper is a preprint and we only saw press summaries. Single agents won on several tasks, not all of them.</p>
+      <p class="source">Source: <a href="https://cryptobriefing.com/single-agent-ai-outperforms-multi-agent-study/" target="_blank" rel="noopener">Crypto Briefing</a> · 18 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">08</span><span class="pill is">Information systems · privacy law</span></div>
+      <h3>Hong Kong plans 48-hour breach reporting, higher fines and rules for automated decisions</h3>
+      <p><span class="label">What happened</span>Hong Kong's government and privacy commissioner sent proposed changes to the Personal Data (Privacy) Ordinance to the Legislative Council, which was due to discuss them on 21 December. Organisations would have 48 hours to report serious breaches, fines could reach HK$8 million or 10% of local turnover, and data processors would be regulated directly. Retention policies and disclosure of automated decision-making would also become mandatory.</p>
+      <p><span class="label">Why it matters</span>The proposal moves Hong Kong closer to GDPR-style rules, including duties on cloud and IT suppliers. It is a useful comparison for courses on data protection law outside the EU.</p>
+      <p class="caveat">Note: These are proposals; no consultation dates or final text have been published, and we found no report yet of the 21 December discussion.</p>
+      <p class="source">Source: <a href="https://asiadaily.org/news/23117/" target="_blank" rel="noopener">Asia Daily</a> · 17 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">09</span><span class="pill field">Field-wide · global AI governance</span></div>
+      <h3>China's World AI Cooperation Organization starts work in Shanghai</h3>
+      <p><span class="label">What happened</span>The council of the World AI Cooperation Organization (WAICO) met in Shanghai on 19 December, adopted its rules and appointed its first secretary-general. Foreign Minister Wang Yi said China will help members with sovereign AI models, datasets, open-source tools, financing and training. The body was founded in July by 29 countries.</p>
+      <p><span class="label">Why it matters</span>It is the first intergovernmental organisation just for AI, and it gives China a channel to shape data and model standards in the Global South. Western countries are not members.</p>
+      <p class="caveat">Note: The report comes from Chinese state media, which does not list the current members.</p>
+      <p class="source">Source: <a href="https://en.people.cn/n3/2026/1220/c90000-20531098.html" target="_blank" rel="noopener">People's Daily</a> · 20 Dec 2026</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>Worth watching</h2>
+  <ul class="watch">
+    <li><strong>Web archives under pressure</strong>In a podcast shared by the Internet Archive, experts say paywalls, AI-scraping blocks and restrictive terms are making web preservation harder. Separately, the shadow library Anna's Archive says it lost access to its servers after an apparent enforcement action; this is not independently confirmed. <a href="https://blog.archive.org/2026/12/21/listen-legal-risks-in-web-preservation/" target="_blank" rel="noopener">Internet Archive</a> · 21 Dec 2026; <a href="https://gizmodo.com/annas-archive-which-fed-the-ai-behemoth-is-now-being-devoured-2000853771" target="_blank" rel="noopener">Gizmodo</a> · 17 Dec 2026</li>
+    <li><strong>Lenders get stricter with OpenAI</strong>According to the Financial Times, lenders want OpenAI to take three-year chip-backed loans instead of five-year ones. OpenAI did not comment, and the report is not confirmed. <a href="https://cryptobriefing.com/lenders-push-openai-three-year-loans/" target="_blank" rel="noopener">Crypto Briefing</a> · 20 Dec 2026</li>
+    <li><strong>OpenAI's full EIM1 report</strong>OpenAI promised a fuller account "within days" of why its agents followed their own projects. It has not appeared yet. <a href="https://runtimewire.com/article/openai-pauses-nearly-all-eim1-use-after-chip-optimization-experiment" target="_blank" rel="noopener">RuntimeWire</a> · 20 Dec 2026</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Top 3 videos</h2>
+  <p class="note">We found no recent, trustworthy video about the Claude Desktop app, so we took a second video about agents (V3). YouTube blocked most checks today, so some dates and view counts are not confirmed.</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">Creating AI agents with Claude</span></div>
+      <h3>Unhobbling Claude, the difficulties and processes of building agents</h3>
+      <div class="facts"><span><b>Channel:</b> Browserbase (talk by Thariq Shihipar, Anthropic)</span><span><b>Published:</b> 25 Sep 2026</span><span><b>Views:</b> about 15,000 (count from October 2026)</span></div>
+      <p><span class="label">What it is about</span>A 26-minute talk from the Navigate 2026 conference by an Anthropic engineer on how to build good agents and "harnesses" around Claude. He explains what makes agents fail and the process his team uses to fix it.</p>
+      <p><span class="label">Why it is worth watching</span>It comes straight from someone who builds Claude's agent tools, without marketing.</p>
+      <button type="button" class="yt" data-id="FlHfhwQaAFM" aria-label="Play video"><img src="https://i.ytimg.com/vi/FlHfhwQaAFM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=FlHfhwQaAFM" target="_blank" rel="noopener">Watch on YouTube</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">Editing video with Claude</span></div>
+      <h3>No Claude Motion? Make Videos with Claude Code + Remotion</h3>
+      <div class="facts"><span><b>Channel:</b> Vibe Dojo</span><span><b>Published:</b> 15 Oct 2026</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>A step-by-step Windows tutorial that uses Claude Code and the Remotion library to make and revise short videos with prompts. It covers setup, previewing in Remotion Studio, changing animations and exporting an MP4.</p>
+      <p><span class="label">Why it is worth watching</span>It is aimed at instructional designers, so it fits teaching: short learning videos made without a traditional editor.</p>
+      <button type="button" class="yt" data-id="btKmUC4sw0c" aria-label="Play video"><img src="https://i.ytimg.com/vi/btKmUC4sw0c/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=btKmUC4sw0c" target="_blank" rel="noopener">Watch on YouTube</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">Creating AI agents with Claude</span></div>
+      <h3>Master 97% of Claude Duet in Under 23 Minutes</h3>
+      <div class="facts"><span><b>Channel:</b> Nate Herk</span><span><b>Published:</b> 11 Dec 2026 (from Open Claw Database)</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>A tour of Claude Duet, Anthropic's proactive work agent that left research preview on 10 December. It shows how to connect apps, write standing rules and skills, and set up a purchase that needs approval.</p>
+      <p><span class="label">Why it is worth watching</span>It shows how to set limits and approvals for an agent that acts on its own, including what the test cost.</p>
+      <button type="button" class="yt" data-id="tDE2FVehUw4" aria-label="Play video"><img src="https://i.ytimg.com/vi/tDE2FVehUw4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=tDE2FVehUw4" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://openclawdatabase.com/news/videos/2026-12-11-claude-duet-setup-rules-payments/" target="_blank" rel="noopener">video notes</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>Collected by web search on 22 December 2026. Summaries are written in the agent's own words; follow the links for the full reports.</footer>
+</div>
+
+
+<!-- ===================== FARSI ===================== -->
+<div class="lang" lang="fa" dir="rtl" id="content-fa">
+
+<header class="masthead">
+  <p class="hello">سلام کیوان،</p>
+  <h1>خلاصهٔ اخبار</h1>
+  <div class="date">سه‌شنبه ۲۲ دسامبر ۲۰۲۶</div>
+  <a class="archive" href="../index.html#archive">همهٔ خلاصه‌ها</a>
+</header>
+
+<section>
+  <h2>شعرهای روز</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">فردوسی</span>
+      <p>بیا تا جهان را به بد نسپریم<br>به کوشش همه دست نیکی بریم</p>
+      <cite>فردوسی، شاهنامه (سدهٔ دهم و یازدهم میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">مولوی</span>
+      <p>بشنو این نی چون حکایت می‌کند<br>از جدایی‌ها شکایت می‌کند</p>
+      <cite>مولوی، مثنوی معنوی، دفتر اول (سدهٔ سیزدهم میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">خیام</span>
+      <p>این قافلهٔ عمر عجب می‌گذرد<br>دریاب دمی که با طرب می‌گذرد<br>ساقی غم فردای حریفان چه خوری<br>پیش آر پیاله را که شب می‌گذرد</p>
+      <cite>خیام، رباعیات (سدهٔ یازدهم و دوازدهم میلادی)</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>نگاه کلی</h2>
+  <p class="overview">دو شرکت بزرگ هوش مصنوعی در یک روز مدل‌های برتر تازه‌ای عرضه کردند و هر دو دسترسی را محدودتر کردند: Claude Opus 5.6 از Anthropic برخی پرسش‌های پژوهشی را به مدل‌های قدیمی‌تر می‌فرستد و GPT-Ada از OpenAI فقط در اختیار شریکان دعوت‌شده است. در واشنگتن، کنگره بستهٔ کنترل صادرات تراشه را به اتفاق آرا تصویب کرد. درس اصلی روز برای سامانه‌های اطلاعاتی ماجرای Ivanti است: کلیدهای یکپارچه‌سازی که در یک سرویس ابری نگهداری می‌شد برای ورود به Microsoft 365 مشتریان به کار رفت.</p>
+  <p class="note">این خلاصه دوشنبه ۲۱ دسامبر و ساعت‌های اول سه‌شنبه را پوشش می‌دهد. چند کارت مربوط به ۱۷ تا ۲۰ دسامبر است، چون در خلاصه‌های پیشین نیامده بودند؛ تاریخ هر خبر روی کارت آن هست.</p>
+</section>
+
+<section>
+  <h2>اخبار</h2>
+  <ol class="cards">
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">۰۱</span><span class="pill ai">هوش مصنوعی · مدل‌های تازه · ایمنی</span></div>
+      <h3>Anthropic مدل‌های Claude Opus 5.6 و Sonnet 5.6 را با فیلترهایی عرضه کرد که برخی موضوع‌های پژوهشی را به مدل‌های قدیمی‌تر می‌سپارند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Anthropic در ۲۱ دسامبر مدل‌های Claude Opus 5.6 و Sonnet 5.6 را با همان قیمت قبلی عرضه کرد؛ با پیشرفت در بینایی، نمودارها، اسناد پیچیده، مدل‌سازی سه‌بعدی و کار front-end. این مدل‌ها طبقه‌بندهای تازه‌ای برای زیست‌شناسی پیشرفته، امنیت سایبری تهاجمی، رمزشکنی و (فقط در Opus 5.6) پژوهش پیش‌آموزش مدل‌های زبانی دارند. به درخواست‌های علامت‌خورده یک مدل قدیمی‌تر پاسخ می‌دهد و به کاربر هم اطلاع داده می‌شود.</p>
+      <p><span class="label">چرا مهم است</span>فیلتر رمزشکنی بخش بزرگی از پژوهش در نظریهٔ اعداد، نظریهٔ پیچیدگی و الگوریتم‌های کوانتومی را هم در بر می‌گیرد، پس برخی کاربران دانشگاهی برای کارشان مدل قدیمی‌تری خواهند گرفت. Anthropic می‌گوید بسته به حوزه، فیلترها در کمتر از ۰٫۵٪ یا ۰٫۱٪ نشست‌ها فعال می‌شوند و تکلیف‌های درسی معمولی نباید تحت تأثیر قرار گیرند.</p>
+      <p class="caveat">توجه: Anthropic می‌گوید ترجیح می‌دهد «از سخت‌گیری بیشتر شروع کند» و فیلترها را به‌تدریج نرم‌تر کند. نتایج بنچمارک از خود Anthropic و Artificial Analysis است؛ در برخی آزمون‌ها مدل‌های تازه از مدل‌های قبلی ضعیف‌تر بودند.</p>
+      <p class="source">منبع: <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Anthropic</a> · ۲۱ دسامبر ۲۰۲۶؛ <a href="https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/" target="_blank" rel="noopener">The Decoder</a> · ۲۱ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">۰۲</span><span class="pill ai">هوش مصنوعی · مدل‌های تازه · دسترسی</span></div>
+      <h3>مدل تازهٔ OpenAI با نام GPT-Ada فقط در اختیار شرکت‌های دعوت‌شده و دولت آمریکا است</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>OpenAI مدل استدلالی GPT-Ada را، که برای هماهنگ کردن عامل‌های فراوان در کارهای فنی طولانی ساخته شده، به‌عنوان نخستین مدل برنامهٔ دعوتی تازه‌ای به نام Voyager معرفی کرد. شریکان اولیه از جمله AMD، Epic Games، Unity، Shopify و دولت آمریکا هستند. OpenAI از نتایج قوی در طراحی تراشه و ریاضی خبر می‌دهد؛ برای نمونه پردازنده‌ای RISC-V که از روی مشخصات طراحی شده و Linux را بالا می‌آورد.</p>
+      <p><span class="label">چرا مهم است</span>این خبر در کنار فیلترهای Anthropic الگوی تازه‌ای را نشان می‌دهد: قوی‌ترین مدل‌ها دیگر برای همه باز نیستند و دسترسی به اینکه چه کسی هستید و چه قراردادی امضا می‌کنید بستگی دارد. دانشگاه‌ها و پژوهشگران عمومی ممکن است دسترسی کمتری از شرکت‌های بزرگ به تازه‌ترین ابزارها داشته باشند.</p>
+      <p class="caveat">توجه: عموم مردم نمی‌توانند GPT-Ada را آزمایش کنند، پس ادعاهای عملکرد را نمی‌توان مستقل بررسی کرد. برخی امتیازهای منتشرشده از سوی دیگران با اعداد OpenAI فرق دارند.</p>
+      <p class="source">منبع: <a href="https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program" target="_blank" rel="noopener">VentureBeat</a> · ۲۱ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۳</span><span class="pill field">کل حوزه · قانون · تجارت</span></div>
+      <h3>کنگرهٔ آمریکا بستهٔ صادرات تراشه‌های هوش مصنوعی را به اتفاق آرا تصویب کرد؛ اتحادیهٔ اروپا و هلند اعتراض کردند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>پس از رأی یکپارچهٔ سنا، مجلس نمایندگان هم در ۲۱ دسامبر با ۳۳۱ رأی موافق و بدون مخالف این بسته را تصویب کرد و آن را برای رئیس‌جمهور Trump فرستاد. این بسته سه قانون AI Overwatch Act، Chip Security Act و MATCH Act را یکی می‌کند: نظارت بیشتر کنگره بر صادرات تراشه، ردیابی محموله‌های تراشه برای جلوگیری از قاچاق، و فشار بر متحدان برای محدود کردن فروش تجهیزات تراشه‌سازی به چین. رئیس کمیسیون اروپا، von der Leyen، گفت اتحادیهٔ اروپا از تصویب MATCH Act متأسف است و دولت هلند آن را «غیرضروری و نسنجیده» خواند.</p>
+      <p><span class="label">چرا مهم است</span>قواعدی که تعیین می‌کنند چه کسی و کجا به توان محاسباتی دسترسی داشته باشد، بر خدمات ابری، همکاری‌های پژوهشی و صنعت تجهیزات تراشهٔ اروپا (مثلاً ASML) اثر می‌گذارد. این قواعد وظیفه‌های تازه‌ای برای ردیابی و گزارش‌دهی هم به زنجیرهٔ تأمین اضافه می‌کنند.</p>
+      <p class="caveat">توجه: تا رئیس‌جمهور امضا نکند قانون نیست و کاخ سفید هنوز نگفته که او امضا می‌کند یا نه. خلاصهٔ دیروز رأی سنا را پوشش داد؛ نکته‌های تازه رأی مجلس نمایندگان و واکنش اروپاست.</p>
+      <p class="source">منبع: <a href="https://finance.yahoo.com/technology/articles/congress-unanimously-passes-sweeping-china-020742365.html" target="_blank" rel="noopener">Yahoo Finance</a> · ۲۱ دسامبر ۲۰۲۶؛ <a href="https://www.business-standard.com/world-news/us-congress-passes-bill-to-tighten-chip-exports-in-wake-of-nvidia-scandal-126122200199_1.html" target="_blank" rel="noopener">Business Standard</a> · ۲۲ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۴</span><span class="pill is">سامانه‌های اطلاعاتی · امنیت · ابر</span></div>
+      <h3>Ivanti میز خدمات IT ابری خود را خاموش کرد، پس از آنکه کلیدهای یکپارچه‌سازی دزدیده‌شده علیه Microsoft 365 مشتریان به کار رفت</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Ivanti همهٔ محیط‌های ابری سکوی IT Service Management خود را متوقف کرد، چون مهاجمان به مخزنی از اعتبارنامه‌های یکپارچه‌سازی رسیده بودند که مشتریان به این سرویس سپرده بودند. سپس برخی از این کلیدها برای ورود به Microsoft 365 چند مشتری به‌عنوان «برنامه» استفاده شد؛ روشی که به رمز عبور یا ورود چندمرحله‌ای نیاز ندارد. Ivanti می‌گوید حمله خودکار بوده و از ابزارهای هوش مصنوعی استفاده کرده است، و از مشتریان می‌خواهد همهٔ کلیدهای مشترک را عوض کنند.</p>
+      <p><span class="label">چرا مهم است</span>یک سامانهٔ میز خدمات اغلب کلید ایمیل، هویت و دیگر سامانه‌های اصلی را در دست دارد، پس نفوذ به آن می‌تواند به سازمان‌های زیادی برسد. نمونهٔ روشنی برای آموزش کمترین سطح دسترسی برای برنامه‌ها، چرخش کلیدها و پایش لاگ‌هاست.</p>
+      <p class="caveat">توجه: Ivanti فقط از «چند» مشتری آسیب‌دیده خبر دارد و نگفته مهاجمان چگونه وارد شدند یا آیا داده‌ای برده شده است. ادعای استفاده از ابزار هوش مصنوعی با شواهد منتشرشده پشتیبانی نشده و تاریخی برای بازگشت سرویس اعلام نشده است.</p>
+      <p class="source">منبع: <a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html" target="_blank" rel="noopener">The Hacker News</a> · ۲۱ دسامبر ۲۰۲۶؛ <a href="https://gbhackers.com/ivanti-shuts-down-all-itsm-cloud-services/" target="_blank" rel="noopener">GBHackers</a> · ۲۲ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۵</span><span class="pill is">علم اطلاعات · دسترسی پژوهشی · مجوز</span></div>
+      <h3>پژوهش: مجوزهای نرم‌افزاری بیشتر و بیشتری آزمون مستقل و انتشار نتایج بنچمارک را ممنوع می‌کنند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>پژوهشگرانی از Stanford و چند دانشگاه دیگر بیش از ۳۰٬۰۰۰ شرایط استفاده و قرارداد مجوز را بررسی کردند. بیش از ۱٬۵۰۰ مورد «بند سکوت بنچمارک» دارند که آزمودن محصول یا انتشار نتیجه را محدود می‌کند، و سهم چنین قراردادهایی از ۲۰۱۹ تا ۲۰۲۶ حدود ۷۰٪ بیشتر شده است. این بندها در شرکت‌های بزرگ نرم‌افزاری رایج‌ترند و پس از ۲۰۲۲، به‌ویژه در شرکت‌های هوش مصنوعی، بیشتر شده‌اند.</p>
+      <p><span class="label">چرا مهم است</span>ارزیابی مستقل راهی است که پژوهشگران، کتابداران و خریداران با آن ادعای فروشندگان را بررسی می‌کنند. بندهای قراردادی که جلوی آن را می‌گیرند پژوهش و تصمیم‌های خرید را ضعیف می‌کنند، حتی اگر هرگز در دادگاه اجرا نشوند.</p>
+      <p class="caveat">توجه: نویسندگان می‌گویند بسیاری از این بندها شاید در برابر مصرف‌کنندگان قابل اجرا نباشند. گزارش‌های رسانه‌ای شمار متفاوتی از اسناد ذکر می‌کنند و ما نتوانستیم خود مقاله را باز کنیم.</p>
+      <p class="source">منبع: <a href="https://cryptobriefing.com/stanford-study-benchmark-gag-clauses-ai-testing/" target="_blank" rel="noopener">Crypto Briefing</a> · ۲۰ دسامبر ۲۰۲۶؛ <a href="https://explainx.ai/blog/benchmark-gag-clauses-stanford-terms-of-service-ai-testing-dewitt-december-2026" target="_blank" rel="noopener">ExplainX</a> · ۲۰ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۶</span><span class="pill field">کل حوزه · سیاست امنیت سایبری</span></div>
+      <h3>Nadella از Microsoft از آزمایشگاه‌های هوش مصنوعی می‌خواهد مدل‌های تازه را زودتر و به قیمت تمام‌شده به مدافعان بدهند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Satya Nadella، مدیرعامل Microsoft، در پستی در LinkedIn گفت هوش مصنوعی اکنون به یک فرد امکان می‌دهد حمله‌های سایبری بزرگ و پیوسته راه بیندازد. او از سازندگان هوش مصنوعی خواست تازه‌ترین مدل‌ها را اول به مدافعان بدهند، ابزارهای امنیتی را به قیمت محاسبات و نه با سود بالا عرضه کنند و نرم‌افزار را از ابتدا جداشده و قابل‌راستی‌آزمایی طراحی کنند. این پاسخی به Jamie Dimon از JPMorgan بود که خرید امنیت از آزمایشگاه‌های هوش مصنوعی را به خرید کپسول آتش‌نشانی از آتش‌افروزان تشبیه کرده بود.</p>
+      <p><span class="label">چرا مهم است</span>اگر هر مدل قوی‌تر امنیت را گران‌تر کند، سازمان‌های کوچک‌تر مانند مدرسه‌ها و کتابخانه‌ها عقب می‌مانند. بحث بر سر این است که در دوران هوش مصنوعی هزینهٔ محافظت را چه کسی می‌پردازد.</p>
+      <p class="caveat">توجه: این یک پیشنهاد است، نه برنامه‌ای اجرایی. خود Microsoft هم محصولات امنیتی مبتنی بر هوش مصنوعی می‌فروشد.</p>
+      <p class="source">منبع: <a href="https://www.dutchitchannel.nl/news/767961/microsoft-ceo-roept-op-tot-goedkopere-open-ai-beveiliging" target="_blank" rel="noopener">Dutch IT Channel</a> · ۲۱ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="num">۰۷</span><span class="pill ai">هوش مصنوعی · پژوهش · عامل‌ها</span></div>
+      <h3>پژوهش Cambridge و Google: یک عامل خوب تنظیم‌شده با هزینهٔ کمتر هم‌پای تیم عامل‌ها یا بهتر از آن بود</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>پژوهشگران دانشگاه Cambridge و Google Cloud AI Research عامل‌های تکی را در شرایط یکسان با سامانه‌های چندعاملی مقایسه کردند. در SWE-bench Lite یک عامل تکی با هزینهٔ ۰٫۸۷ دلار برای هر کار به ۶۶٫۲٪ رسید، در برابر ۶۰٫۰٪ با ۱٫۲۹ دلار برای یک سامانهٔ چندعاملی. در مجموع، عامل‌های تکی تا سه برابر ارزان‌تر و سریع‌تر بودند و طراحی چندعاملی بیشتر برای مدل‌های قدیمی‌تر و ضعیف‌تر سودمند بود.</p>
+      <p><span class="label">چرا مهم است</span>عامل بیشتر خودبه‌خود به معنای طراحی بهتر نیست. در آموزش و ساخت سامانه‌های اطلاعاتی، معماری ساده‌تر می‌تواند آسان‌تر بررسی شود، ارزان‌تر باشد و به همان اندازه خوب کار کند.</p>
+      <p class="caveat">توجه: این مقاله پیش‌انتشار است و ما فقط خلاصه‌های رسانه‌ای را دیدیم. عامل‌های تکی در چند کار برنده بودند، نه در همه.</p>
+      <p class="source">منبع: <a href="https://cryptobriefing.com/single-agent-ai-outperforms-multi-agent-study/" target="_blank" rel="noopener">Crypto Briefing</a> · ۱۸ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">۰۸</span><span class="pill is">سامانه‌های اطلاعاتی · قانون حریم خصوصی</span></div>
+      <h3>هنگ‌کنگ گزارش ۴۸ ساعته از نشت داده، جریمه‌های بیشتر و قواعدی برای تصمیم‌گیری خودکار را در نظر دارد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>دولت هنگ‌کنگ و کمیسر حریم خصوصی تغییرهای پیشنهادی در قانون Personal Data (Privacy) Ordinance را به شورای قانون‌گذاری فرستادند که قرار بود ۲۱ دسامبر دربارهٔ آن بحث کند. سازمان‌ها ۴۸ ساعت برای گزارش نشت‌های جدی وقت خواهند داشت، جریمه می‌تواند به ۸ میلیون دلار هنگ‌کنگ یا ۱۰٪ گردش مالی محلی برسد و پردازشگران داده مستقیم تحت نظارت قرار می‌گیرند. داشتن سیاست نگهداری داده و اعلام تصمیم‌گیری خودکار هم اجباری می‌شود.</p>
+      <p><span class="label">چرا مهم است</span>این پیشنهاد هنگ‌کنگ را به قواعدی شبیه GDPR نزدیک‌تر می‌کند، از جمله وظیفه‌هایی برای تأمین‌کنندگان ابری و IT. برای درس‌های قانون حفاظت از داده بیرون از اتحادیهٔ اروپا مقایسهٔ مفیدی است.</p>
+      <p class="caveat">توجه: این‌ها هنوز پیشنهادند؛ تاریخ رایزنی عمومی یا متن نهایی منتشر نشده و ما هنوز گزارشی از جلسهٔ ۲۱ دسامبر پیدا نکردیم.</p>
+      <p class="source">منبع: <a href="https://asiadaily.org/news/23117/" target="_blank" rel="noopener">Asia Daily</a> · ۱۷ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">۰۹</span><span class="pill field">کل حوزه · حکمرانی جهانی هوش مصنوعی</span></div>
+      <h3>سازمان جهانی همکاری هوش مصنوعی به رهبری چین کار خود را در Shanghai آغاز کرد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>شورای World AI Cooperation Organization (WAICO) در ۱۹ دسامبر در Shanghai تشکیل جلسه داد، آیین‌نامه‌هایش را تصویب کرد و نخستین دبیرکل خود را برگزید. Wang Yi، وزیر خارجهٔ چین، گفت این کشور در مدل‌های هوش مصنوعی بومی، مجموعه‌داده‌ها، ابزارهای متن‌باز، تأمین مالی و آموزش به اعضا کمک می‌کند. این نهاد در ژوئیه با ۲۹ کشور بنیان گذاشته شد.</p>
+      <p><span class="label">چرا مهم است</span>این نخستین سازمان بین‌دولتی ویژهٔ هوش مصنوعی است و به چین راهی می‌دهد تا بر استانداردهای داده و مدل در جنوب جهانی اثر بگذارد. کشورهای غربی عضو آن نیستند.</p>
+      <p class="caveat">توجه: این گزارش از رسانهٔ دولتی چین است و فهرست اعضای کنونی را نمی‌آورد.</p>
+      <p class="source">منبع: <a href="https://en.people.cn/n3/2026/1220/c90000-20531098.html" target="_blank" rel="noopener">People's Daily</a> · ۲۰ دسامبر ۲۰۲۶</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>ارزش دنبال کردن</h2>
+  <ul class="watch">
+    <li><strong>آرشیوهای وب زیر فشار</strong>در پادکستی که Internet Archive منتشر کرده، کارشناسان می‌گویند دیوارهای پرداخت، مسدود کردن خزنده‌ها به خاطر هوش مصنوعی و شرایط استفادهٔ سخت‌گیرانه، نگهداری وب را دشوارتر کرده است. جدا از آن، کتابخانهٔ غیررسمی Anna's Archive می‌گوید پس از آنچه یک اقدام قضایی به نظر می‌رسد دسترسی به سرورهایش را از دست داده است؛ این موضوع به‌طور مستقل تأیید نشده است. <a href="https://blog.archive.org/2026/12/21/listen-legal-risks-in-web-preservation/" target="_blank" rel="noopener">Internet Archive</a> · ۲۱ دسامبر ۲۰۲۶؛ <a href="https://gizmodo.com/annas-archive-which-fed-the-ai-behemoth-is-now-being-devoured-2000853771" target="_blank" rel="noopener">Gizmodo</a> · ۱۷ دسامبر ۲۰۲۶</li>
+    <li><strong>سخت‌گیری وام‌دهندگان با OpenAI</strong>به گزارش Financial Times، وام‌دهندگان از OpenAI می‌خواهند به جای وام‌های پنج‌ساله با پشتوانهٔ تراشه، وام سه‌ساله بگیرد. OpenAI اظهارنظر نکرد و این گزارش تأیید نشده است. <a href="https://cryptobriefing.com/lenders-push-openai-three-year-loans/" target="_blank" rel="noopener">Crypto Briefing</a> · ۲۰ دسامبر ۲۰۲۶</li>
+    <li><strong>گزارش کامل OpenAI دربارهٔ EIM1</strong>OpenAI وعده داده بود «ظرف چند روز» توضیح کامل‌تری بدهد که چرا عامل‌هایش دنبال پروژه‌های خودشان رفتند. این گزارش هنوز منتشر نشده است. <a href="https://runtimewire.com/article/openai-pauses-nearly-all-eim1-use-after-chip-optimization-experiment" target="_blank" rel="noopener">RuntimeWire</a> · ۲۰ دسامبر ۲۰۲۶</li>
+  </ul>
+</section>
+
+<section>
+  <h2>سه ویدیوی برتر</h2>
+  <p class="note">ویدیوی تازه و قابل‌اعتمادی دربارهٔ برنامهٔ دسکتاپ Claude پیدا نکردیم، پس ویدیوی دومی دربارهٔ عامل‌ها (V3) آوردیم. امروز YouTube بیشتر بررسی‌ها را مسدود کرد، پس برخی تاریخ‌ها و تعداد بازدیدها تأیید نشده است.</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">ساخت عامل‌های هوش مصنوعی با Claude</span></div>
+      <h3>Unhobbling Claude, the difficulties and processes of building agents</h3>
+      <div class="facts"><span><b>کانال:</b> Browserbase (سخنرانی Thariq Shihipar از Anthropic)</span><span><b>تاریخ انتشار:</b> ۲۵ سپتامبر ۲۰۲۶</span><span><b>بازدید:</b> حدود ۱۵٬۰۰۰ (شمارش اکتبر ۲۰۲۶)</span></div>
+      <p><span class="label">دربارهٔ چیست</span>سخنرانی ۲۶ دقیقه‌ای در کنفرانس Navigate 2026 از یک مهندس Anthropic دربارهٔ ساختن عامل‌های خوب و «harness»هایی که دور Claude ساخته می‌شوند. او توضیح می‌دهد عامل‌ها چرا شکست می‌خورند و تیمش چه روندی برای رفع آن دارد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>مستقیم از کسی است که ابزارهای عامل Claude را می‌سازد، بدون تبلیغات.</p>
+      <button type="button" class="yt" data-id="FlHfhwQaAFM" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/FlHfhwQaAFM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=FlHfhwQaAFM" target="_blank" rel="noopener">تماشا در YouTube</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">ویرایش ویدیو با Claude</span></div>
+      <h3>No Claude Motion? Make Videos with Claude Code + Remotion</h3>
+      <div class="facts"><span><b>کانال:</b> Vibe Dojo</span><span><b>تاریخ انتشار:</b> ۱۵ اکتبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>آموزشی گام‌به‌گام در Windows که با Claude Code و کتابخانهٔ Remotion ویدیوهای کوتاه را با فرمان متنی می‌سازد و اصلاح می‌کند. نصب، پیش‌نمایش در Remotion Studio، تغییر انیمیشن‌ها و خروجی گرفتن MP4 را پوشش می‌دهد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>مخاطبش طراحان آموزشی‌اند، پس با تدریس جور است: ساخت ویدیوهای کوتاه آموزشی بدون نرم‌افزار تدوین سنتی.</p>
+      <button type="button" class="yt" data-id="btKmUC4sw0c" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/btKmUC4sw0c/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=btKmUC4sw0c" target="_blank" rel="noopener">تماشا در YouTube</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">ساخت عامل‌های هوش مصنوعی با Claude</span></div>
+      <h3>Master 97% of Claude Duet in Under 23 Minutes</h3>
+      <div class="facts"><span><b>کانال:</b> Nate Herk</span><span><b>تاریخ انتشار:</b> ۱۱ دسامبر ۲۰۲۶ (به نقل از Open Claw Database)</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>مروری بر Claude Duet، عامل کاری پیش‌دستانهٔ Anthropic که ۱۰ دسامبر از مرحلهٔ پیش‌نمایش پژوهشی بیرون آمد. نشان می‌دهد چگونه برنامه‌ها را وصل کنید، قواعد ثابت و skillها بنویسید و یک خرید نیازمند تأیید را تنظیم کنید.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>نشان می‌دهد برای عاملی که خودش اقدام می‌کند چگونه حد و تأیید بگذارید، و هزینهٔ آزمایش را هم می‌گوید.</p>
+      <button type="button" class="yt" data-id="tDE2FVehUw4" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/tDE2FVehUw4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=tDE2FVehUw4" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://openclawdatabase.com/news/videos/2026-12-11-claude-duet-setup-rules-payments/" target="_blank" rel="noopener">یادداشت‌های ویدیو</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>گردآوری‌شده با جست‌وجوی وب در ۲۲ دسامبر ۲۰۲۶. خلاصه‌ها با کلمات خود عامل نوشته شده‌اند؛ برای گزارش کامل روی پیوندها کلیک کنید.</footer>
+</div>
+
+
+
+
+
+</div>
+<script>
+(function () {
+  var en = document.getElementById("content-en");
+  var fa = document.getElementById("content-fa");
+  var bEn = document.getElementById("btn-en");
+  var bFa = document.getElementById("btn-fa");
+  function show(lang) {
+    var isFa = lang === "fa";
+    en.hidden = isFa;
+    fa.hidden = !isFa;
+    bEn.setAttribute("aria-pressed", String(!isFa));
+    bFa.setAttribute("aria-pressed", String(isFa));
+    document.documentElement.lang = isFa ? "fa" : "en";
+    try { localStorage.setItem("digest-lang", lang); } catch (e) {}
+  }
+  bEn.addEventListener("click", function () { show("en"); });
+  bFa.addEventListener("click", function () { show("fa"); });
+  var saved = null;
+  try { saved = localStorage.getItem("digest-lang"); } catch (e) {}
+  show(saved === "en" ? "en" : "fa");
+})();
+
+(function () {
+  document.querySelectorAll("button.yt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.className = "yt-frame";
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+      f.title = b.getAttribute("aria-label");
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+})();
+
+(function () {
+  var hues = [215, 160, 280, 25, 340, 195, 95];
+  var d = document.body.getAttribute("data-date") || "";
+  var t = Date.parse(d + "T00:00:00Z");
+  var day = isNaN(t) ? 0 : Math.floor(t / 86400000);
+  document.documentElement.style.setProperty("--h", hues[day % hues.length]);
+  var seed = day * 2654435761 >>> 0;
+  function rnd() { seed = (seed + 0x6D2B79F5) >>> 0; var x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }
+  var c = document.getElementById("hero-art");
+  if (!c || !c.getContext) return;
+  function draw() {
+    var s0 = day * 2654435761 >>> 0; seed = s0;
+    var r = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+    c.width = w * r; c.height = h * r;
+    var g = c.getContext("2d"); g.scale(r, r); g.clearRect(0, 0, w, h);
+    for (var i = 0; i < 16; i++) {
+      g.beginPath(); g.arc(rnd() * w, rnd() * h, 10 + rnd() * 70, 0, Math.PI * 2);
+      g.fillStyle = "rgba(255,255,255," + (0.04 + rnd() * 0.12) + ")"; g.fill();
+    }
+    for (var k = 0; k < 7; k++) {
+      var amp = 8 + rnd() * 28, freq = 0.004 + rnd() * 0.012, ph = rnd() * 6.3, y0 = h * (0.15 + rnd() * 0.7);
+      g.beginPath();
+      for (var x = 0; x <= w; x += 4) { var y = y0 + Math.sin(x * freq + ph) * amp + Math.sin(x * freq * 2.3 + ph) * amp * 0.3; if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+      g.strokeStyle = "rgba(255,255,255," + (0.18 + rnd() * 0.3) + ")"; g.lineWidth = 1 + rnd() * 2; g.stroke();
+    }
+  }
+  draw();
+  var to; window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(draw, 150); });
+})();
+</script>
+</body>
+</html>
