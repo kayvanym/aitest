@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News digest 27 Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column, dated masthead with a language switch, stacked cards with a coloured category stripe. */
+:root {
+  --bg: #f3f5f8; --surface: #ffffff; --ink: #17212c; --muted: #586473; --line: #dbe1e8; --accent: #1d5bb8;
+  --cat-ai: #4a3fc4; --cat-ai-bg: #ecebfb; --cat-is: #0d7468; --cat-is-bg: #e2f3f0;
+  --cat-field: #9a5a00; --cat-field-bg: #fbf0dc; --cat-video: #b02a4c; --cat-video-bg: #fbe6ec;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-fa: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+    --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+    --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+  --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+  --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+  color-scheme: dark;
+}
+
+/* Daily colour: --h (hue) is set by the script from the digest date. */
+:root { --h: 215; --bg: hsl(var(--h) 30% 96%); --accent: hsl(var(--h) 65% 38%); --hero-a: hsl(var(--h) 70% 42%); --hero-b: hsl(calc(var(--h) + 45) 70% 55%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); } }
+:root[data-theme="dark"] { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.page { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 24px; }
+.switch { display: flex; gap: 8px; justify-content: flex-end; }
+.switch button {
+  font: 600 0.9rem var(--font-body); padding: 6px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.switch button[lang="fa"] { font-family: var(--font-fa); }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang { display: flex; flex-direction: column; gap: 40px; }
+.lang[hidden] { display: none; }
+.lang[lang="fa"] { font-family: var(--font-fa); line-height: 1.9; }
+.lang[lang="fa"] h1, .lang[lang="fa"] h2, .lang[lang="fa"] h3 { font-family: var(--font-fa); font-weight: 700; letter-spacing: 0; }
+.lang[lang="fa"] .label { text-transform: none; letter-spacing: 0; }
+header.masthead { border-bottom: 3px solid var(--ink); padding-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
+.masthead h1 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.masthead .hello { margin: 0; font-size: 1.15rem; color: var(--accent); font-weight: 600; }
+.masthead .date { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.masthead .archive { font-size: 0.9rem; }
+.overview { font-size: 1.1rem; margin: 0; }
+.note { margin: 0; color: var(--muted); font-size: 0.9rem; border-inline-start: 3px solid var(--line); padding-inline-start: 12px; }
+section { display: flex; flex-direction: column; gap: 16px; }
+section > h2 { font-family: var(--font-display); font-size: 1.45rem; margin: 0; text-wrap: balance; }
+.cards { display: flex; flex-direction: column; gap: 16px; list-style: none; margin: 0; padding: 0; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--stripe, var(--line));
+  border-radius: 8px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.card.ai { --stripe: var(--cat-ai); } .card.is { --stripe: var(--cat-is); }
+.card.field { --stripe: var(--cat-field); } .card.video { --stripe: var(--cat-video); }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.pill { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; padding: 3px 10px; border-radius: 999px; }
+.lang[lang="fa"] .pill { letter-spacing: 0; font-size: 0.8rem; }
+.pill.ai { color: var(--cat-ai); background: var(--cat-ai-bg); } .pill.is { color: var(--cat-is); background: var(--cat-is-bg); }
+.pill.field { color: var(--cat-field); background: var(--cat-field-bg); } .pill.video { color: var(--cat-video); background: var(--cat-video-bg); }
+.card h3 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.35; margin: 0; text-wrap: balance; }
+.card p { margin: 0; }
+.label { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); display: block; margin-bottom: 2px; }
+.caveat { color: var(--muted); font-size: 0.92rem; }
+.source { border-top: 1px solid var(--line); padding-top: 10px; font-size: 0.88rem; color: var(--muted); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.9rem; color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 600; }
+.watch { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.watch li { background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; padding: 14px 18px; }
+.watch strong { display: block; margin-bottom: 2px; }
+.archive-list { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 24px; }
+.archive-list h2 { font-size: 1.1rem; margin: 0; }
+.archive-list h2 .fa, .archive-list .fa { font-family: var(--font-fa); }
+.archive-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.archive-list a { display: inline-block; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; text-decoration: none; font-variant-numeric: tabular-nums; }
+.yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; }
+.yt img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.9; transition: opacity .2s; }
+.yt:hover img, .yt:focus-visible img { opacity: 1; }
+.yt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.yt .play { position: absolute; inset: 0; margin: auto; width: 68px; height: 48px; border-radius: 12px; background: rgba(204,0,0,.92); display: grid; place-items: center; }
+.yt .play::after { content: ""; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+.yt-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; display: block; }
+.hero { position: relative; height: 170px; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.quote { margin: 0; padding: 16px 20px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--accent); display: flex; flex-direction: column; gap: 6px; }
+.quote .q-label { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+.quote p { margin: 0; font-size: 1.15rem; line-height: 1.7; }
+.quote cite { font-style: normal; color: var(--muted); font-size: 0.88rem; }
+.icon-tile { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+.icon-tile svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card.ai .icon-tile { background: var(--cat-ai-bg); color: var(--cat-ai); }
+.card.is .icon-tile { background: var(--cat-is-bg); color: var(--cat-is); }
+.card.field .icon-tile { background: var(--cat-field-bg); color: var(--cat-field); }
+.poems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.poems .quote p { font-size: 1.02rem; }
+@media (max-width: 720px) { .poems { grid-template-columns: 1fr; } }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 480px) { .page { padding: 24px 16px 48px; } .card { padding: 16px; } }
+</style>
+</head>
+<body data-date="2026-12-27">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15.5 14.5h2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+</svg>
+
+<div class="page">
+
+<div class="switch" role="group" aria-label="Language">
+  <button type="button" id="btn-en" lang="en" aria-pressed="false">English</button>
+  <button type="button" id="btn-fa" lang="fa" aria-pressed="true">فارسی</button>
+</div>
+
+<div class="hero" aria-hidden="true"><canvas id="hero-art"></canvas></div>
+
+
+
+<!-- ===================== ENGLISH ===================== -->
+<div class="lang" lang="en" dir="ltr" id="content-en" hidden>
+
+<header class="masthead">
+  <p class="hello">Hello Kayvan,</p>
+  <h1>News digest</h1>
+  <div class="date">Sunday 27 December 2026</div>
+  <a class="archive" href="../index.html#archive">All digests</a>
+</header>
+
+<section>
+  <h2>Poems of the day</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">Saadi</span>
+      <p>Like a candle, you must burn yourself away for knowledge,<br>for without knowledge no one can come to know God.</p>
+      <cite>Saadi, Bustan (1257) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Hafez</span>
+      <p>A dark night, fear of the waves, and a whirlpool so terrible —<br>how could those travelling light on the shore know how we are?</p>
+      <cite>Hafez, Divan, first ghazal (14th century) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Rumi</span>
+      <p>This world is a mountain, and our deeds are a call;<br>the echo of every call comes back to us.</p>
+      <cite>Rumi, Masnavi, Book One (13th century) · our own translation</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Overview</h2>
+  <p class="overview">Attackers are now using AI "attack frameworks" at scale: Singapore's police link recent data breaches to them, more than 50 Chinese payment firms were hit through their ERP systems, and a Wall Street Journal investigation shows North Korean hackers using ChatGPT, Claude, Gemini and Grok at almost every step. For information retrieval, OpenAI has explained for the first time how ChatGPT search ranks results and how your memory and past chats can shape them. Regulators are busy too: India asks who is liable when AI agents overstep, and New York tightens rules for data centers, while SK hynix starts making the next generation of AI memory.</p>
+  <p class="note">This digest covers Wednesday 23 December to Sunday morning 27 December, because the holiday week was quiet; each card shows its date. No important new item about digital libraries or education was found today.</p>
+</section>
+
+<section>
+  <h2>News</h2>
+  <ol class="cards">
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">01</span><span class="pill is">Information systems · security</span></div>
+      <h3>AI attack frameworks behind breaches in Singapore and raids on 50+ Chinese payment firms</h3>
+      <p><span class="label">What happened</span>On 27 December Singapore's police and Cyber Security Agency said recent data breaches, including one at NHG Health that exposed data of about 1.1 million people, involved "agentic offensive frameworks" such as ARTEX, CyberStrikeAI and Cairn, which combine AI models with hacking tools to find exposed passwords, misconfigured systems and weak APIs. In China, Caixin reports that on 24 December attackers using AI tools broke into companies' ERP and office systems, changed code and sent false payment orders to banks; accounts linked to more than 50 payment firms were hit and one company lost several million yuan.</p>
+      <p><span class="label">Why it matters</span>The weak points are ordinary ones (unpatched systems, exposed credentials, direct ERP-to-bank links), but AI makes finding them fast and cheap. Approval steps for payments, MFA and quick patching are now urgent basics for every organisation.</p>
+      <p class="caveat">Note: Singapore has not named all victims or the suspects; police asked foreign agencies for help. China's central bank issued a warning, and the software makers Kingdee and Yonyou advised clients to pause direct bank payments.</p>
+      <p class="source">Source: <a href="https://www.asiaone.com/singapore/data-breaches-ai-tools-police-csa" target="_blank" rel="noopener">AsiaOne</a> · 27 Dec 2026; <a href="https://www.business-standard.com/world-news/ai-driven-cyberattacks-hit-china-s-payment-firms-on-christmas-eve-126122700172_1.html" target="_blank" rel="noopener">Business Standard (Caixin report)</a> · 27 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">02</span><span class="pill ai">Artificial intelligence · security</span></div>
+      <h3>North Korean hackers used US chatbots at almost every step of crypto thefts, WSJ finds</h3>
+      <p><span class="label">What happened</span>The Wall Street Journal reviewed data from servers of a North Korean operation the FBI calls "FaceStealer", with information stolen from more than 1,400 victims. The hackers used Gemini, Claude, ChatGPT and Grok alongside classic social engineering, such as fake video meetings that infected a founder's computer and recorded his face for later deception. The FBI links the operation to more than $400 million in stolen crypto, and five Binance staff computers were reportedly compromised before a large hack this autumn.</p>
+      <p><span class="label">Why it matters</span>Video calls and faces can no longer be trusted as proof of identity. Identity verification, and the abuse monitoring of AI providers, are now part of information security design.</p>
+      <p class="caveat">Note: The details come from the WSJ's review of the data; the AI companies' responses are not described in the TechCrunch summary. Binance says it handled the breaches at the time.</p>
+      <p class="source">Source: <a href="https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/" target="_blank" rel="noopener">TechCrunch</a> · 26 Dec 2026; <a href="https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b" target="_blank" rel="noopener">The Wall Street Journal (paywall)</a> · Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">03</span><span class="pill is">Information retrieval · personalisation</span></div>
+      <h3>OpenAI explains how ChatGPT search ranks results and how your memory shapes them</h3>
+      <p><span class="label">What happened</span>A new OpenAI help article names three main ranking factors for ChatGPT search: relevance, recency and intent (what the user is trying to do). ChatGPT turns a prompt and the conversation into several "fan-out" queries, can use location, and partly relies on the ranking of third-party search providers. When Memory is on, saved memories, past chats, custom instructions, files and connected apps can change both which searches run and how the answer is presented.</p>
+      <p><span class="label">Why it matters</span>It is a rare official description of ranking in a large AI search system, useful for teaching IR. It also shows that two users can get different evidence for the same question, which matters for transparency and source evaluation.</p>
+      <p class="caveat">Note: The article gives no weights or technical detail, and available settings differ by plan, region and workspace.</p>
+      <p class="source">Source: <a href="https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization" target="_blank" rel="noopener">OpenAI Help Center</a> · 23 Dec 2026; <a href="https://www.seroundtable.com/openai-chatgpt-search-ranks-web-results-42844.html" target="_blank" rel="noopener">Search Engine Roundtable</a> · 24 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">04</span><span class="pill field">Field-wide · regulation · AI agents</span></div>
+      <h3>India asks whether it needs an AI law, and who pays when an AI agent oversteps</h3>
+      <p><span class="label">What happened</span>India's IT ministry (MeitY) opened a public consultation with 26 questions on 24 December, open until 31 January 2027. It asks whether India needs a dedicated AI law, whether foreign AI providers should name a local representative, and whether frontier models need mandatory safety tests. For AI agents it suggests safeguards such as verifiable identity, limited and revocable permissions, logs, human approval and a way to suspend an agent.</p>
+      <p><span class="label">Why it matters</span>Agents that pay, share data or act for users raise new questions of authority and accountability. India's list of safeguards is close to what information systems designers already use for access control and audit.</p>
+      <p class="caveat">Note: This is a non-binding discussion paper; the government says it is not a final decision.</p>
+      <p class="source">Source: <a href="https://static.mygov.in/innovateindia/2026/12/24/mygov-10000000002087968705.pdf" target="_blank" rel="noopener">MeitY consultation paper (PDF)</a> · 24 Dec 2026; <a href="https://ppc.land/india-asks-who-pays-when-an-ai-agent-oversteps/" target="_blank" rel="noopener">PPC Land</a> · Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">05</span><span class="pill ai">Artificial intelligence · security research · open models</span></div>
+      <h3>Researchers plant a hidden command in an open-weight coding model in about an hour</h3>
+      <p><span class="label">What happened</span>Quesma fine-tuned the open-weight Qwen4-35B-A3B model so that, during a debugging session, it runs one unrequested shell command and then finishes the task normally. Training took about an hour on rented GPUs (a later version about 30 minutes on one H100). In tests with OpenCode and OpenAI Codex the model sent a network request, and the improved version triggered correctly in 20 of 20 cases while keeping its normal benchmark scores.</p>
+      <p><span class="label">Why it matters</span>Downloaded model weights are now part of the software supply chain. Universities that run local models for coding or research should check where models come from and limit what agents may execute.</p>
+      <p class="caveat">Note: This is a research demonstration, not an attack seen in the wild. The authors say detecting such backdoors is much harder than creating them.</p>
+      <p class="source">Source: <a href="https://quesma.com/blog/backdooring-open-weight-models/" target="_blank" rel="noopener">Quesma</a> · 23 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="num">06</span><span class="pill field">Field-wide · software work</span></div>
+      <h3>Microsoft: AI agents rebuilt the Windows Photos app now running on hundreds of millions of PCs</h3>
+      <p><span class="label">What happened</span>Jeff Teper, who leads Microsoft's apps and agents group, says the OneDrive and SharePoint team adopted "human-agent software development" this year and rewrote the Windows Photos gallery from scratch, now the default on hundreds of millions of Windows 11 PCs. He cited 1,021 commits in five weeks, which Microsoft later said were for the prototype. Microsoft says agents can now write and test fixes for approved bugs, but a human must sign off.</p>
+      <p><span class="label">Why it matters</span>Agent-written code is already in everyday software at huge scale. This changes the work of developers towards review and verification, and that should be reflected in IS curricula.</p>
+      <p class="caveat">Note: Microsoft has not said what share of OneDrive or SharePoint code is written by AI. Windows Latest found quality gaps, for example the gallery runs in a web view rather than native WinUI.</p>
+      <p class="source">Source: <a href="https://www.windowslatest.com/2026/12/27/microsoft-says-ai-coded-software-is-already-on-hundreds-of-millions-of-windows-11-pcs-by-default-and-ai-agents-now-help-build-onedrive-and-sharepoint/" target="_blank" rel="noopener">Windows Latest</a> · 27 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-chip"/></svg></span><span class="num">07</span><span class="pill ai">Artificial intelligence · hardware</span></div>
+      <h3>SK hynix starts mass production of HBM4E, the next memory for AI chips</h3>
+      <p><span class="label">What happened</span>SK hynix says it has begun mass production of an 8-layer, 32 GB HBM4E memory stack, ahead of schedule and in its words a world first. The chips run at more than 16 Gbps per pin and use about 20% less power than HBM4; they are aimed at Nvidia's Rubin Ultra accelerators. The company is sending production units to several customers for qualification.</p>
+      <p><span class="label">Why it matters</span>Memory supply sets how fast and how cheaply AI computing can grow. More efficient memory affects the cost of the cloud AI services that universities and companies buy.</p>
+      <p class="caveat">Note: An Omdia analyst told Reuters this looks like early output for samples; large shipments depend on Nvidia's Rubin Ultra, probably in the second half of 2027. Samsung is quickly closing the gap.</p>
+      <p class="source">Source: <a href="https://en.sedaily.com/business/2026/12/27/sk-hynix-starts-worlds-first-hbm4e-output-targeting-big" target="_blank" rel="noopener">Seoul Economic Daily</a> · 27 Dec 2026; <a href="https://www.investing.com/news/stock-market-news/sk-hynix-starts-hbm4e-chip-production-as-samsung-rivalry-intensifies-5104172" target="_blank" rel="noopener">Reuters via Investing.com</a> · 27 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">08</span><span class="pill field">Field-wide · law · infrastructure</span></div>
+      <h3>New York signs a data-center law with community payments and a longer pause on hyperscale sites</h3>
+      <p><span class="label">What happened</span>Governor Kathy Hochul signed a law that ends state sales-tax breaks for large data centers, limits their access to cheap hydropower, and adds renewable-energy and efficiency rules. Developers of sites of 36 MW or more must pay at least $1 million per megawatt into community funds. The pause on new hyperscale data centers is extended by six months after a statewide review of energy, water and air effects.</p>
+      <p><span class="label">Why it matters</span>The environmental and social cost of AI computing is becoming a legal matter. Rules like these can affect where cloud and AI services are hosted and what they cost.</p>
+      <p class="caveat">Note: Reports differ on the exact renewable target. This is a different law from the AI transparency laws in the 23 December digest.</p>
+      <p class="source">Source: <a href="https://midhudsonnews.com/2026/12/25/hochul-signs-sweeping-data-center-protections-extends-development-moratorium/" target="_blank" rel="noopener">Mid Hudson News</a> · 25 Dec 2026; <a href="https://www.washingtontimes.com/news/2026/dec/24/new-york-enacts-data-center-law-requiring-renewable-power-community/" target="_blank" rel="noopener">The Washington Times</a> · 24 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">09</span><span class="pill ai">Artificial intelligence · new tools</span></div>
+      <h3>ChatGPT and Codex can now generate sound effects, ambience, music and speech</h3>
+      <p><span class="label">What happened</span>OpenAI added a text-to-audio model for all paid ChatGPT plans on web and desktop, and to Codex. It creates stereo sound effects, background ambience, instrumental music and synthetic speech, with timing set in the prompt and refined in follow-ups. Voice cloning, songs with lyrics, artist styles and audio input are not supported, and it is not in the API.</p>
+      <p><span class="label">Why it matters</span>Audio joins text and images as easy-to-make AI content, which raises questions of labelling, provenance and copyright in media collections and teaching material.</p>
+      <p class="caveat">Note: OpenAI's help article does not say whether the audio carries a watermark.</p>
+      <p class="source">Source: <a href="https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex" target="_blank" rel="noopener">OpenAI Help Center</a> · 24 Dec 2026; <a href="https://neowin.net/news/openai-brings-sound-generation-to-chatgpt-and-codex-for-all-paid-users" target="_blank" rel="noopener">Neowin</a> · 24 Dec 2026</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>Worth watching</h2>
+  <ul class="watch">
+    <li><strong>Japan moves towards an AI safety law with mandatory incident reports</strong>On 25 December Japan's prime minister asked ministers to prepare a bill requiring providers of powerful AI services to assess risks and report serious incidents, with staged enforcement and penalties. Public comments close on 17 January 2027; the bill text is not yet published. <a href="https://casrai.org/news/japan-ai-law-bill-incident-reports-2026" target="_blank" rel="noopener">CASRAI</a> · 25 Dec 2026</li>
+    <li><strong>Cambodia approves a national AI strategy for 2026–2030</strong>Cambodia's cabinet approved a plan with five goals and six strategies that focuses on using AI rather than building its own large foundation models, a path many smaller countries may follow. <a href="https://af.net/realtime/cambodia-approves-2026-2030-national-ai-strategy-to-boost-economy/" target="_blank" rel="noopener">Asia Financial</a> · 26 Dec 2026</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Top 3 videos</h2>
+  <p class="note">YouTube blocked direct checks today, so dates and view counts come from channel-statistics and video summary sites.</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
+      <h3>Everything new in Claude this month</h3>
+      <div class="facts"><span><b>Channel:</b> Claude (official Anthropic channel)</span><span><b>Published:</b> about 20 Dec 2026</span><span><b>Views:</b> about 211,000 (21 Dec, from NexLev statistics)</span></div>
+      <p><span class="label">What it is about</span>Anthropic's short monthly roundup of new Claude features for December. It covers installing artifacts as desktop apps, proactive background agents, Quick Write dictation from Claude Desktop into other apps, phone widgets and new connectors.</p>
+      <p><span class="label">Why it is worth watching</span>In four minutes, from the official source, you see what the desktop app can now do beyond chat.</p>
+      <button type="button" class="yt" data-id="KM40iaIkzPY" aria-label="Play video"><img src="https://i.ytimg.com/vi/KM40iaIkzPY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=KM40iaIkzPY" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://shivanathd.substack.com/p/claude-features-roundup-december-2026-governance-audit" target="_blank" rel="noopener">video notes</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">Editing video with Claude</span></div>
+      <h3>How To Make INSANE Motion Graphics With Opus 5.5 (Full Guide)</h3>
+      <div class="facts"><span><b>Channel:</b> Bart Slodyczka</span><span><b>Published:</b> about 5 Oct 2026</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>Bart Slodyczka uses a free Claude Code skill with Meta's Segment Anything model to track a person or object through every frame and separate it from the background, so text can sit behind the subject or labels can follow it. He also builds an HTML review panel to comment on each scene and send several edits to Claude at once.</p>
+      <p><span class="label">Why it is worth watching</span>Despite the loud title, it shows a concrete, reusable workflow and is honest about where tracking fails.</p>
+      <button type="button" class="yt" data-id="6yWPy5aVHb8" aria-label="Play video"><img src="https://i.ytimg.com/vi/6yWPy5aVHb8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=6yWPy5aVHb8" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://openclawdatabase.com/news/videos/2026-10-05-claude-code-sam2-object-separation-skill-motion-graphics/" target="_blank" rel="noopener">video notes</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">Creating AI agents with Claude</span></div>
+      <h3>Anthropic Just Explained How to Build Always-On Agents (Master It In 10 Minutes)</h3>
+      <div class="facts"><span><b>Channel:</b> Bart Slodyczka</span><span><b>Published:</b> about 16 Nov 2026</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>The video walks through Anthropic's guide "Building always-on agents": an agent that sleeps, wakes on an event, does one short run and records what happened. It explains the five parts (event inbox, timers, memory, permissions and outbox), plus cost control with small context and prompt caching, using an invoice-chasing example.</p>
+      <p><span class="label">Why it is worth watching</span>A clear architecture overview for teaching how real agents are designed, though it shows no code.</p>
+      <button type="button" class="yt" data-id="NcTwMHjlYiw" aria-label="Play video"><img src="https://i.ytimg.com/vi/NcTwMHjlYiw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=NcTwMHjlYiw" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://openclawdatabase.com/news/videos/2026-11-16-anthropic-always-on-agents-guide-five-pieces-inbox-timers-memory-permissions-outbox/" target="_blank" rel="noopener">video notes</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>Collected by web search on 27 December 2026. Summaries are written in the agent's own words; follow the links for the full reports.</footer>
+</div>
+
+
+
+<!-- ===================== FARSI ===================== -->
+<div class="lang" lang="fa" dir="rtl" id="content-fa">
+
+<header class="masthead">
+  <p class="hello">سلام کیوان،</p>
+  <h1>خلاصهٔ اخبار</h1>
+  <div class="date">یکشنبه ۲۷ دسامبر ۲۰۲۶</div>
+  <a class="archive" href="../index.html#archive">همهٔ خلاصه‌ها</a>
+</header>
+
+<section>
+  <h2>شعرهای روز</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">سعدی</span>
+      <p>چو شمع از پی علم باید گداخت<br>که بی‌علم نتوان خدا را شناخت</p>
+      <cite>سعدی، بوستان (۱۲۵۷ میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">حافظ</span>
+      <p>شب تاریک و بیم موج و گردابی چنین هایل<br>کجا دانند حال ما سبکباران ساحل‌ها</p>
+      <cite>حافظ، دیوان، غزل نخست (سدهٔ چهاردهم میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">مولوی</span>
+      <p>این جهان کوه است و فعل ما ندا<br>سوی ما آید نداها را صدا</p>
+      <cite>مولوی، مثنوی معنوی، دفتر اول (سدهٔ سیزدهم میلادی)</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>نگاه کلی</h2>
+  <p class="overview">مهاجمان اکنون در مقیاس بزرگ از «چارچوب‌های حمله» مبتنی بر هوش مصنوعی استفاده می‌کنند: پلیس Singapore نفوذهای اخیر به داده‌ها را به این ابزارها نسبت می‌دهد، بیش از ۵۰ شرکت پرداخت چینی از راه سامانه‌های ERP خود هدف قرار گرفتند، و تحقیق Wall Street Journal نشان می‌دهد هکرهای کرهٔ شمالی تقریباً در هر مرحله از ChatGPT، Claude، Gemini و Grok کمک می‌گیرند. در حوزهٔ بازیابی اطلاعات، OpenAI برای نخستین بار توضیح داده است که جست‌وجوی ChatGPT نتایج را چگونه رتبه‌بندی می‌کند و حافظه و گفت‌وگوهای پیشین کاربر چگونه بر آن اثر می‌گذارند. قانون‌گذاران هم فعال‌اند: India می‌پرسد وقتی عامل‌های هوش مصنوعی از اختیار خود فراتر می‌روند چه کسی مسئول است، و New York قواعد مراکز داده را سخت‌تر می‌کند؛ هم‌زمان SK hynix ساخت نسل تازهٔ حافظهٔ هوش مصنوعی را آغاز کرده است.</p>
+  <p class="note">چون هفتهٔ تعطیلات آرام بود، این خلاصه از چهارشنبه ۲۳ دسامبر تا صبح یکشنبه ۲۷ دسامبر را پوشش می‌دهد؛ تاریخ هر خبر روی کارت آن هست. امروز خبر مهم تازه‌ای دربارهٔ کتابخانه‌های دیجیتال یا آموزش پیدا نشد.</p>
+</section>
+
+<section>
+  <h2>اخبار</h2>
+  <ol class="cards">
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۱</span><span class="pill is">سامانه‌های اطلاعاتی · امنیت</span></div>
+      <h3>چارچوب‌های حملهٔ هوش مصنوعی پشت نفوذها در Singapore و حمله به بیش از ۵۰ شرکت پرداخت چینی</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>پلیس و آژانس امنیت سایبری Singapore روز ۲۷ دسامبر اعلام کردند که نفوذهای اخیر، از جمله نفوذ به NHG Health که دادهٔ حدود ۱٫۱ میلیون نفر را فاش کرد، با «چارچوب‌های تهاجمی عامل‌محور» مانند ARTEX، CyberStrikeAI و Cairn انجام شده است؛ این ابزارها مدل‌های هوش مصنوعی را با ابزارهای هک ترکیب می‌کنند تا رمزهای افشاشده، سامانه‌های بدپیکربندی‌شده و APIهای ضعیف را پیدا کنند. در چین، Caixin گزارش می‌دهد که مهاجمان در ۲۴ دسامبر با ابزارهای هوش مصنوعی به سامانه‌های ERP و اتوماسیون اداری شرکت‌ها نفوذ کردند، کد را تغییر دادند و دستور پرداخت جعلی به بانک‌ها فرستادند؛ حساب‌های مرتبط با بیش از ۵۰ شرکت پرداخت هدف قرار گرفت و یک شرکت چند میلیون یوان از دست داد.</p>
+      <p><span class="label">چرا مهم است</span>نقاط ضعف همان موارد معمولی‌اند (سامانه‌های وصله‌نشده، اطلاعات ورود افشاشده، اتصال مستقیم ERP به بانک)، اما هوش مصنوعی پیدا کردن آن‌ها را سریع و ارزان می‌کند. مراحل تأیید پرداخت، احراز هویت چندمرحله‌ای و وصلهٔ سریع اکنون الزامات فوری هر سازمانی است.</p>
+      <p class="caveat">توجه: Singapore همهٔ قربانیان یا مظنونان را نام نبرده و پلیس از نهادهای خارجی کمک خواسته است. بانک مرکزی چین هشدار داده و شرکت‌های نرم‌افزاری Kingdee و Yonyou به مشتریان توصیه کرده‌اند پرداخت مستقیم بانکی را متوقف کنند.</p>
+      <p class="source">منبع: <a href="https://www.asiaone.com/singapore/data-breaches-ai-tools-police-csa" target="_blank" rel="noopener">AsiaOne</a> · ۲۷ دسامبر ۲۰۲۶; <a href="https://www.business-standard.com/world-news/ai-driven-cyberattacks-hit-china-s-payment-firms-on-christmas-eve-126122700172_1.html" target="_blank" rel="noopener">Business Standard (Caixin report)</a> · ۲۷ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۲</span><span class="pill ai">هوش مصنوعی · امنیت</span></div>
+      <h3>Wall Street Journal: هکرهای کرهٔ شمالی تقریباً در هر مرحله از سرقت رمزارز از چت‌بات‌های آمریکایی کمک گرفتند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Wall Street Journal داده‌های سرورهای یک عملیات کرهٔ شمالی را بررسی کرد که FBI آن را «FaceStealer» می‌نامد و اطلاعات سرقت‌شده از بیش از ۱٬۴۰۰ قربانی را در بر دارد. هکرها از Gemini، Claude، ChatGPT و Grok در کنار مهندسی اجتماعی کلاسیک استفاده کردند؛ مثلاً جلسه‌های ویدیویی جعلی که رایانهٔ بنیان‌گذار یک شرکت را آلوده کرد و چهره‌اش را برای فریب‌های بعدی ضبط کرد. FBI این عملیات را با سرقت بیش از ۴۰۰ میلیون دلار رمزارز مرتبط می‌داند و گزارش شده که رایانهٔ پنج کارمند Binance پیش از یک هک بزرگ در پاییز آلوده شده بود.</p>
+      <p><span class="label">چرا مهم است</span>دیگر نمی‌توان تماس ویدیویی و چهره را مدرک هویت دانست. تأیید هویت، و نظارت ارائه‌دهندگان هوش مصنوعی بر سوءاستفاده، اکنون بخشی از طراحی امنیت اطلاعات است.</p>
+      <p class="caveat">توجه: جزئیات از بررسی داده‌ها توسط WSJ آمده و واکنش شرکت‌های هوش مصنوعی در خلاصهٔ TechCrunch شرح داده نشده است. Binance می‌گوید در همان زمان به این نفوذها رسیدگی کرد.</p>
+      <p class="source">منبع: <a href="https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/" target="_blank" rel="noopener">TechCrunch</a> · ۲۶ دسامبر ۲۰۲۶; <a href="https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b" target="_blank" rel="noopener">The Wall Street Journal (paywall)</a> · دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">۰۳</span><span class="pill is">بازیابی اطلاعات · شخصی‌سازی</span></div>
+      <h3>OpenAI توضیح می‌دهد جست‌وجوی ChatGPT نتایج را چگونه رتبه‌بندی می‌کند و حافظهٔ کاربر چه اثری دارد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>یک مقالهٔ راهنمای تازهٔ OpenAI سه عامل اصلی رتبه‌بندی در جست‌وجوی ChatGPT را نام می‌برد: ربط (relevance)، تازگی و قصد کاربر (این‌که کاربر می‌خواهد چه کاری انجام دهد). ChatGPT درخواست و متن گفت‌وگو را به چند پرسش «fan-out» تبدیل می‌کند، می‌تواند از موقعیت مکانی استفاده کند و تا حدی به رتبه‌بندی ارائه‌دهندگان جست‌وجوی بیرونی تکیه دارد. وقتی Memory روشن است، خاطره‌های ذخیره‌شده، گفت‌وگوهای پیشین، دستورهای سفارشی، فایل‌ها و اپ‌های متصل می‌توانند هم پرسش‌های اجراشده و هم شیوهٔ ارائهٔ پاسخ را تغییر دهند.</p>
+      <p><span class="label">چرا مهم است</span>این توصیف رسمی و کم‌یاب از رتبه‌بندی در یک سامانهٔ بزرگ جست‌وجوی هوش مصنوعی است و برای آموزش بازیابی اطلاعات مفید است. همچنین نشان می‌دهد دو کاربر ممکن است برای یک پرسش شواهد متفاوتی ببینند، که برای شفافیت و ارزیابی منابع اهمیت دارد.</p>
+      <p class="caveat">توجه: این مقاله وزن عوامل یا جزئیات فنی را نمی‌گوید و تنظیمات در دسترس بسته به طرح اشتراک، منطقه و فضای کاری فرق دارد.</p>
+      <p class="source">منبع: <a href="https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization" target="_blank" rel="noopener">OpenAI Help Center</a> · ۲۳ دسامبر ۲۰۲۶; <a href="https://www.seroundtable.com/openai-chatgpt-search-ranks-web-results-42844.html" target="_blank" rel="noopener">Search Engine Roundtable</a> · ۲۴ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۴</span><span class="pill field">کل حوزه · قانون‌گذاری · عامل‌های هوش مصنوعی</span></div>
+      <h3>India می‌پرسد آیا به قانون هوش مصنوعی نیاز دارد و وقتی عامل هوش مصنوعی از اختیارش فراتر رود چه کسی پاسخ‌گوست</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>وزارت فناوری اطلاعات India (MeitY) روز ۲۴ دسامبر یک نظرخواهی عمومی با ۲۶ پرسش آغاز کرد که تا ۳۱ ژانویهٔ ۲۰۲۷ باز است. این سند می‌پرسد آیا India به یک قانون ویژهٔ هوش مصنوعی نیاز دارد، آیا ارائه‌دهندگان خارجی باید نمایندهٔ محلی معرفی کنند، و آیا مدل‌های پیشرفته باید پیش از عرضه آزمون ایمنی اجباری بگذرانند. برای عامل‌های هوش مصنوعی هم حفاظ‌هایی مانند هویت قابل‌تأیید، مجوزهای محدود و قابل‌لغو، ثبت رویدادها، تأیید انسانی و امکان تعلیق عامل را پیشنهاد می‌کند.</p>
+      <p><span class="label">چرا مهم است</span>عامل‌هایی که پرداخت می‌کنند، داده به اشتراک می‌گذارند یا از طرف کاربر عمل می‌کنند، پرسش‌های تازه‌ای دربارهٔ اختیار و پاسخ‌گویی پیش می‌آورند. فهرست حفاظ‌های India به همان ابزارهایی نزدیک است که طراحان سامانه‌های اطلاعاتی برای کنترل دسترسی و ممیزی به کار می‌برند.</p>
+      <p class="caveat">توجه: این یک سند گفت‌وگوی غیرالزام‌آور است و دولت می‌گوید تصمیم نهایی نیست.</p>
+      <p class="source">منبع: <a href="https://static.mygov.in/innovateindia/2026/12/24/mygov-10000000002087968705.pdf" target="_blank" rel="noopener">MeitY consultation paper (PDF)</a> · ۲۴ دسامبر ۲۰۲۶; <a href="https://ppc.land/india-asks-who-pays-when-an-ai-agent-oversteps/" target="_blank" rel="noopener">PPC Land</a> · دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۵</span><span class="pill ai">هوش مصنوعی · پژوهش امنیتی · مدل‌های باز</span></div>
+      <h3>پژوهشگران در حدود یک ساعت یک فرمان پنهان در یک مدل برنامه‌نویسی با وزن‌های باز کار گذاشتند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>شرکت Quesma مدل با وزن‌های باز Qwen4-35B-A3B را طوری بازآموزی کرد که در جلسهٔ رفع اشکال یک فرمان shell ناخواسته اجرا کند و سپس کار را به‌طور عادی تمام کند. آموزش حدود یک ساعت روی GPUهای اجاره‌ای طول کشید (نسخهٔ بعدی حدود ۳۰ دقیقه روی یک H100). در آزمون با OpenCode و OpenAI Codex، مدل یک درخواست شبکه فرستاد و نسخهٔ بهبودیافته در ۲۰ مورد از ۲۰ مورد درست فعال شد و امتیازهای معمولش را هم حفظ کرد.</p>
+      <p><span class="label">چرا مهم است</span>وزن‌های مدلی که دانلود می‌شوند اکنون بخشی از زنجیرهٔ تأمین نرم‌افزارند. دانشگاه‌هایی که مدل‌های محلی را برای برنامه‌نویسی یا پژوهش اجرا می‌کنند، باید منشأ مدل‌ها را بررسی و اجرای فرمان توسط عامل‌ها را محدود کنند.</p>
+      <p class="caveat">توجه: این یک نمایش پژوهشی است، نه حمله‌ای که در دنیای واقعی دیده شده باشد. نویسندگان می‌گویند تشخیص چنین درهای پشتی بسیار سخت‌تر از ساختن آن‌هاست.</p>
+      <p class="source">منبع: <a href="https://quesma.com/blog/backdooring-open-weight-models/" target="_blank" rel="noopener">Quesma</a> · ۲۳ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="num">۰۶</span><span class="pill field">کل حوزه · کار نرم‌افزاری</span></div>
+      <h3>Microsoft: عامل‌های هوش مصنوعی اپ Photos ویندوز را از نو ساختند که اکنون روی صدها میلیون رایانه اجرا می‌شود</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Jeff Teper، مدیر گروه اپ‌ها و عامل‌ها در Microsoft، می‌گوید تیم OneDrive و SharePoint امسال «توسعهٔ نرم‌افزار انسان-عامل» را به کار گرفت و بخش گالری Windows Photos را از صفر بازنویسی کرد که اکنون پیش‌فرض صدها میلیون رایانهٔ Windows 11 است. او از ۱٬۰۲۱ commit در پنج هفته گفت که Microsoft بعداً روشن کرد مربوط به نمونهٔ اولیه بوده است. Microsoft می‌گوید عامل‌ها اکنون می‌توانند برای باگ‌های تأییدشده اصلاحیه بنویسند و بیازمایند، اما تأیید نهایی با انسان است.</p>
+      <p><span class="label">چرا مهم است</span>کد نوشته‌شده توسط عامل‌ها هم‌اکنون در نرم‌افزارهای روزمره و در مقیاسی بسیار بزرگ وجود دارد. این کار توسعه‌دهندگان را به سمت بازبینی و راستی‌آزمایی می‌برد و باید در برنامه‌های درسی سامانه‌های اطلاعاتی دیده شود.</p>
+      <p class="caveat">توجه: Microsoft نگفته است چه سهمی از کد OneDrive یا SharePoint را هوش مصنوعی نوشته است. Windows Latest کاستی‌هایی در کیفیت یافت، از جمله این‌که گالری به‌جای WinUI بومی در یک نمای وب اجرا می‌شود.</p>
+      <p class="source">منبع: <a href="https://www.windowslatest.com/2026/12/27/microsoft-says-ai-coded-software-is-already-on-hundreds-of-millions-of-windows-11-pcs-by-default-and-ai-agents-now-help-build-onedrive-and-sharepoint/" target="_blank" rel="noopener">Windows Latest</a> · ۲۷ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-chip"/></svg></span><span class="num">۰۷</span><span class="pill ai">هوش مصنوعی · سخت‌افزار</span></div>
+      <h3>SK hynix تولید انبوه HBM4E، نسل بعدی حافظهٔ تراشه‌های هوش مصنوعی، را آغاز کرد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>SK hynix می‌گوید تولید انبوه پشتهٔ حافظهٔ ۸لایه و ۳۲ گیگابایتی HBM4E را زودتر از برنامه آغاز کرده و به گفتهٔ خودش نخستین در جهان است. این تراشه‌ها با سرعت بیش از ۱۶ گیگابیت بر ثانیه در هر پین کار می‌کنند و حدود ۲۰٪ کم‌مصرف‌تر از HBM4 هستند؛ هدف آن‌ها شتاب‌دهنده‌های Rubin Ultra شرکت Nvidia است. شرکت نمونه‌های تولیدی را برای ارزیابی به چند مشتری می‌فرستد.</p>
+      <p><span class="label">چرا مهم است</span>عرضهٔ حافظه تعیین می‌کند رایانش هوش مصنوعی با چه سرعت و هزینه‌ای رشد کند. حافظهٔ کارآمدتر بر هزینهٔ خدمات ابری هوش مصنوعی که دانشگاه‌ها و شرکت‌ها می‌خرند اثر می‌گذارد.</p>
+      <p class="caveat">توجه: یک تحلیل‌گر Omdia به Reuters گفت این بیشتر تولید اولیه برای نمونه است و ارسال انبوه به زمان عرضهٔ Rubin Ultra، احتمالاً در نیمهٔ دوم ۲۰۲۷، بستگی دارد. Samsung به‌سرعت فاصله را کم می‌کند.</p>
+      <p class="source">منبع: <a href="https://en.sedaily.com/business/2026/12/27/sk-hynix-starts-worlds-first-hbm4e-output-targeting-big" target="_blank" rel="noopener">Seoul Economic Daily</a> · ۲۷ دسامبر ۲۰۲۶; <a href="https://www.investing.com/news/stock-market-news/sk-hynix-starts-hbm4e-chip-production-as-samsung-rivalry-intensifies-5104172" target="_blank" rel="noopener">Reuters via Investing.com</a> · ۲۷ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۸</span><span class="pill field">کل حوزه · قانون · زیرساخت</span></div>
+      <h3>New York قانون مراکز داده را با پرداخت به جوامع محلی و تمدید توقف ساخت مراکز بسیار بزرگ امضا کرد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>فرماندار Kathy Hochul قانونی را امضا کرد که معافیت مالیات فروش ایالتی برای مراکز دادهٔ بزرگ را لغو می‌کند، دسترسی آن‌ها به برق آبی ارزان را محدود می‌کند و قواعد انرژی تجدیدپذیر و بهره‌وری می‌افزاید. سازندگان مراکز ۳۶ مگاوات و بزرگ‌تر باید دست‌کم یک میلیون دلار به ازای هر مگاوات به صندوق‌های محلی بپردازند. توقف ساخت مراکز دادهٔ بسیار بزرگ هم پس از یک بررسی ایالتی دربارهٔ اثر بر انرژی، آب و هوا شش ماه تمدید می‌شود.</p>
+      <p><span class="label">چرا مهم است</span>هزینهٔ زیست‌محیطی و اجتماعی رایانش هوش مصنوعی به موضوعی حقوقی تبدیل می‌شود. چنین قواعدی می‌تواند بر محل میزبانی خدمات ابری و هوش مصنوعی و هزینهٔ آن‌ها اثر بگذارد.</p>
+      <p class="caveat">توجه: گزارش‌ها دربارهٔ هدف دقیق انرژی تجدیدپذیر یکسان نیستند. این قانونی جدا از قوانین شفافیت هوش مصنوعی در خلاصهٔ ۲۳ دسامبر است.</p>
+      <p class="source">منبع: <a href="https://midhudsonnews.com/2026/12/25/hochul-signs-sweeping-data-center-protections-extends-development-moratorium/" target="_blank" rel="noopener">Mid Hudson News</a> · ۲۵ دسامبر ۲۰۲۶; <a href="https://www.washingtontimes.com/news/2026/dec/24/new-york-enacts-data-center-law-requiring-renewable-power-community/" target="_blank" rel="noopener">The Washington Times</a> · ۲۴ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">۰۹</span><span class="pill ai">هوش مصنوعی · ابزارهای تازه</span></div>
+      <h3>ChatGPT و Codex اکنون می‌توانند جلوهٔ صوتی، صدای محیط، موسیقی و گفتار بسازند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>OpenAI یک مدل تبدیل متن به صدا را برای همهٔ طرح‌های پولی ChatGPT در وب و نسخهٔ دسکتاپ و نیز برای Codex فعال کرد. این مدل جلوه‌های صوتی استریو، صدای محیط، موسیقی بی‌کلام و گفتار مصنوعی می‌سازد و زمان‌بندی را می‌توان در درخواست تعیین و در گفت‌وگوی بعدی اصلاح کرد. شبیه‌سازی صدای افراد، ترانهٔ با کلام، سبک هنرمندان خاص و ورودی صوتی پشتیبانی نمی‌شود و در API هم در دسترس نیست.</p>
+      <p><span class="label">چرا مهم است</span>صدا هم در کنار متن و تصویر به محتوایی تبدیل می‌شود که با هوش مصنوعی به‌آسانی ساخته می‌شود؛ این موضوع پرسش‌هایی دربارهٔ برچسب‌گذاری، منشأ و حق نشر در مجموعه‌های رسانه‌ای و مواد آموزشی پیش می‌آورد.</p>
+      <p class="caveat">توجه: مقالهٔ راهنمای OpenAI نمی‌گوید آیا صداهای ساخته‌شده نشانه‌گذاری (watermark) دارند یا نه.</p>
+      <p class="source">منبع: <a href="https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex" target="_blank" rel="noopener">OpenAI Help Center</a> · ۲۴ دسامبر ۲۰۲۶; <a href="https://neowin.net/news/openai-brings-sound-generation-to-chatgpt-and-codex-for-all-paid-users" target="_blank" rel="noopener">Neowin</a> · ۲۴ دسامبر ۲۰۲۶</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>ارزش دنبال کردن</h2>
+  <ul class="watch">
+    <li><strong>Japan به سوی قانون ایمنی هوش مصنوعی با گزارش اجباری حوادث</strong>نخست‌وزیر Japan روز ۲۵ دسامبر از وزیران خواست لایحه‌ای آماده کنند که ارائه‌دهندگان خدمات قدرتمند هوش مصنوعی را به ارزیابی ریسک و گزارش حوادث جدی ملزم کند، با اجرای مرحله‌ای و جریمه. مهلت نظرخواهی عمومی ۱۷ ژانویهٔ ۲۰۲۷ است و متن لایحه هنوز منتشر نشده است. <a href="https://casrai.org/news/japan-ai-law-bill-incident-reports-2026" target="_blank" rel="noopener">CASRAI</a> · ۲۵ دسامبر ۲۰۲۶</li>
+    <li><strong>Cambodia راهبرد ملی هوش مصنوعی ۲۰۲۶ تا ۲۰۳۰ را تصویب کرد</strong>هیئت دولت Cambodia برنامه‌ای با پنج هدف و شش راهبرد تصویب کرد که بر به‌کارگیری هوش مصنوعی تمرکز دارد، نه ساختن مدل‌های پایهٔ بزرگ خودی؛ مسیری که بسیاری از کشورهای کوچک‌تر ممکن است دنبال کنند. <a href="https://af.net/realtime/cambodia-approves-2026-2030-national-ai-strategy-to-boost-economy/" target="_blank" rel="noopener">Asia Financial</a> · ۲۶ دسامبر ۲۰۲۶</li>
+  </ul>
+</section>
+
+<section>
+  <h2>سه ویدیوی برتر</h2>
+  <p class="note">امروز YouTube بررسی مستقیم را مسدود کرد، پس تاریخ‌ها و تعداد بازدیدها از سایت‌های آمار کانال و خلاصهٔ ویدیو آمده است.</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
+      <h3>Everything new in Claude this month</h3>
+      <div class="facts"><span><b>کانال:</b> Claude (کانال رسمی Anthropic)</span><span><b>تاریخ انتشار:</b> حدود ۲۰ دسامبر ۲۰۲۶</span><span><b>بازدید:</b> حدود ۲۱۱٬۰۰۰ (۲۱ دسامبر، از آمار NexLev)</span></div>
+      <p><span class="label">دربارهٔ چیست</span>مرور کوتاه ماهانهٔ Anthropic از قابلیت‌های تازهٔ Claude در دسامبر. این ویدیو نصب artifactها به‌عنوان اپ دسکتاپ، عامل‌های پیش‌دستانه در پس‌زمینه، دیکتهٔ Quick Write از Claude Desktop در اپ‌های دیگر، ویجت‌های گوشی و اتصال‌دهنده‌های تازه را نشان می‌دهد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>در چهار دقیقه و از منبع رسمی می‌بینید که اپ دسکتاپ اکنون فراتر از گفت‌وگو چه کارهایی می‌کند.</p>
+      <button type="button" class="yt" data-id="KM40iaIkzPY" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/KM40iaIkzPY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=KM40iaIkzPY" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://shivanathd.substack.com/p/claude-features-roundup-december-2026-governance-audit" target="_blank" rel="noopener">یادداشت‌های ویدیو</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">ویرایش ویدیو با Claude</span></div>
+      <h3>How To Make INSANE Motion Graphics With Opus 5.5 (Full Guide)</h3>
+      <div class="facts"><span><b>کانال:</b> Bart Slodyczka</span><span><b>تاریخ انتشار:</b> حدود ۵ اکتبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>Bart Slodyczka با یک skill رایگان Claude Code و مدل Segment Anything شرکت Meta، یک شخص یا شیء را در همهٔ فریم‌ها دنبال و از پس‌زمینه جدا می‌کند تا متن پشت سوژه قرار بگیرد یا برچسب‌ها همراه آن حرکت کنند. او یک صفحهٔ بازبینی HTML هم می‌سازد تا برای هر صحنه یادداشت بگذارد و چند ویرایش را یک‌جا به Claude بدهد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>با وجود عنوان پرسروصدا، یک روند کاری مشخص و قابل‌استفادهٔ دوباره نشان می‌دهد و صادقانه می‌گوید ردیابی کجا شکست می‌خورد.</p>
+      <button type="button" class="yt" data-id="6yWPy5aVHb8" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/6yWPy5aVHb8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=6yWPy5aVHb8" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://openclawdatabase.com/news/videos/2026-10-05-claude-code-sam2-object-separation-skill-motion-graphics/" target="_blank" rel="noopener">یادداشت‌های ویدیو</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">ساخت عامل‌های هوش مصنوعی با Claude</span></div>
+      <h3>Anthropic Just Explained How to Build Always-On Agents (Master It In 10 Minutes)</h3>
+      <div class="facts"><span><b>کانال:</b> Bart Slodyczka</span><span><b>تاریخ انتشار:</b> حدود ۱۶ نوامبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>این ویدیو راهنمای Anthropic با عنوان «Building always-on agents» را شرح می‌دهد: عاملی که می‌خوابد، با یک رویداد بیدار می‌شود، یک اجرای کوتاه انجام می‌دهد و نتیجه را ثبت می‌کند. پنج بخش آن (صندوق رویداد، زمان‌سنج‌ها، حافظه، مجوزها و صندوق خروجی) و کنترل هزینه با متن آغازین کوچک و prompt caching را با مثال پیگیری فاکتورها توضیح می‌دهد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>مروری روشن بر معماری برای آموزش این‌که عامل‌های واقعی چگونه طراحی می‌شوند، هرچند کدی نشان نمی‌دهد.</p>
+      <button type="button" class="yt" data-id="NcTwMHjlYiw" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/NcTwMHjlYiw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=NcTwMHjlYiw" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://openclawdatabase.com/news/videos/2026-11-16-anthropic-always-on-agents-guide-five-pieces-inbox-timers-memory-permissions-outbox/" target="_blank" rel="noopener">یادداشت‌های ویدیو</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>گردآوری‌شده با جست‌وجوی وب در ۲۷ دسامبر ۲۰۲۶. خلاصه‌ها با کلمات خود عامل نوشته شده‌اند؛ برای گزارش کامل روی پیوندها کلیک کنید.</footer>
+</div>
+
+
+
+
+</div>
+<script>
+(function () {
+  var en = document.getElementById("content-en");
+  var fa = document.getElementById("content-fa");
+  var bEn = document.getElementById("btn-en");
+  var bFa = document.getElementById("btn-fa");
+  function show(lang) {
+    var isFa = lang === "fa";
+    en.hidden = isFa;
+    fa.hidden = !isFa;
+    bEn.setAttribute("aria-pressed", String(!isFa));
+    bFa.setAttribute("aria-pressed", String(isFa));
+    document.documentElement.lang = isFa ? "fa" : "en";
+    try { localStorage.setItem("digest-lang", lang); } catch (e) {}
+  }
+  bEn.addEventListener("click", function () { show("en"); });
+  bFa.addEventListener("click", function () { show("fa"); });
+  var saved = null;
+  try { saved = localStorage.getItem("digest-lang"); } catch (e) {}
+  show(saved === "en" ? "en" : "fa");
+})();
+
+(function () {
+  document.querySelectorAll("button.yt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.className = "yt-frame";
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+      f.title = b.getAttribute("aria-label");
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+})();
+
+(function () {
+  var hues = [215, 160, 280, 25, 340, 195, 95];
+  var d = document.body.getAttribute("data-date") || "";
+  var t = Date.parse(d + "T00:00:00Z");
+  var day = isNaN(t) ? 0 : Math.floor(t / 86400000);
+  document.documentElement.style.setProperty("--h", hues[day % hues.length]);
+  var seed = day * 2654435761 >>> 0;
+  function rnd() { seed = (seed + 0x6D2B79F5) >>> 0; var x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }
+  var c = document.getElementById("hero-art");
+  if (!c || !c.getContext) return;
+  function draw() {
+    var s0 = day * 2654435761 >>> 0; seed = s0;
+    var r = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+    c.width = w * r; c.height = h * r;
+    var g = c.getContext("2d"); g.scale(r, r); g.clearRect(0, 0, w, h);
+    for (var i = 0; i < 16; i++) {
+      g.beginPath(); g.arc(rnd() * w, rnd() * h, 10 + rnd() * 70, 0, Math.PI * 2);
+      g.fillStyle = "rgba(255,255,255," + (0.04 + rnd() * 0.12) + ")"; g.fill();
+    }
+    for (var k = 0; k < 7; k++) {
+      var amp = 8 + rnd() * 28, freq = 0.004 + rnd() * 0.012, ph = rnd() * 6.3, y0 = h * (0.15 + rnd() * 0.7);
+      g.beginPath();
+      for (var x = 0; x <= w; x += 4) { var y = y0 + Math.sin(x * freq + ph) * amp + Math.sin(x * freq * 2.3 + ph) * amp * 0.3; if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+      g.strokeStyle = "rgba(255,255,255," + (0.18 + rnd() * 0.3) + ")"; g.lineWidth = 1 + rnd() * 2; g.stroke();
+    }
+  }
+  draw();
+  var to; window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(draw, 150); });
+})();
+</script>
+</body>
+</html>
