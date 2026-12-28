@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News digest 28 Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column, dated masthead with a language switch, stacked cards with a coloured category stripe. */
+:root {
+  --bg: #f3f5f8; --surface: #ffffff; --ink: #17212c; --muted: #586473; --line: #dbe1e8; --accent: #1d5bb8;
+  --cat-ai: #4a3fc4; --cat-ai-bg: #ecebfb; --cat-is: #0d7468; --cat-is-bg: #e2f3f0;
+  --cat-field: #9a5a00; --cat-field-bg: #fbf0dc; --cat-video: #b02a4c; --cat-video-bg: #fbe6ec;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-fa: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+    --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+    --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+  --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+  --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+  color-scheme: dark;
+}
+
+/* Daily colour: --h (hue) is set by the script from the digest date. */
+:root { --h: 215; --bg: hsl(var(--h) 30% 96%); --accent: hsl(var(--h) 65% 38%); --hero-a: hsl(var(--h) 70% 42%); --hero-b: hsl(calc(var(--h) + 45) 70% 55%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); } }
+:root[data-theme="dark"] { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.page { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 24px; }
+.switch { display: flex; gap: 8px; justify-content: flex-end; }
+.switch button {
+  font: 600 0.9rem var(--font-body); padding: 6px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.switch button[lang="fa"] { font-family: var(--font-fa); }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang { display: flex; flex-direction: column; gap: 40px; }
+.lang[hidden] { display: none; }
+.lang[lang="fa"] { font-family: var(--font-fa); line-height: 1.9; }
+.lang[lang="fa"] h1, .lang[lang="fa"] h2, .lang[lang="fa"] h3 { font-family: var(--font-fa); font-weight: 700; letter-spacing: 0; }
+.lang[lang="fa"] .label { text-transform: none; letter-spacing: 0; }
+header.masthead { border-bottom: 3px solid var(--ink); padding-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
+.masthead h1 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.masthead .hello { margin: 0; font-size: 1.15rem; color: var(--accent); font-weight: 600; }
+.masthead .date { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.masthead .archive { font-size: 0.9rem; }
+.overview { font-size: 1.1rem; margin: 0; }
+.note { margin: 0; color: var(--muted); font-size: 0.9rem; border-inline-start: 3px solid var(--line); padding-inline-start: 12px; }
+section { display: flex; flex-direction: column; gap: 16px; }
+section > h2 { font-family: var(--font-display); font-size: 1.45rem; margin: 0; text-wrap: balance; }
+.cards { display: flex; flex-direction: column; gap: 16px; list-style: none; margin: 0; padding: 0; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--stripe, var(--line));
+  border-radius: 8px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.card.ai { --stripe: var(--cat-ai); } .card.is { --stripe: var(--cat-is); }
+.card.field { --stripe: var(--cat-field); } .card.video { --stripe: var(--cat-video); }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.pill { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; padding: 3px 10px; border-radius: 999px; }
+.lang[lang="fa"] .pill { letter-spacing: 0; font-size: 0.8rem; }
+.pill.ai { color: var(--cat-ai); background: var(--cat-ai-bg); } .pill.is { color: var(--cat-is); background: var(--cat-is-bg); }
+.pill.field { color: var(--cat-field); background: var(--cat-field-bg); } .pill.video { color: var(--cat-video); background: var(--cat-video-bg); }
+.card h3 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.35; margin: 0; text-wrap: balance; }
+.card p { margin: 0; }
+.label { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); display: block; margin-bottom: 2px; }
+.caveat { color: var(--muted); font-size: 0.92rem; }
+.source { border-top: 1px solid var(--line); padding-top: 10px; font-size: 0.88rem; color: var(--muted); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.9rem; color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 600; }
+.watch { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.watch li { background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; padding: 14px 18px; }
+.watch strong { display: block; margin-bottom: 2px; }
+.archive-list { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 24px; }
+.archive-list h2 { font-size: 1.1rem; margin: 0; }
+.archive-list h2 .fa, .archive-list .fa { font-family: var(--font-fa); }
+.archive-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.archive-list a { display: inline-block; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; text-decoration: none; font-variant-numeric: tabular-nums; }
+.yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; }
+.yt img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.9; transition: opacity .2s; }
+.yt:hover img, .yt:focus-visible img { opacity: 1; }
+.yt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.yt .play { position: absolute; inset: 0; margin: auto; width: 68px; height: 48px; border-radius: 12px; background: rgba(204,0,0,.92); display: grid; place-items: center; }
+.yt .play::after { content: ""; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+.yt-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; display: block; }
+.hero { position: relative; height: 170px; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.quote { margin: 0; padding: 16px 20px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--accent); display: flex; flex-direction: column; gap: 6px; }
+.quote .q-label { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+.quote p { margin: 0; font-size: 1.15rem; line-height: 1.7; }
+.quote cite { font-style: normal; color: var(--muted); font-size: 0.88rem; }
+.icon-tile { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+.icon-tile svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card.ai .icon-tile { background: var(--cat-ai-bg); color: var(--cat-ai); }
+.card.is .icon-tile { background: var(--cat-is-bg); color: var(--cat-is); }
+.card.field .icon-tile { background: var(--cat-field-bg); color: var(--cat-field); }
+.poems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.poems .quote p { font-size: 1.02rem; }
+@media (max-width: 720px) { .poems { grid-template-columns: 1fr; } }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 480px) { .page { padding: 24px 16px 48px; } .card { padding: 16px; } }
+</style>
+</head>
+<body data-date="2026-12-28">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15.5 14.5h2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+</svg>
+
+<div class="page">
+
+<div class="switch" role="group" aria-label="Language">
+  <button type="button" id="btn-en" lang="en" aria-pressed="false">English</button>
+  <button type="button" id="btn-fa" lang="fa" aria-pressed="true">فارسی</button>
+</div>
+
+<div class="hero" aria-hidden="true"><canvas id="hero-art"></canvas></div>
+
+
+
+<!-- ===================== ENGLISH ===================== -->
+<div class="lang" lang="en" dir="ltr" id="content-en" hidden>
+
+<header class="masthead">
+  <p class="hello">Hello Kayvan,</p>
+  <h1>News digest</h1>
+  <div class="date">Monday 28 December 2026</div>
+  <a class="archive" href="../index.html#archive">All digests</a>
+</header>
+
+<section>
+  <h2>Poems of the day</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">Saadi</span>
+      <p>To me, the one who truly wishes you well<br>is the one who says: there is a thorn on your path.</p>
+      <cite>Saadi, Bustan (1257) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Rumi</span>
+      <p>Through love, bitter things turn sweet;<br>through love, copper turns to gold.</p>
+      <cite>Rumi, Masnavi, Book Two (13th century) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Hafez</span>
+      <p>Do not find fault with free spirits, O pious one,<br>for the sins of others will not be written in your name.</p>
+      <cite>Hafez, Divan (14th century) · our own translation</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Overview</h2>
+  <p class="overview">The biggest policy news is a U-turn in Washington: President Trump says he will not sign the AI chip export bill but will let it become law, while a White House message warned it could provoke a Chinese attack on Taiwan. Google DeepMind has joined Anthropic and OpenAI in blocking help with breaking cryptography, and new government data breaches in Japan and South Korea add to the year-end wave of attacks in Asia. A Chinese court ruled that "the AI wrote it" is no excuse for publishing false claims, Nvidia says it wants to be a frontier model maker, and Japan's NII released an open model together with its training data.</p>
+  <p class="note">It was a quiet Sunday, so some items are from 22–25 December but became news (or were first widely reported) on 27 December; each card shows its date. No important new item about digital libraries or education was found today.</p>
+</section>
+
+<section>
+  <h2>News</h2>
+  <ol class="cards">
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">01</span><span class="pill field">Field-wide · law · AI chips</span></div>
+      <h3>Trump will let the AI chip export law pass without his signature, after a warning about Taiwan</h3>
+      <p><span class="label">What happened</span>On 27 December President Trump said on Truth Social that he will not sign the Export Controls Modernization Act, calling it unnecessary and harmful to US–China relations, but that he will "allow" it to move forward, so it becomes law without his signature. This reverses his Christmas Eve statement that he planned to sign it. Axios reports that a White House message to Republican lawmakers claimed the bill would make a Chinese attack on Taiwan "inevitable".</p>
+      <p><span class="label">Why it matters</span>The law fixes in statute who may buy the most powerful AI chips and chipmaking tools, which shapes the price and availability of AI computing worldwide, including for universities. It also shows how AI hardware has become a central topic of foreign policy.</p>
+      <p class="caveat">Note: The bill passed both chambers unanimously. The exact day it takes effect depends on when it was formally presented; China has threatened countermeasures. The 25 December digest said Trump would sign; that is no longer the case.</p>
+      <p class="source">Source: <a href="https://www.cbsnews.com/news/trump-chip-export-bill-will-not-sign-allow-to-move-forward/" target="_blank" rel="noopener">CBS News</a> · 27 Dec 2026; <a href="https://www.axios.com/2026/12/27/trump-china-taiwan-invasion" target="_blank" rel="noopener">Axios</a> · 27 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">02</span><span class="pill ai">Artificial intelligence · safety</span></div>
+      <h3>Google DeepMind blocks Gemini from helping to break cryptography, following Anthropic and OpenAI</h3>
+      <p><span class="label">What happened</span>On 27 December Google DeepMind began rolling out safeguards on its Gemini Carbon and Neon models. They are meant to refuse help with breaking widely used cryptographic schemes, weakening the hardness assumptions behind them, or narrowing complexity-class gaps in ways that affect cryptography. Defensive work, such as moving systems to post-quantum cryptography, security reviews and textbook study, stays allowed.</p>
+      <p><span class="label">Why it matters</span>All three leading labs now treat cryptanalysis like biology and cyber-attacks: as a restricted area. Teachers and researchers in security, number theory and complexity may see some refusals, and the rule is a sign of how seriously labs take AI-assisted maths against encryption.</p>
+      <p class="caveat">Note: Google admits some legitimate requests will be refused and says it will update its Prohibited Use Policy, but gives no date or refusal rate. A first independent test by Sulat found no refusals for eight allowed prompts.</p>
+      <p class="source">Source: <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener">Google DeepMind blog</a> · 27 Dec 2026; <a href="https://www.digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes/" target="_blank" rel="noopener">Digital Trends</a> · 27 Dec 2026; <a href="https://news.sulat.com/2026/12/28/gemini-cryptanalysis-safeguards/" target="_blank" rel="noopener">Sulat</a> · 28 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">03</span><span class="pill is">Information systems · privacy · e-government</span></div>
+      <h3>Government portals breached in Japan and South Korea: data of up to 1.16 million people at risk</h3>
+      <p><span class="label">What happened</span>Japan's Digital Agency says unauthorised access to Mynaportal and a business-registration service may have exposed data of about 300,000 people, mostly from unfinished online applications; about 9,000 records include a My Number ID and about 11,000 a bank account number. South Korea's customs agency says a suspected AI-powered attack on its traveller declaration site, detected on 22 December, may have exposed names, birth dates and declarations of about 860,000 people. TechCrunch's 27 December round-up places both among a wave of year-end breaches across Asia-Pacific.</p>
+      <p><span class="label">Why it matters</span>Unfinished forms and old declarations are data that systems often keep without need. These cases are strong examples for teaching data minimisation and retention limits in public-sector information systems.</p>
+      <p class="caveat">Note: Both numbers are estimates. Korea has not explained why it suspects AI was used; Japan says no misuse had been confirmed and hopes to restore the services in January.</p>
+      <p class="source">Source: <a href="https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/" target="_blank" rel="noopener">TechCrunch</a> · 27 Dec 2026; <a href="https://smartscope.blog/en/blog/mynaportal-possible-data-leak-affecting-about-300-000-2026/" target="_blank" rel="noopener">SmartScope (Digital Agency notice)</a> · 25 Dec 2026; <a href="https://thenextweb.com/news/south-korea-customs-hack-ai-860000-travellers" target="_blank" rel="noopener">The Next Web</a> · Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">04</span><span class="pill is">Information quality · law</span></div>
+      <h3>Chinese court: "the AI wrote it" is no excuse for publishing false claims</h3>
+      <p><span class="label">What happened</span>The Guangzhou Internet Court ordered a financial blogger to apologise and pay 10,000 yuan to a listed company. He had fed a short document of unknown origin into a generative AI tool, which produced a 15,000-character article accusing the company of fraud, and he published it unchecked and unlabelled; it was reposted more than 1,000 times. The court said AI hallucination does not free users from their duty to verify content they publish.</p>
+      <p><span class="label">Why it matters</span>The case puts responsibility for verification and labelling on the human publisher, not the tool. It is a clear example for teaching information literacy and source evaluation.</p>
+      <p class="caveat">Note: The company had asked for 500,000 yuan. The report comes from Cailian Press citing CCTV; the full judgment is not online.</p>
+      <p class="source">Source: <a href="https://ai.info/news/guangzhou-court-ai-generated-defamation-blogger" target="_blank" rel="noopener">AI.info</a> · 27 Dec 2026; <a href="https://api3.cls.cn/share/article/2573576?app=&amp;os=CailianpressWeb&amp;sv=834" target="_blank" rel="noopener">Cailian Press (Chinese)</a> · 27 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">05</span><span class="pill ai">Artificial intelligence · big companies</span></div>
+      <h3>Nvidia says it will become a "frontier AI model company" with open base models</h3>
+      <p><span class="label">What happened</span>On the No Priors podcast, Nvidia CEO Jensen Huang said the company will build open base models that partners such as Perplexity, Mistral and Cognition then fine-tune. He admitted Nvidia trails in language models but claimed a lead in robotics, driving and biology models, and said Nemotron 4 Super is planned for early 2027.</p>
+      <p><span class="label">Why it matters</span>If the largest AI chip maker also supplies strong open models, open-weight options for universities and companies could grow, but so could dependence on one vendor across hardware and models.</p>
+      <p class="caveat">Note: Huang said Mistral 5 is built on a Nemotron 4 base, but Mistral's model card says it was trained from scratch. The podcast aired on 22 December; reports appeared on 27 December.</p>
+      <p class="source">Source: <a href="https://www.techspot.com/news/115117-nvidia-jensen-huang-company-frontier-ai-model-company.html" target="_blank" rel="noopener">TechSpot</a> · 27 Dec 2026; <a href="https://ai.info/news/nvidia-huang-frontier-ai-models-nemotron" target="_blank" rel="noopener">AI.info</a> · 27 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">06</span><span class="pill ai">Artificial intelligence · open research</span></div>
+      <h3>Japan's National Institute of Informatics releases an open reasoning model with its training data</h3>
+      <p><span class="label">What happened</span>NII's LLM-jp centre released LLM-jp-4.2-8b-thinking under the Apache 2.0 licence, together with the datasets used for fine-tuning, preference training and reinforcement learning. It scores 67.1 on the institute's evaluation, up from 55.5 for its previous 8B model, with the largest gains in agent tasks and reasoning. Larger 32B-class models are planned.</p>
+      <p><span class="label">Why it matters</span>A publicly funded institute sharing both weights and training data makes the model reproducible and auditable, which is rare and useful for research and teaching on data provenance.</p>
+      <p class="caveat">Note: NII calls it a research model, not for direct production use. Much of the fine-tuning data was generated with gpt-oss-120b.</p>
+      <p class="source">Source: <a href="https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/" target="_blank" rel="noopener">NII LLM-jp blog</a> · 25 Dec 2026; <a href="https://ai.info/news/nii-releases-llm-jp-4-2-8b-reasoning-model" target="_blank" rel="noopener">AI.info</a> · 27 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="num">07</span><span class="pill ai">Artificial intelligence · research numbers</span></div>
+      <h3>Epoch AI: laptop-sized open models reach frontier level about 11 months later</h3>
+      <p><span class="label">What happened</span>Epoch AI estimates that open models small enough for a 48 GB laptop (under 40B parameters) trail the best models by about 11 months on average. The gap is only 5–7 months for coding and STEM reasoning but about 28 months for factual recall, which depends strongly on model size. A second Epoch analysis finds that Nvidia's AI chips used 6–9% of the world's EUV chipmaking capacity in 2026, up from about 1% in 2023.</p>
+      <p><span class="label">Why it matters</span>Local models can increasingly handle reasoning and coding privately on a laptop, but they remain weak as fact sources, so they still need retrieval from trusted collections. The chip figure shows a physical limit on how fast AI computing can grow.</p>
+      <p class="caveat">Note: Both analyses were published on 22 December and were among the most discussed items on Hacker News on 27 December. Some benchmark scores are self-reported by model makers.</p>
+      <p class="source">Source: <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" target="_blank" rel="noopener">Epoch AI (open models)</a> · 22 Dec 2026; <a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener">Epoch AI (EUV share)</a> · 22 Dec 2026; <a href="https://www.techtimes.com/articles/332960/20261224/local-ai-models-code-within-months-frontier-recall-facts-like-28-month-old-ones-epoch-finds.htm" target="_blank" rel="noopener">Tech Times</a> · 24 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><span class="num">08</span><span class="pill is">Information retrieval · search APIs</span></div>
+      <h3>DeepSeek's Search API now finds images by text, by example image, or by a selected region</h3>
+      <p><span class="label">What happened</span>DeepSeek added image search to the Search API it opened in October. Developers can search with a text query or with a reference image, optionally limited to a selected region of that image, and get images and text back; it is billed at the text-search rate. Result image links are temporary.</p>
+      <p><span class="label">Why it matters</span>Region-based image retrieval, long a research topic in content-based IR, is now a cheap API call for AI agents. Temporary result links raise questions of citation and reproducibility.</p>
+      <p class="caveat">Note: DeepSeek gives no details about its image index or quality measures.</p>
+      <p class="source">Source: <a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">DeepSeek API changelog</a> · 25 Dec 2026; <a href="https://ai.info/news/deepseek-search-api-image-region-search" target="_blank" rel="noopener">AI.info</a> · 27 Dec 2026</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>Worth watching</h2>
+  <ul class="watch">
+    <li><strong>PaperCut patch arrives tonight</strong>The fix for AI-built attacks on PaperCut NG/MF print servers (common at schools and universities) is due at 23:00 UTC on 28 December: versions 26.0.8 and 25.0.15. Version 24 and older get no fix. IT teams should update quickly. <a href="https://thenextweb.com/news/papercut-print-servers-ai-attacks-anthropic-patch" target="_blank" rel="noopener">The Next Web</a> · 25 Dec 2026</li>
+    <li><strong>Japan's new word of the year means "losing your job to AI"</strong>Dictionary publisher Sanseido chose <em>gyurareru</em> as its top new word of 2026, a sign of white-collar anxiety in a country that also has severe labour shortages. <a href="https://scmp.com/week-asia/lifestyle-culture/article/3378871/japan-has-term-losing-your-job-ai-and-its-new-word-year" target="_blank" rel="noopener">South China Morning Post</a> · 22 Dec 2026</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Top 3 videos</h2>
+  <p class="note">YouTube blocked direct checks again today, so dates come from video summary pages and view counts could not be confirmed.</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
+      <h3>Official Claude demo: install an artifact as a desktop app (exact YouTube title not confirmed)</h3>
+      <div class="facts"><span><b>Channel:</b> Claude (official Anthropic channel)</span><span><b>Published:</b> 24 Nov 2026</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>Anthropic's short launch demo of "Install as app" in Claude Desktop: you ask Claude to build an artifact, click once, and it opens as its own Mac or Windows app. Installed apps can use your connectors and, with permission, send notifications or add a menu-bar item.</p>
+      <p><span class="label">Why it is worth watching</span>It shows from the official source how Claude Desktop now turns a chat into a small personal tool, a good starting point for teaching end-user app building.</p>
+      <button type="button" class="yt" data-id="vBDP--QD_Og" aria-label="Play video"><img src="https://i.ytimg.com/vi/vBDP--QD_Og/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=vBDP--QD_Og" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://www.ai.joaoqueiros.com/blog/brock-mesarich-claude-apps-install-artifacts-desktop" target="_blank" rel="noopener">video notes</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">Editing video with Claude</span></div>
+      <h3>Marina Mogilko: editing Reels with Claude Code (exact YouTube title not confirmed)</h3>
+      <div class="facts"><span><b>Channel:</b> Marina Mogilko (@linguamarina)</span><span><b>Published:</b> about 30 Nov 2026 (not confirmed)</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>The well-known creator and entrepreneur tests Claude Code as a fast alternative to her human editors for short Instagram Reels. She shows a step-by-step workflow and shares the skill file she built from her tests.</p>
+      <p><span class="label">Why it is worth watching</span>It is an honest field report from a large channel: she says the setup is harder than many claim, but that it works.</p>
+      <button type="button" class="yt" data-id="qMUJBlTjTXg" aria-label="Play video"><img src="https://i.ytimg.com/vi/qMUJBlTjTXg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=qMUJBlTjTXg" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://newsletter.marinamogilko.co/p/claude-my-editor" target="_blank" rel="noopener">her newsletter post</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">Creating AI agents with Claude</span></div>
+      <h3>How to Know If Your AI Agent Is Any Good: Evals With Phoenix &amp; Claude</h3>
+      <div class="facts"><span><b>Channel:</b> AI Engineer (talk by Laurie Voss, Arize AI)</span><span><b>Published:</b> about 18 Oct 2026</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>A hands-on conference workshop that builds a deliberately weak "financial analyst" agent with the Claude Agent SDK and improves it with the open-source Phoenix tool. It covers tracing, cheap code checks, choosing and validating an LLM judge, proving fixes with experiments, and running evaluations in CI.</p>
+      <p><span class="label">Why it is worth watching</span>Most agent tutorials stop at "it runs"; this one teaches how to measure whether an agent is actually good, which is ideal for a course on information systems quality.</p>
+      <button type="button" class="yt" data-id="SHMCGrNJJGc" aria-label="Play video"><img src="https://i.ytimg.com/vi/SHMCGrNJJGc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=SHMCGrNJJGc" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://openclawdatabase.com/news/videos/2026-10-18-phoenix-evals-claude-agent-sdk-traces-judges-experiments/" target="_blank" rel="noopener">video notes</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>Collected by web search on 28 December 2026. Summaries are written in the agent's own words; follow the links for the full reports.</footer>
+</div>
+
+
+
+<!-- ===================== FARSI ===================== -->
+<div class="lang" lang="fa" dir="rtl" id="content-fa">
+
+<header class="masthead">
+  <p class="hello">سلام کیوان،</p>
+  <h1>خلاصهٔ اخبار</h1>
+  <div class="date">دوشنبه ۲۸ دسامبر ۲۰۲۶</div>
+  <a class="archive" href="../index.html#archive">همهٔ خلاصه‌ها</a>
+</header>
+
+<section>
+  <h2>شعرهای روز</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">سعدی</span>
+      <p>به نزد من آن کس نکوخواه توست<br>که گوید فلان خار در راه توست</p>
+      <cite>سعدی، بوستان (۱۲۵۷ میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">مولوی</span>
+      <p>از محبت تلخ‌ها شیرین شود<br>از محبت مس‌ها زرین شود</p>
+      <cite>مولوی، مثنوی معنوی، دفتر دوم (سدهٔ سیزدهم میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">حافظ</span>
+      <p>عیب رندان مکن ای زاهد پاکیزه‌سرشت<br>که گناه دگران بر تو نخواهند نوشت</p>
+      <cite>حافظ، دیوان (سدهٔ چهاردهم میلادی)</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>نگاه کلی</h2>
+  <p class="overview">مهم‌ترین خبر سیاستی یک چرخش در Washington است: رئیس‌جمهور Trump می‌گوید قانون صادرات تراشه‌های هوش مصنوعی را امضا نمی‌کند اما می‌گذارد بدون امضای او به قانون تبدیل شود؛ هم‌زمان پیامی از کاخ سفید هشدار داده بود که این قانون ممکن است به حملهٔ چین به Taiwan بینجامد. Google DeepMind هم به Anthropic و OpenAI پیوست و کمک به شکستن رمزنگاری را مسدود کرد، و نفوذهای تازه به سامانه‌های دولتی Japan و کرهٔ جنوبی به موج حمله‌های پایان سال در آسیا افزوده شد. یک دادگاه چینی حکم داد که «هوش مصنوعی نوشته» بهانه‌ای برای انتشار ادعای نادرست نیست، Nvidia می‌گوید می‌خواهد سازندهٔ مدل‌های پیشرو شود، و مؤسسهٔ NII ژاپن یک مدل باز را همراه با داده‌های آموزشی‌اش منتشر کرد.</p>
+  <p class="note">یکشنبه روز آرامی بود، پس برخی موارد مربوط به ۲۲ تا ۲۵ دسامبر هستند اما در ۲۷ دسامبر خبرساز شدند (یا نخستین بار به‌طور گسترده گزارش شدند)؛ تاریخ هر خبر روی کارت آن هست. امروز خبر مهم تازه‌ای دربارهٔ کتابخانه‌های دیجیتال یا آموزش پیدا نشد.</p>
+</section>
+
+<section>
+  <h2>اخبار</h2>
+  <ol class="cards">
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۱</span><span class="pill field">کل حوزه · قانون · تراشه‌های هوش مصنوعی</span></div>
+      <h3>Trump پس از هشداری دربارهٔ Taiwan، می‌گذارد قانون صادرات تراشه بدون امضای او اجرا شود</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>رئیس‌جمهور Trump روز ۲۷ دسامبر در Truth Social نوشت که قانون Export Controls Modernization Act را امضا نمی‌کند، چون آن را غیرضروری و زیان‌بار برای روابط آمریکا و چین می‌داند، اما «اجازه می‌دهد» پیش برود؛ یعنی بدون امضای او به قانون تبدیل می‌شود. این برخلاف گفتهٔ او در شب کریسمس است که قصد امضای آن را داشت. به گزارش Axios، پیامی از کاخ سفید به نمایندگان جمهوری‌خواه ادعا کرده بود که این قانون حملهٔ چین به Taiwan را «اجتناب‌ناپذیر» می‌کند.</p>
+      <p><span class="label">چرا مهم است</span>این قانون تعیین می‌کند چه کسانی می‌توانند قوی‌ترین تراشه‌های هوش مصنوعی و ابزارهای ساخت تراشه را بخرند، و این بر قیمت و دسترسی به رایانش هوش مصنوعی در سراسر جهان، از جمله برای دانشگاه‌ها، اثر می‌گذارد. همچنین نشان می‌دهد سخت‌افزار هوش مصنوعی به موضوعی محوری در سیاست خارجی تبدیل شده است.</p>
+      <p class="caveat">توجه: این لایحه در هر دو مجلس به اتفاق آرا تصویب شد. روز دقیق اجرای آن به تاریخ تحویل رسمی لایحه بستگی دارد؛ چین به اقدام متقابل تهدید کرده است. خلاصهٔ ۲۵ دسامبر گفته بود Trump آن را امضا می‌کند؛ اکنون چنین نیست.</p>
+      <p class="source">منبع: <a href="https://www.cbsnews.com/news/trump-chip-export-bill-will-not-sign-allow-to-move-forward/" target="_blank" rel="noopener">CBS News</a> · ۲۷ دسامبر ۲۰۲۶; <a href="https://www.axios.com/2026/12/27/trump-china-taiwan-invasion" target="_blank" rel="noopener">Axios</a> · ۲۷ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۲</span><span class="pill ai">هوش مصنوعی · ایمنی</span></div>
+      <h3>Google DeepMind پس از Anthropic و OpenAI، کمک Gemini به شکستن رمزنگاری را مسدود می‌کند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Google DeepMind روز ۲۷ دسامبر عرضهٔ حفاظ‌هایی را روی مدل‌های Gemini Carbon و Neon آغاز کرد. این مدل‌ها باید از کمک به شکستن طرح‌های رمزنگاری رایج، تضعیف فرض‌های دشواری که امنیت آن‌ها بر آن‌ها استوار است، یا کم کردن فاصلهٔ کلاس‌های پیچیدگی به شکلی که بر رمزنگاری اثر بگذارد خودداری کنند. کارهای دفاعی، مانند انتقال سامانه‌ها به رمزنگاری پساکوانتومی، بازبینی امنیتی و مطالعهٔ درسی، همچنان مجاز است.</p>
+      <p><span class="label">چرا مهم است</span>اکنون هر سه آزمایشگاه پیشرو رمزشکنی را مانند زیست‌شناسی خطرناک و حملهٔ سایبری حوزه‌ای محدودشده می‌دانند. استادان و پژوهشگران امنیت، نظریهٔ اعداد و پیچیدگی ممکن است گاهی با پاسخ منفی روبه‌رو شوند، و این قاعده نشان می‌دهد آزمایشگاه‌ها ریاضیات کمک‌گرفته از هوش مصنوعی علیه رمزنگاری را چقدر جدی می‌گیرند.</p>
+      <p class="caveat">توجه: Google می‌پذیرد که برخی درخواست‌های مشروع هم رد خواهند شد و می‌گوید سیاست استفادهٔ ممنوع خود را به‌روز می‌کند، اما تاریخ یا نرخ رد را اعلام نکرده است. نخستین آزمون مستقل Sulat برای هشت درخواست مجاز هیچ ردی نیافت.</p>
+      <p class="source">منبع: <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener">Google DeepMind blog</a> · ۲۷ دسامبر ۲۰۲۶; <a href="https://www.digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes/" target="_blank" rel="noopener">Digital Trends</a> · ۲۷ دسامبر ۲۰۲۶; <a href="https://news.sulat.com/2026/12/28/gemini-cryptanalysis-safeguards/" target="_blank" rel="noopener">Sulat</a> · ۲۸ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">۰۳</span><span class="pill is">سامانه‌های اطلاعاتی · حریم خصوصی · دولت الکترونیک</span></div>
+      <h3>نفوذ به درگاه‌های دولتی Japan و کرهٔ جنوبی: دادهٔ تا ۱٫۱۶ میلیون نفر در خطر</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>آژانس دیجیتال Japan می‌گوید دسترسی غیرمجاز به Mynaportal و یک سرویس ثبت شرکت ممکن است دادهٔ حدود ۳۰۰٬۰۰۰ نفر را، بیشتر از درخواست‌های آنلاینِ نیمه‌تمام، فاش کرده باشد؛ حدود ۹٬۰۰۰ رکورد شمارهٔ شناسایی My Number و حدود ۱۱٬۰۰۰ رکورد شمارهٔ حساب بانکی دارند. گمرک کرهٔ جنوبی می‌گوید حمله‌ای که احتمالاً با هوش مصنوعی انجام شده و در ۲۲ دسامبر کشف شد، ممکن است نام، تاریخ تولد و اظهارنامه‌های حدود ۸۶۰٬۰۰۰ مسافر را فاش کرده باشد. گزارش ۲۷ دسامبر TechCrunch هر دو را بخشی از موج نفوذهای پایان سال در آسیا و اقیانوسیه می‌داند.</p>
+      <p><span class="label">چرا مهم است</span>فرم‌های نیمه‌تمام و اظهارنامه‌های قدیمی داده‌هایی‌اند که سامانه‌ها اغلب بی‌دلیل نگه می‌دارند. این موارد مثال‌های خوبی برای آموزش کمینه‌سازی داده و محدودیت نگهداری در سامانه‌های اطلاعاتی بخش عمومی هستند.</p>
+      <p class="caveat">توجه: هر دو عدد تخمینی‌اند. کره توضیح نداده چرا به استفاده از هوش مصنوعی مشکوک است؛ Japan می‌گوید سوءاستفاده‌ای تأیید نشده و امیدوار است خدمات را در ژانویه بازگرداند.</p>
+      <p class="source">منبع: <a href="https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/" target="_blank" rel="noopener">TechCrunch</a> · ۲۷ دسامبر ۲۰۲۶; <a href="https://smartscope.blog/en/blog/mynaportal-possible-data-leak-affecting-about-300-000-2026/" target="_blank" rel="noopener">SmartScope (Digital Agency notice)</a> · ۲۵ دسامبر ۲۰۲۶; <a href="https://thenextweb.com/news/south-korea-customs-hack-ai-860000-travellers" target="_blank" rel="noopener">The Next Web</a> · دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۴</span><span class="pill is">کیفیت اطلاعات · قانون</span></div>
+      <h3>دادگاه چینی: «هوش مصنوعی نوشته» بهانه‌ای برای انتشار ادعای نادرست نیست</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>دادگاه اینترنتی Guangzhou یک بلاگر مالی را به عذرخواهی و پرداخت ۱۰٬۰۰۰ یوان به یک شرکت بورسی محکوم کرد. او یک سند کوتاه با منشأ نامعلوم را به یک ابزار هوش مصنوعی مولد داده بود که مقاله‌ای ۱۵٬۰۰۰ نویسه‌ای با اتهام تقلب به شرکت ساخت، و آن را بدون بررسی و بدون برچسب منتشر کرد؛ این مطلب بیش از ۱٬۰۰۰ بار بازنشر شد. دادگاه گفت «توهم» هوش مصنوعی کاربر را از وظیفهٔ راستی‌آزمایی محتوایی که منتشر می‌کند معاف نمی‌کند.</p>
+      <p><span class="label">چرا مهم است</span>این پرونده مسئولیت راستی‌آزمایی و برچسب‌گذاری را بر دوش ناشر انسانی می‌گذارد، نه ابزار. نمونه‌ای روشن برای آموزش سواد اطلاعاتی و ارزیابی منابع است.</p>
+      <p class="caveat">توجه: شرکت ۵۰۰٬۰۰۰ یوان خواسته بود. گزارش از Cailian Press به نقل از CCTV است و متن کامل حکم آنلاین نیست.</p>
+      <p class="source">منبع: <a href="https://ai.info/news/guangzhou-court-ai-generated-defamation-blogger" target="_blank" rel="noopener">AI.info</a> · ۲۷ دسامبر ۲۰۲۶; <a href="https://api3.cls.cn/share/article/2573576?app=&amp;os=CailianpressWeb&amp;sv=834" target="_blank" rel="noopener">Cailian Press (Chinese)</a> · ۲۷ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">۰۵</span><span class="pill ai">هوش مصنوعی · شرکت‌های بزرگ</span></div>
+      <h3>Nvidia می‌گوید با مدل‌های پایهٔ باز به یک «شرکت مدل‌های پیشرو» تبدیل می‌شود</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Jensen Huang، مدیرعامل Nvidia، در پادکست No Priors گفت این شرکت مدل‌های پایهٔ باز می‌سازد که شرکایی مانند Perplexity، Mistral و Cognition آن‌ها را بازآموزی می‌کنند. او پذیرفت که Nvidia در مدل‌های زبانی عقب است، اما مدعی برتری در مدل‌های رباتیک، رانندگی و زیست‌شناسی شد و گفت Nemotron 4 Super برای اوایل ۲۰۲۷ برنامه‌ریزی شده است.</p>
+      <p><span class="label">چرا مهم است</span>اگر بزرگ‌ترین سازندهٔ تراشهٔ هوش مصنوعی مدل‌های باز قوی هم عرضه کند، گزینه‌های باز برای دانشگاه‌ها و شرکت‌ها بیشتر می‌شود، اما وابستگی به یک فروشنده در سخت‌افزار و مدل هم ممکن است بیشتر شود.</p>
+      <p class="caveat">توجه: Huang گفت Mistral 5 بر پایهٔ Nemotron 4 ساخته شده، اما کارت مدل Mistral می‌گوید از صفر آموزش دیده است. پادکست در ۲۲ دسامبر پخش شد و گزارش‌ها در ۲۷ دسامبر منتشر شدند.</p>
+      <p class="source">منبع: <a href="https://www.techspot.com/news/115117-nvidia-jensen-huang-company-frontier-ai-model-company.html" target="_blank" rel="noopener">TechSpot</a> · ۲۷ دسامبر ۲۰۲۶; <a href="https://ai.info/news/nvidia-huang-frontier-ai-models-nemotron" target="_blank" rel="noopener">AI.info</a> · ۲۷ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">۰۶</span><span class="pill ai">هوش مصنوعی · پژوهش باز</span></div>
+      <h3>مؤسسهٔ ملی انفورماتیک Japan یک مدل استدلالی باز را همراه با داده‌های آموزشی‌اش منتشر کرد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>مرکز LLM-jp در مؤسسهٔ NII مدل LLM-jp-4.2-8b-thinking را با مجوز Apache 2.0 منتشر کرد، همراه با داده‌هایی که برای تنظیم دقیق، آموزش ترجیحی و یادگیری تقویتی به کار رفته‌اند. این مدل در ارزیابی مؤسسه ۶۷٫۱ امتیاز گرفت، در برابر ۵۵٫۵ برای مدل ۸B قبلی، و بیشترین پیشرفت را در کارهای عامل‌محور و استدلال داشت. مدل‌های بزرگ‌تر در ردهٔ ۳۲B هم در برنامه است.</p>
+      <p><span class="label">چرا مهم است</span>وقتی یک مؤسسهٔ دولتی هم وزن‌ها و هم داده‌های آموزشی را منتشر می‌کند، مدل قابل بازتولید و ممیزی می‌شود؛ چیزی کم‌یاب و مفید برای پژوهش و آموزش دربارهٔ منشأ داده.</p>
+      <p class="caveat">توجه: NII آن را مدلی پژوهشی می‌داند، نه برای استفادهٔ مستقیم در محیط عملیاتی. بخش زیادی از دادهٔ تنظیم دقیق با gpt-oss-120b تولید شده است.</p>
+      <p class="source">منبع: <a href="https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/" target="_blank" rel="noopener">NII LLM-jp blog</a> · ۲۵ دسامبر ۲۰۲۶; <a href="https://ai.info/news/nii-releases-llm-jp-4-2-8b-reasoning-model" target="_blank" rel="noopener">AI.info</a> · ۲۷ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="num">۰۷</span><span class="pill ai">هوش مصنوعی · اعداد پژوهشی</span></div>
+      <h3>Epoch AI: مدل‌های باز هم‌اندازهٔ لپ‌تاپ حدود ۱۱ ماه بعد به سطح مدل‌های پیشرو می‌رسند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Epoch AI برآورد می‌کند مدل‌های بازی که روی یک لپ‌تاپ ۴۸ گیگابایتی اجرا می‌شوند (زیر ۴۰ میلیارد پارامتر) به‌طور میانگین حدود ۱۱ ماه از بهترین مدل‌ها عقب‌اند. این فاصله در برنامه‌نویسی و استدلال علمی فقط ۵ تا ۷ ماه است، اما در یادآوری واقعیت‌ها حدود ۲۸ ماه، چون این توانایی به اندازهٔ مدل وابسته است. تحلیل دیگری از Epoch نشان می‌دهد تراشه‌های هوش مصنوعی Nvidia در ۲۰۲۶ از ۶ تا ۹ درصد ظرفیت جهانی لیتوگرافی EUV استفاده کرده‌اند، در برابر حدود ۱ درصد در ۲۰۲۳.</p>
+      <p><span class="label">چرا مهم است</span>مدل‌های محلی روزبه‌روز بهتر می‌توانند استدلال و برنامه‌نویسی را به‌صورت خصوصی روی لپ‌تاپ انجام دهند، اما به‌عنوان منبع واقعیت ضعیف می‌مانند و هنوز به بازیابی از مجموعه‌های معتبر نیاز دارند. عدد مربوط به تراشه‌ها یک محدودیت فیزیکی بر سرعت رشد رایانش هوش مصنوعی را نشان می‌دهد.</p>
+      <p class="caveat">توجه: هر دو تحلیل در ۲۲ دسامبر منتشر شدند و در ۲۷ دسامبر از پربحث‌ترین موضوع‌های Hacker News بودند. برخی امتیازها را خود سازندگان مدل گزارش کرده‌اند.</p>
+      <p class="source">منبع: <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" target="_blank" rel="noopener">Epoch AI (open models)</a> · ۲۲ دسامبر ۲۰۲۶; <a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener">Epoch AI (EUV share)</a> · ۲۲ دسامبر ۲۰۲۶; <a href="https://www.techtimes.com/articles/332960/20261224/local-ai-models-code-within-months-frontier-recall-facts-like-28-month-old-ones-epoch-finds.htm" target="_blank" rel="noopener">Tech Times</a> · ۲۴ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><span class="num">۰۸</span><span class="pill is">بازیابی اطلاعات · API جست‌وجو</span></div>
+      <h3>Search API شرکت DeepSeek اکنون تصویر را با متن، با تصویر نمونه یا با بخشی از تصویر پیدا می‌کند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>DeepSeek جست‌وجوی تصویر را به Search API که در اکتبر باز کرده بود افزود. توسعه‌دهندگان می‌توانند با یک پرسش متنی یا یک تصویر مرجع، و در صورت نیاز فقط بخشی انتخاب‌شده از آن تصویر، جست‌وجو کنند و تصویر و متن دریافت کنند؛ هزینهٔ آن برابر جست‌وجوی متنی است. پیوندهای تصاویر نتیجه موقتی‌اند.</p>
+      <p><span class="label">چرا مهم است</span>بازیابی تصویر بر پایهٔ ناحیه، که مدت‌ها موضوع پژوهش در بازیابی محتوامحور بوده، اکنون یک فراخوانی ارزان API برای عامل‌های هوش مصنوعی است. پیوندهای موقت پرسش‌هایی دربارهٔ استناد و بازتولیدپذیری پیش می‌آورند.</p>
+      <p class="caveat">توجه: DeepSeek دربارهٔ نمایهٔ تصویری یا معیارهای کیفیت خود جزئیاتی نداده است.</p>
+      <p class="source">منبع: <a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">DeepSeek API changelog</a> · ۲۵ دسامبر ۲۰۲۶; <a href="https://ai.info/news/deepseek-search-api-image-region-search" target="_blank" rel="noopener">AI.info</a> · ۲۷ دسامبر ۲۰۲۶</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>ارزش دنبال کردن</h2>
+  <ul class="watch">
+    <li><strong>وصلهٔ PaperCut امشب می‌رسد</strong>اصلاحیهٔ حمله‌های ساخته‌شده با هوش مصنوعی علیه سرورهای چاپ PaperCut NG/MF (که در مدرسه‌ها و دانشگاه‌ها رایج‌اند) ساعت ۲۳:۰۰ UTC روز ۲۸ دسامبر منتشر می‌شود: نسخه‌های 26.0.8 و 25.0.15. نسخهٔ ۲۴ و قدیمی‌تر اصلاحیه‌ای نمی‌گیرند. تیم‌های فناوری اطلاعات باید سریع به‌روزرسانی کنند. <a href="https://thenextweb.com/news/papercut-print-servers-ai-attacks-anthropic-patch" target="_blank" rel="noopener">The Next Web</a> · ۲۵ دسامبر ۲۰۲۶</li>
+    <li><strong>واژهٔ سال Japan یعنی «شغلت را به هوش مصنوعی باختن»</strong>ناشر فرهنگ لغت Sanseido واژهٔ <em>gyurareru</em> را برترین واژهٔ نوی ۲۰۲۶ برگزید؛ نشانه‌ای از نگرانی کارمندان اداری در کشوری که هم‌زمان با کمبود شدید نیروی کار روبه‌روست. <a href="https://scmp.com/week-asia/lifestyle-culture/article/3378871/japan-has-term-losing-your-job-ai-and-its-new-word-year" target="_blank" rel="noopener">South China Morning Post</a> · ۲۲ دسامبر ۲۰۲۶</li>
+  </ul>
+</section>
+
+<section>
+  <h2>سه ویدیوی برتر</h2>
+  <p class="note">امروز هم YouTube بررسی مستقیم را مسدود کرد، پس تاریخ‌ها از صفحه‌های خلاصهٔ ویدیو آمده‌اند و تعداد بازدیدها تأیید نشد.</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
+      <h3>Official Claude demo: install an artifact as a desktop app (exact YouTube title not confirmed)</h3>
+      <div class="facts"><span><b>کانال:</b> Claude (کانال رسمی Anthropic)</span><span><b>تاریخ انتشار:</b> ۲۴ نوامبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>نمایش کوتاه و رسمی Anthropic از قابلیت «Install as app» در Claude Desktop: از Claude می‌خواهید یک artifact بسازد، با یک کلیک آن را نصب می‌کنید و مانند یک اپ مستقل در Mac یا Windows باز می‌شود. اپ‌های نصب‌شده می‌توانند از اتصال‌دهنده‌های شما استفاده کنند و با اجازهٔ شما اعلان بفرستند یا در نوار منو قرار بگیرند.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>از منبع رسمی نشان می‌دهد Claude Desktop چگونه یک گفت‌وگو را به یک ابزار شخصی کوچک تبدیل می‌کند؛ نقطهٔ شروع خوبی برای آموزش ساخت اپ توسط کاربر نهایی.</p>
+      <button type="button" class="yt" data-id="vBDP--QD_Og" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/vBDP--QD_Og/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=vBDP--QD_Og" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://www.ai.joaoqueiros.com/blog/brock-mesarich-claude-apps-install-artifacts-desktop" target="_blank" rel="noopener">یادداشت‌های ویدیو</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">ویرایش ویدیو با Claude</span></div>
+      <h3>Marina Mogilko: editing Reels with Claude Code (exact YouTube title not confirmed)</h3>
+      <div class="facts"><span><b>کانال:</b> Marina Mogilko (@linguamarina)</span><span><b>تاریخ انتشار:</b> حدود ۳۰ نوامبر ۲۰۲۶ (تأیید نشده)</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>این تولیدکنندهٔ محتوا و کارآفرین شناخته‌شده، Claude Code را به‌عنوان جایگزینی سریع برای تدوینگران انسانی خود در ساخت Reelهای کوتاه Instagram آزمایش می‌کند. او یک روند کاری گام‌به‌گام نشان می‌دهد و فایل skill ساخته‌شده از آزمون‌هایش را به اشتراک می‌گذارد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>گزارشی صادقانه از یک کانال بزرگ است: او می‌گوید راه‌اندازی سخت‌تر از ادعای بسیاری است، اما کار می‌کند.</p>
+      <button type="button" class="yt" data-id="qMUJBlTjTXg" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/qMUJBlTjTXg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=qMUJBlTjTXg" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://newsletter.marinamogilko.co/p/claude-my-editor" target="_blank" rel="noopener">یادداشت خبرنامهٔ او</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">ساخت عامل‌های هوش مصنوعی با Claude</span></div>
+      <h3>How to Know If Your AI Agent Is Any Good: Evals With Phoenix &amp; Claude</h3>
+      <div class="facts"><span><b>کانال:</b> AI Engineer (ارائهٔ Laurie Voss از Arize AI)</span><span><b>تاریخ انتشار:</b> حدود ۱۸ اکتبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>یک کارگاه عملی در کنفرانس که با Claude Agent SDK یک عامل «تحلیل‌گر مالی» عمداً ضعیف می‌سازد و آن را با ابزار متن‌باز Phoenix بهتر می‌کند. ردیابی، بررسی‌های ارزان کدی، انتخاب و اعتبارسنجی یک داور LLM، اثبات اصلاحات با آزمایش و اجرای ارزیابی‌ها در CI را پوشش می‌دهد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>بیشتر آموزش‌های عامل در «اجرا می‌شود» متوقف می‌شوند؛ این یکی می‌آموزد چگونه بسنجیم یک عامل واقعاً خوب است، که برای درسی دربارهٔ کیفیت سامانه‌های اطلاعاتی ایده‌آل است.</p>
+      <button type="button" class="yt" data-id="SHMCGrNJJGc" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/SHMCGrNJJGc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=SHMCGrNJJGc" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://openclawdatabase.com/news/videos/2026-10-18-phoenix-evals-claude-agent-sdk-traces-judges-experiments/" target="_blank" rel="noopener">یادداشت‌های ویدیو</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>گردآوری‌شده با جست‌وجوی وب در ۲۸ دسامبر ۲۰۲۶. خلاصه‌ها با کلمات خود عامل نوشته شده‌اند؛ برای گزارش کامل روی پیوندها کلیک کنید.</footer>
+</div>
+
+
+
+
+
+</div>
+<script>
+(function () {
+  var en = document.getElementById("content-en");
+  var fa = document.getElementById("content-fa");
+  var bEn = document.getElementById("btn-en");
+  var bFa = document.getElementById("btn-fa");
+  function show(lang) {
+    var isFa = lang === "fa";
+    en.hidden = isFa;
+    fa.hidden = !isFa;
+    bEn.setAttribute("aria-pressed", String(!isFa));
+    bFa.setAttribute("aria-pressed", String(isFa));
+    document.documentElement.lang = isFa ? "fa" : "en";
+    try { localStorage.setItem("digest-lang", lang); } catch (e) {}
+  }
+  bEn.addEventListener("click", function () { show("en"); });
+  bFa.addEventListener("click", function () { show("fa"); });
+  var saved = null;
+  try { saved = localStorage.getItem("digest-lang"); } catch (e) {}
+  show(saved === "en" ? "en" : "fa");
+})();
+
+(function () {
+  document.querySelectorAll("button.yt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.className = "yt-frame";
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+      f.title = b.getAttribute("aria-label");
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+})();
+
+(function () {
+  var hues = [215, 160, 280, 25, 340, 195, 95];
+  var d = document.body.getAttribute("data-date") || "";
+  var t = Date.parse(d + "T00:00:00Z");
+  var day = isNaN(t) ? 0 : Math.floor(t / 86400000);
+  document.documentElement.style.setProperty("--h", hues[day % hues.length]);
+  var seed = day * 2654435761 >>> 0;
+  function rnd() { seed = (seed + 0x6D2B79F5) >>> 0; var x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }
+  var c = document.getElementById("hero-art");
+  if (!c || !c.getContext) return;
+  function draw() {
+    var s0 = day * 2654435761 >>> 0; seed = s0;
+    var r = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+    c.width = w * r; c.height = h * r;
+    var g = c.getContext("2d"); g.scale(r, r); g.clearRect(0, 0, w, h);
+    for (var i = 0; i < 16; i++) {
+      g.beginPath(); g.arc(rnd() * w, rnd() * h, 10 + rnd() * 70, 0, Math.PI * 2);
+      g.fillStyle = "rgba(255,255,255," + (0.04 + rnd() * 0.12) + ")"; g.fill();
+    }
+    for (var k = 0; k < 7; k++) {
+      var amp = 8 + rnd() * 28, freq = 0.004 + rnd() * 0.012, ph = rnd() * 6.3, y0 = h * (0.15 + rnd() * 0.7);
+      g.beginPath();
+      for (var x = 0; x <= w; x += 4) { var y = y0 + Math.sin(x * freq + ph) * amp + Math.sin(x * freq * 2.3 + ph) * amp * 0.3; if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+      g.strokeStyle = "rgba(255,255,255," + (0.18 + rnd() * 0.3) + ")"; g.lineWidth = 1 + rnd() * 2; g.stroke();
+    }
+  }
+  draw();
+  var to; window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(draw, 150); });
+})();
+</script>
+</body>
+</html>
