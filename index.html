@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>News digest 28 Dec 2026</title>
+<title>News digest 29 Dec 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
@@ -118,7 +118,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 @media (max-width: 480px) { .page { padding: 24px 16px 48px; } .card { padding: 16px; } }
 </style>
 </head>
-<body data-date="2026-12-28">
+<body data-date="2026-12-29">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
   <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></symbol>
@@ -151,7 +151,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 <header class="masthead">
   <p class="hello">Hello Kayvan,</p>
   <h1>News digest</h1>
-  <div class="date">Monday 28 December 2026</div>
+  <div class="date">Tuesday 29 December 2026</div>
   <a class="archive" href="#archive">All digests</a>
 </header>
 
@@ -159,95 +159,103 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <h2>Poems of the day</h2>
   <div class="poems">
     <figure class="quote">
+      <span class="q-label">Hafez</span>
+      <p>O heart, burn on, for your burning will get things done;<br>one plea at midnight can turn away a hundred troubles.</p>
+      <cite>Hafez, Divan (14th century) · our own translation</cite>
+    </figure>
+    <figure class="quote">
       <span class="q-label">Saadi</span>
-      <p>To me, the one who truly wishes you well<br>is the one who says: there is a thorn on your path.</p>
-      <cite>Saadi, Bustan (1257) · our own translation</cite>
+      <p>A learned man who does not restrain himself<br>is a blind man carrying a torch.</p>
+      <cite>Saadi, Golestan, Chapter Eight (1258) · our own translation</cite>
     </figure>
     <figure class="quote">
       <span class="q-label">Rumi</span>
-      <p>Through love, bitter things turn sweet;<br>through love, copper turns to gold.</p>
-      <cite>Rumi, Masnavi, Book Two (13th century) · our own translation</cite>
-    </figure>
-    <figure class="quote">
-      <span class="q-label">Hafez</span>
-      <p>Do not find fault with free spirits, O pious one,<br>for the sins of others will not be written in your name.</p>
-      <cite>Hafez, Divan (14th century) · our own translation</cite>
+      <p>The more awake a person is, the more pain they feel;<br>the more aware they are, the paler their face.</p>
+      <cite>Rumi, Masnavi, Book One (13th century) · our own translation</cite>
     </figure>
   </div>
 </section>
 
 <section>
   <h2>Overview</h2>
-  <p class="overview">The biggest policy news is a U-turn in Washington: President Trump says he will not sign the AI chip export bill but will let it become law, while a White House message warned it could provoke a Chinese attack on Taiwan. Google DeepMind has joined Anthropic and OpenAI in blocking help with breaking cryptography, and new government data breaches in Japan and South Korea add to the year-end wave of attacks in Asia. A Chinese court ruled that "the AI wrote it" is no excuse for publishing false claims, Nvidia says it wants to be a frontier model maker, and Japan's NII released an open model together with its training data.</p>
-  <p class="note">It was a quiet Sunday, so some items are from 22–25 December but became news (or were first widely reported) on 27 December; each card shows its date. No important new item about digital libraries or education was found today.</p>
+  <p class="overview">Today is about trust in the tools we depend on. Anthropic switched off a hidden device check in Claude Desktop after a developer exposed it, attackers broke into Ansible Galaxy, the main registry for Ansible automation code, and Springer Nature and the University of Arizona are still recovering from Christmas Eve cyberattacks. China sent its first full AI law to its legislature, OpenAI claims an AI-made proof of the complete Birch and Swinnerton-Dyer conjecture that is now being checked, and Sony's new PlayStation privacy policy allows AI training on player data with no opt-out.</p>
+  <p class="note">It was a quiet holiday period, so a few items started on 24–26 December but had important new facts on 28 December; each card shows its dates. No important new item about the AI job market was found today.</p>
 </section>
 
 <section>
   <h2>News</h2>
   <ol class="cards">
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">01</span><span class="pill ai">Artificial intelligence · privacy</span></div>
+      <h3>Anthropic turns off a hidden Claude Desktop check that profiled users' computers to catch account resellers</h3>
+      <p><span class="label">What happened</span>A developer group, LiteLoaderCC, found an encrypted module called "Umber Finch" in Claude Desktop. In their test it could collect a 136-field report on the computer, including open network ports, user names, antivirus status, a machine ID and security-chip keys, and it counted (but did not record) keystrokes and mouse moves for five seconds. On 27 December Anthropic's Addy Osmani said it was a test on some accounts to catch account farms and resellers, that it never read chats, and that it is now switched off.</p>
+      <p><span class="label">Why it matters</span>Anti-abuse checks that run without notice or an opt-out are a classic conflict between security and privacy. Anthropic's privacy policy mentions device identifiers but not keyboards, mice or antivirus data, which makes this a strong case for teaching transparency and data minimisation.</p>
+      <p class="caveat">Note: The 136 fields describe what the code could do, not what was proven to be sent; in one real session the server asked for 26 checks. Anthropic has not said how many accounts were tested, what was kept, or whether anyone was banned as a result.</p>
+      <p class="source">Source: <a href="https://qz.com/anthropic-claude-desktop-hidden-check-resellers-122826" target="_blank" rel="noopener">Quartz</a> · 28 Dec 2026; <a href="https://madrobot.blog/2026/12/28/claude-desktop-hidden-device-check-test/" target="_blank" rel="noopener">MadRobot</a> · 28 Dec 2026</p>
+    </li>
     <li class="card field">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">01</span><span class="pill field">Field-wide · law · AI chips</span></div>
-      <h3>Trump will let the AI chip export law pass without his signature, after a warning about Taiwan</h3>
-      <p><span class="label">What happened</span>On 27 December President Trump said on Truth Social that he will not sign the Export Controls Modernization Act, calling it unnecessary and harmful to US–China relations, but that he will "allow" it to move forward, so it becomes law without his signature. This reverses his Christmas Eve statement that he planned to sign it. Axios reports that a White House message to Republican lawmakers claimed the bill would make a Chinese attack on Taiwan "inevitable".</p>
-      <p><span class="label">Why it matters</span>The law fixes in statute who may buy the most powerful AI chips and chipmaking tools, which shapes the price and availability of AI computing worldwide, including for universities. It also shows how AI hardware has become a central topic of foreign policy.</p>
-      <p class="caveat">Note: The bill passed both chambers unanimously. The exact day it takes effect depends on when it was formally presented; China has threatened countermeasures. The 25 December digest said Trump would sign; that is no longer the case.</p>
-      <p class="source">Source: <a href="https://www.cbsnews.com/news/trump-chip-export-bill-will-not-sign-allow-to-move-forward/" target="_blank" rel="noopener">CBS News</a> · 27 Dec 2026; <a href="https://www.axios.com/2026/12/27/trump-china-taiwan-invasion" target="_blank" rel="noopener">Axios</a> · 27 Dec 2026</p>
-    </li>
-    <li class="card ai">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">02</span><span class="pill ai">Artificial intelligence · safety</span></div>
-      <h3>Google DeepMind blocks Gemini from helping to break cryptography, following Anthropic and OpenAI</h3>
-      <p><span class="label">What happened</span>On 27 December Google DeepMind began rolling out safeguards on its Gemini Carbon and Neon models. They are meant to refuse help with breaking widely used cryptographic schemes, weakening the hardness assumptions behind them, or narrowing complexity-class gaps in ways that affect cryptography. Defensive work, such as moving systems to post-quantum cryptography, security reviews and textbook study, stays allowed.</p>
-      <p><span class="label">Why it matters</span>All three leading labs now treat cryptanalysis like biology and cyber-attacks: as a restricted area. Teachers and researchers in security, number theory and complexity may see some refusals, and the rule is a sign of how seriously labs take AI-assisted maths against encryption.</p>
-      <p class="caveat">Note: Google admits some legitimate requests will be refused and says it will update its Prohibited Use Policy, but gives no date or refusal rate. A first independent test by Sulat found no refusals for eight allowed prompts.</p>
-      <p class="source">Source: <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener">Google DeepMind blog</a> · 27 Dec 2026; <a href="https://www.digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes/" target="_blank" rel="noopener">Digital Trends</a> · 27 Dec 2026; <a href="https://news.sulat.com/2026/12/28/gemini-cryptanalysis-safeguards/" target="_blank" rel="noopener">Sulat</a> · 28 Dec 2026</p>
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">02</span><span class="pill field">Field-wide · law · AI regulation</span></div>
+      <h3>China sends its first comprehensive AI law to the legislature</h3>
+      <p><span class="label">What happened</span>On 28 December a draft AI Law with six chapters and 81 articles went to the Standing Committee of the National People's Congress for its first reading, at a session running 28–31 December. It proposes a national coordination mechanism, risk control across the whole AI life cycle, tiered and category-based rules, special rules for critical AI systems, and legal liability for failing safety duties.</p>
+      <p><span class="label">Why it matters</span>Together with the EU AI Act, this would give the two largest regulators outside the US a general AI law, which affects every company and university that builds or uses AI with Chinese partners. Comparing the two texts will be a useful exercise for courses on information policy.</p>
+      <p class="caveat">Note: The full draft text has not been published yet; summaries come from Xinhua and state media. A law in China usually needs two or three readings, and no date for the next one is known.</p>
+      <p class="source">Source: <a href="https://www.globaltimes.cn/page/202612/1377019.shtml" target="_blank" rel="noopener">Global Times</a> · 28 Dec 2026; <a href="https://english.news.cn/20261228/4bca4c36ca1e419ea215b8d95c5b98c7/c.html" target="_blank" rel="noopener">Xinhua</a> · 28 Dec 2026; <a href="https://ai.info/news/china-draft-ai-law-first-legislative-review" target="_blank" rel="noopener">AI.info</a> · 28 Dec 2026</p>
     </li>
     <li class="card is">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">03</span><span class="pill is">Information systems · privacy · e-government</span></div>
-      <h3>Government portals breached in Japan and South Korea: data of up to 1.16 million people at risk</h3>
-      <p><span class="label">What happened</span>Japan's Digital Agency says unauthorised access to Mynaportal and a business-registration service may have exposed data of about 300,000 people, mostly from unfinished online applications; about 9,000 records include a My Number ID and about 11,000 a bank account number. South Korea's customs agency says a suspected AI-powered attack on its traveller declaration site, detected on 22 December, may have exposed names, birth dates and declarations of about 860,000 people. TechCrunch's 27 December round-up places both among a wave of year-end breaches across Asia-Pacific.</p>
-      <p><span class="label">Why it matters</span>Unfinished forms and old declarations are data that systems often keep without need. These cases are strong examples for teaching data minimisation and retention limits in public-sector information systems.</p>
-      <p class="caveat">Note: Both numbers are estimates. Korea has not explained why it suspects AI was used; Japan says no misuse had been confirmed and hopes to restore the services in January.</p>
-      <p class="source">Source: <a href="https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/" target="_blank" rel="noopener">TechCrunch</a> · 27 Dec 2026; <a href="https://smartscope.blog/en/blog/mynaportal-possible-data-leak-affecting-about-300-000-2026/" target="_blank" rel="noopener">SmartScope (Digital Agency notice)</a> · 25 Dec 2026; <a href="https://thenextweb.com/news/south-korea-customs-hack-ai-860000-travellers" target="_blank" rel="noopener">The Next Web</a> · Dec 2026</p>
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">03</span><span class="pill is">Information systems · software supply chain</span></div>
+      <h3>Attackers broke into Ansible Galaxy, the official registry for Ansible automation code</h3>
+      <p><span class="label">What happened</span>Security firm Lava says an attacker used an unknown (zero-day) flaw to get into Ansible Galaxy's production systems on 7 December; Lava told Red Hat on 26 December. On 28 December the Ansible community team confirmed a security incident: Galaxy has been offline since about 26 December, credentials were changed and everyone was logged out. Lava advises anyone who downloaded collections or roles since 7 December to compare checksums or signatures with known-good copies and rotate credentials if anything differs.</p>
+      <p><span class="label">Why it matters</span>Ansible is widely used to configure servers, including in university IT. A compromised registry can push bad code into many organisations at once, and Lava stresses that pinning a version does not prove the code is the one you reviewed.</p>
+      <p class="caveat">Note: No changed collection has been confirmed or named, and there is no CVE yet. Lava's idea that AI tools sped up the attack is a guess. New Ansible releases are on hold until Galaxy returns.</p>
+      <p class="source">Source: <a href="https://lava.security/blog/ansible-galaxy-compromise" target="_blank" rel="noopener">Lava Security</a> · 28 Dec 2026; <a href="https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041" target="_blank" rel="noopener">Ansible forum</a> · 28 Dec 2026; <a href="https://news.sulat.com/2026/12/29/ansible-galaxy-compromise/" target="_blank" rel="noopener">Sulat</a> · 29 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">04</span><span class="pill ai">Artificial intelligence · research</span></div>
+      <h3>OpenAI now claims an AI-made proof of the full Birch and Swinnerton-Dyer conjecture; checks are under way</h3>
+      <p><span class="label">What happened</span>On 27 December OpenAI added eight manuscripts and a Lean 4 formalisation to its public math repository that claim the full Birch and Swinnerton-Dyer formula, a Millennium Prize Problem, produced by unnamed internal models. This goes beyond the "rank" result it posted on 19 December. By 28 December a check by Michael Rubinstein (University of Waterloo) found that all 18,108 Lean modules compile without errors, but several independent checkers were still running or had not passed.</p>
+      <p><span class="label">Why it matters</span>If it holds, it would be a landmark for AI in research, and it shows a new model of scholarly publishing: machine-written papers plus a machine-checkable proof that anyone can verify.</p>
+      <p class="caveat">Note: Not confirmed. Lean checks show the formal statements follow from the axioms, but humans must still check that the Lean definitions mean what the paper claims; some parts rely on results outside Lean, and no specialist review has been published.</p>
+      <p class="source">Source: <a href="https://ai.info/news/openai-strong-birch-swinnerton-dyer-claim" target="_blank" rel="noopener">AI.info</a> · 28 Dec 2026; <a href="https://www.datastudios.org/post/openai-full-birch-swinnerton-dyer-proof-claim-8-papers-lean" target="_blank" rel="noopener">DataStudios</a> · 28 Dec 2026; <a href="https://math.uwaterloo.ca/~mrubinst/openai_bsd/" target="_blank" rel="noopener">Rubinstein verification page</a> · 28 Dec 2026</p>
     </li>
     <li class="card is">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">04</span><span class="pill is">Information quality · law</span></div>
-      <h3>Chinese court: "the AI wrote it" is no excuse for publishing false claims</h3>
-      <p><span class="label">What happened</span>The Guangzhou Internet Court ordered a financial blogger to apologise and pay 10,000 yuan to a listed company. He had fed a short document of unknown origin into a generative AI tool, which produced a 15,000-character article accusing the company of fraud, and he published it unchecked and unlabelled; it was reposted more than 1,000 times. The court said AI hallucination does not free users from their duty to verify content they publish.</p>
-      <p><span class="label">Why it matters</span>The case puts responsibility for verification and labelling on the human publisher, not the tool. It is a clear example for teaching information literacy and source evaluation.</p>
-      <p class="caveat">Note: The company had asked for 500,000 yuan. The report comes from Cailian Press citing CCTV; the full judgment is not online.</p>
-      <p class="source">Source: <a href="https://ai.info/news/guangzhou-court-ai-generated-defamation-blogger" target="_blank" rel="noopener">AI.info</a> · 27 Dec 2026; <a href="https://api3.cls.cn/share/article/2573576?app=&amp;os=CailianpressWeb&amp;sv=834" target="_blank" rel="noopener">Cailian Press (Chinese)</a> · 27 Dec 2026</p>
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">05</span><span class="pill is">Digital libraries · scholarly publishing</span></div>
+      <h3>Nature, SpringerLink and BMC still offline after a cyberattack on Springer Nature</h3>
+      <p><span class="label">What happened</span>Springer Nature took its sites offline on 24 December after finding a cybersecurity incident. On 28 December Nature, SpringerLink, BioMed Central and the Snapp submission system (used by more than 1,000 journals) still showed "Service Unavailable". The publisher says there is "no evidence that research records have been impacted" and that access will return in phases starting this week.</p>
+      <p><span class="label">Why it matters</span>One publisher's outage has cut off a large part of the scholarly record for days. A Sulat test found that about half of 400 random 2025 papers had no other copy online, a strong argument for open repositories and library preservation services.</p>
+      <p class="caveat">Note: Springer Nature has not said what happened or whether unpublished manuscripts and peer reviews are safe; its earlier line about customer data was not repeated in its latest statement.</p>
+      <p class="source">Source: <a href="https://thenextweb.com/news/springer-nature-cybersecurity-incident-nature-offline" target="_blank" rel="noopener">The Next Web</a> · 26 Dec 2026, updated 28 Dec 2026; <a href="https://www.secure.com/news/springer-nature-cyberattack" target="_blank" rel="noopener">Secure.com</a> · 28 Dec 2026; <a href="https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/" target="_blank" rel="noopener">BleepingComputer</a> · Dec 2026</p>
     </li>
-    <li class="card ai">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">05</span><span class="pill ai">Artificial intelligence · big companies</span></div>
-      <h3>Nvidia says it will become a "frontier AI model company" with open base models</h3>
-      <p><span class="label">What happened</span>On the No Priors podcast, Nvidia CEO Jensen Huang said the company will build open base models that partners such as Perplexity, Mistral and Cognition then fine-tune. He admitted Nvidia trails in language models but claimed a lead in robotics, driving and biology models, and said Nemotron 4 Super is planned for early 2027.</p>
-      <p><span class="label">Why it matters</span>If the largest AI chip maker also supplies strong open models, open-weight options for universities and companies could grow, but so could dependence on one vendor across hardware and models.</p>
-      <p class="caveat">Note: Huang said Mistral 5 is built on a Nemotron 4 base, but Mistral's model card says it was trained from scratch. The podcast aired on 22 December; reports appeared on 27 December.</p>
-      <p class="source">Source: <a href="https://www.techspot.com/news/115117-nvidia-jensen-huang-company-frontier-ai-model-company.html" target="_blank" rel="noopener">TechSpot</a> · 27 Dec 2026; <a href="https://ai.info/news/nvidia-huang-frontier-ai-models-nemotron" target="_blank" rel="noopener">AI.info</a> · 27 Dec 2026</p>
-    </li>
-    <li class="card ai">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">06</span><span class="pill ai">Artificial intelligence · open research</span></div>
-      <h3>Japan's National Institute of Informatics releases an open reasoning model with its training data</h3>
-      <p><span class="label">What happened</span>NII's LLM-jp centre released LLM-jp-4.2-8b-thinking under the Apache 2.0 licence, together with the datasets used for fine-tuning, preference training and reinforcement learning. It scores 67.1 on the institute's evaluation, up from 55.5 for its previous 8B model, with the largest gains in agent tasks and reasoning. Larger 32B-class models are planned.</p>
-      <p><span class="label">Why it matters</span>A publicly funded institute sharing both weights and training data makes the model reproducible and auditable, which is rare and useful for research and teaching on data provenance.</p>
-      <p class="caveat">Note: NII calls it a research model, not for direct production use. Much of the fine-tuning data was generated with gpt-oss-120b.</p>
-      <p class="source">Source: <a href="https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/" target="_blank" rel="noopener">NII LLM-jp blog</a> · 25 Dec 2026; <a href="https://ai.info/news/nii-releases-llm-jp-4-2-8b-reasoning-model" target="_blank" rel="noopener">AI.info</a> · 27 Dec 2026</p>
-    </li>
-    <li class="card ai">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="num">07</span><span class="pill ai">Artificial intelligence · research numbers</span></div>
-      <h3>Epoch AI: laptop-sized open models reach frontier level about 11 months later</h3>
-      <p><span class="label">What happened</span>Epoch AI estimates that open models small enough for a 48 GB laptop (under 40B parameters) trail the best models by about 11 months on average. The gap is only 5–7 months for coding and STEM reasoning but about 28 months for factual recall, which depends strongly on model size. A second Epoch analysis finds that Nvidia's AI chips used 6–9% of the world's EUV chipmaking capacity in 2026, up from about 1% in 2023.</p>
-      <p><span class="label">Why it matters</span>Local models can increasingly handle reasoning and coding privately on a laptop, but they remain weak as fact sources, so they still need retrieval from trusted collections. The chip figure shows a physical limit on how fast AI computing can grow.</p>
-      <p class="caveat">Note: Both analyses were published on 22 December and were among the most discussed items on Hacker News on 27 December. Some benchmark scores are self-reported by model makers.</p>
-      <p class="source">Source: <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" target="_blank" rel="noopener">Epoch AI (open models)</a> · 22 Dec 2026; <a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener">Epoch AI (EUV share)</a> · 22 Dec 2026; <a href="https://www.techtimes.com/articles/332960/20261224/local-ai-models-code-within-months-frontier-recall-facts-like-28-month-old-ones-epoch-finds.htm" target="_blank" rel="noopener">Tech Times</a> · 24 Dec 2026</p>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">06</span><span class="pill field">Education · security</span></div>
+      <h3>University of Arizona shuts email, Zoom and student portal after a Christmas Eve cyberattack</h3>
+      <p><span class="label">What happened</span>After an incident on 24 December, the University of Arizona cut access to all systems that use its NetID login, including Microsoft 365, Zoom, Box, the UAccess portal and its learning platform; campus Wi-Fi was also down. Winter-session classes were paused. On the evening of 28 December the university said a "temporary solution" would let classes resume on 29 December.</p>
+      <p><span class="label">Why it matters</span>A single sign-on system is a single point of failure: when it is switched off, teaching, payroll and campus services stop together. Universities should test plans for running without central login.</p>
+      <p class="caveat">Note: The university has not said what kind of attack it was, and could not yet confirm whether personal financial data was taken.</p>
+      <p class="source">Source: <a href="https://www.kold.com/2026/12/29/university-arizona-winter-classes-resume-after-cybersecurity-incident/" target="_blank" rel="noopener">KOLD</a> · 28 Dec 2026; <a href="https://www.kjzz.org/education/2026-12-28/university-of-arizona-shuts-down-email-delays-winter-classes-after-christmas-eve-cyberattack" target="_blank" rel="noopener">KJZZ</a> · 28 Dec 2026; <a href="https://it.arizona.edu/incident" target="_blank" rel="noopener">University of Arizona IT</a> · Dec 2026</p>
     </li>
     <li class="card is">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><span class="num">08</span><span class="pill is">Information retrieval · search APIs</span></div>
-      <h3>DeepSeek's Search API now finds images by text, by example image, or by a selected region</h3>
-      <p><span class="label">What happened</span>DeepSeek added image search to the Search API it opened in October. Developers can search with a text query or with a reference image, optionally limited to a selected region of that image, and get images and text back; it is billed at the text-search rate. Result image links are temporary.</p>
-      <p><span class="label">Why it matters</span>Region-based image retrieval, long a research topic in content-based IR, is now a cheap API call for AI agents. Temporary result links raise questions of citation and reproducibility.</p>
-      <p class="caveat">Note: DeepSeek gives no details about its image index or quality measures.</p>
-      <p class="source">Source: <a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">DeepSeek API changelog</a> · 25 Dec 2026; <a href="https://ai.info/news/deepseek-search-api-image-region-search" target="_blank" rel="noopener">AI.info</a> · 27 Dec 2026</p>
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">07</span><span class="pill is">Privacy · data governance</span></div>
+      <h3>Sony's PlayStation privacy policy now allows AI training on player data, with no clear opt-out</h3>
+      <p><span class="label">What happened</span>Players received an email about Sony's updated global privacy policy around Christmas, and on 28 December several outlets pointed out that it lets Sony use personal information to develop and train AI and machine-learning models. Data the policy covers includes gameplay recordings, menu use, purchases and message content. Users can opt out of personalised ads and marketing, but no option for AI training is listed.</p>
+      <p><span class="label">Why it matters</span>It is another large platform quietly adding AI training as a purpose for existing data. It is a good case for discussing purpose limitation and consent, and how they differ between the US, the UK and the EU.</p>
+      <p class="caveat">Note: The policy took effect on 29 September 2026. It is unclear which data is actually used, whether training happened before, and how GDPR rights apply; Sony had not commented when the reports were published.</p>
+      <p class="source">Source: <a href="https://gizmodo.com/sony-playstation-ai-training-personal-information-2000857342" target="_blank" rel="noopener">Gizmodo</a> · 28 Dec 2026; <a href="https://www.ghacks.net/2026/12/28/playstation-privacy-policy-sony-ai-training/" target="_blank" rel="noopener">gHacks</a> · 28 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">08</span><span class="pill field">Security research · cryptography</span></div>
+      <h3>New record attack on SHA-512: real collisions for 38 of its 80 steps</h3>
+      <p><span class="label">What happened</span>Sitong Yuan and Hongbo Yu (a co-author of the famous MD5 and SHA-1 attacks) posted a paper showing the first practical collisions for SHA-512 reduced to 37 and 38 steps, plus a theoretical attack on 39 steps. The previous published practical record was 28 steps in 2024. The paper was one of the most discussed items on Hacker News on 28 December.</p>
+      <p><span class="label">Why it matters</span>Full SHA-512 (80 steps) is not broken, and Ed25519, SSH keys and HMAC-SHA512 are not affected. But the safety margin of a widely used hash function has shrunk fast, which matters for long-term archives and digital signatures.</p>
+      <p class="caveat">Note: The ePrint archive does not do peer review. The 39-step cost is the authors' own estimate, and experts disagree on what it means for SHA-256.</p>
+      <p class="source">Source: <a href="https://eprint.iacr.org/2026/3595" target="_blank" rel="noopener">IACR ePrint 2026/3595</a> · 25 Dec 2026; <a href="https://dev.to/alanwest/is-sha-512-broken-38-of-80-steps-now-collide-your-ed25519-keys-are-fine-4j3i" target="_blank" rel="noopener">DEV Community explainer</a> · Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><span class="num">09</span><span class="pill ai">Artificial intelligence · tools · security</span></div>
+      <h3>Mistral warns users of its Vibe coding tool that their workspaces may have been accessed</h3>
+      <p><span class="label">What happened</span>Mistral says an unknown third party accessed a limited number of Vibe cloud workspaces created on 3–4 November, and that it cannot tell what was copied. The workspaces could contain GitHub source code, uploaded files and session history. Mistral told AFP it contained the access within hours and revoked the stolen credentials; it advises users to replace any secrets stored there.</p>
+      <p><span class="label">Why it matters</span>AI coding agents that work in the cloud often hold access to private code. This case shows why such workspaces should get short-lived, narrowly scoped credentials.</p>
+      <p class="caveat">Note: Users were told on 24 December, about 50 days after the access, and Mistral has not explained the delay.</p>
+      <p class="source">Source: <a href="https://ai.info/news/mistral-vibe-workspace-code-exposure-warning" target="_blank" rel="noopener">AI.info</a> · 28 Dec 2026; <a href="https://fuitesinfos.fr/article/2026-12-24-mistral-ai" target="_blank" rel="noopener">Fuites Infos (French)</a> · 27 Dec 2026</p>
     </li>
   </ol>
 </section>
@@ -255,46 +263,46 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 <section>
   <h2>Worth watching</h2>
   <ul class="watch">
-    <li><strong>PaperCut patch arrives tonight</strong>The fix for AI-built attacks on PaperCut NG/MF print servers (common at schools and universities) is due at 23:00 UTC on 28 December: versions 26.0.8 and 25.0.15. Version 24 and older get no fix. IT teams should update quickly. <a href="https://thenextweb.com/news/papercut-print-servers-ai-attacks-anthropic-patch" target="_blank" rel="noopener">The Next Web</a> · 25 Dec 2026</li>
-    <li><strong>Japan's new word of the year means "losing your job to AI"</strong>Dictionary publisher Sanseido chose <em>gyurareru</em> as its top new word of 2026, a sign of white-collar anxiety in a country that also has severe labour shortages. <a href="https://scmp.com/week-asia/lifestyle-culture/article/3378871/japan-has-term-losing-your-job-ai-and-its-new-word-year" target="_blank" rel="noopener">South China Morning Post</a> · 22 Dec 2026</li>
+    <li><strong>#DeClaude: researchers' claims against Anthropic are spreading but unproven</strong>Posts claim that Anthropic uses unpublished ideas from researchers' Claude chats and bans their accounts. How-To Geek found no evidence for bans or deliberate sabotage; Anthropic has answered some researchers one by one but given no full response. <a href="https://www.howtogeek.com/claude-is-accused-of-copying-research-and-banning-the-people-behind-it/" target="_blank" rel="noopener">How-To Geek</a> · 28 Dec 2026</li>
+    <li><strong>Japan's government shops for its own foundation model</strong>Japan's Digital Agency is asking for offers to supply foundation-model rights for its government AI system in fiscal 2027; applications close on 27 January. <a href="https://ai.info/news/japan-government-ai-foundation-model-procurement" target="_blank" rel="noopener">AI.info</a> · 29 Dec 2026</li>
   </ul>
 </section>
 
 <section>
   <h2>Top 3 videos</h2>
-  <p class="note">YouTube blocked direct checks again today, so dates come from video summary pages and view counts could not be confirmed.</p>
+  <p class="note">YouTube blocked direct checks again today. Dates and views come from other pages where possible; anything we could not check says "not confirmed".</p>
   <ol class="cards">
     <li class="card video">
       <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
-      <h3>Official Claude demo: install an artifact as a desktop app (exact YouTube title not confirmed)</h3>
-      <div class="facts"><span><b>Channel:</b> Claude (official Anthropic channel)</span><span><b>Published:</b> 24 Nov 2026</span><span><b>Views:</b> not confirmed</span></div>
-      <p><span class="label">What it is about</span>Anthropic's short launch demo of "Install as app" in Claude Desktop: you ask Claude to build an artifact, click once, and it opens as its own Mac or Windows app. Installed apps can use your connectors and, with permission, send notifications or add a menu-bar item.</p>
-      <p><span class="label">Why it is worth watching</span>It shows from the official source how Claude Desktop now turns a chat into a small personal tool, a good starting point for teaching end-user app building.</p>
-      <button type="button" class="yt" data-id="vBDP--QD_Og" aria-label="Play video"><img src="https://i.ytimg.com/vi/vBDP--QD_Og/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
-      <p class="source"><a href="https://www.youtube.com/watch?v=vBDP--QD_Og" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://www.ai.joaoqueiros.com/blog/brock-mesarich-claude-apps-install-artifacts-desktop" target="_blank" rel="noopener">video notes</a></p>
+      <h3>Claude Just Turned Every Chat Into a Desktop App (+ 3 More Drops)</h3>
+      <div class="facts"><span><b>Channel:</b> not confirmed</span><span><b>Published:</b> after 24 Nov 2026 (exact date not confirmed)</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>A walkthrough of the new "Install as app" feature in Claude Desktop, which turns something Claude built in a chat into its own Mac or Windows app. Going by its title, it also covers three other recent Claude updates.</p>
+      <p><span class="label">Why it is worth watching</span>It shows one of the biggest recent changes to what people can do with Claude Desktop, building small personal tools without code.</p>
+      <button type="button" class="yt" data-id="MpWdcQtfJQ8" aria-label="Play video"><img src="https://i.ytimg.com/vi/MpWdcQtfJQ8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=MpWdcQtfJQ8" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://claude.com/blog/install-as-app" target="_blank" rel="noopener">Anthropic's feature page</a></p>
     </li>
     <li class="card video">
       <div class="card-top"><span class="num">V2</span><span class="pill video">Editing video with Claude</span></div>
-      <h3>Marina Mogilko: editing Reels with Claude Code (exact YouTube title not confirmed)</h3>
-      <div class="facts"><span><b>Channel:</b> Marina Mogilko (@linguamarina)</span><span><b>Published:</b> about 30 Nov 2026 (not confirmed)</span><span><b>Views:</b> not confirmed</span></div>
-      <p><span class="label">What it is about</span>The well-known creator and entrepreneur tests Claude Code as a fast alternative to her human editors for short Instagram Reels. She shows a step-by-step workflow and shares the skill file she built from her tests.</p>
-      <p><span class="label">Why it is worth watching</span>It is an honest field report from a large channel: she says the setup is harder than many claim, but that it works.</p>
-      <button type="button" class="yt" data-id="qMUJBlTjTXg" aria-label="Play video"><img src="https://i.ytimg.com/vi/qMUJBlTjTXg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
-      <p class="source"><a href="https://www.youtube.com/watch?v=qMUJBlTjTXg" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://newsletter.marinamogilko.co/p/claude-my-editor" target="_blank" rel="noopener">her newsletter post</a></p>
+      <h3>The #1 Claude Video Editing Workflow Just Dropped</h3>
+      <div class="facts"><span><b>Channel:</b> Chase AI (not confirmed)</span><span><b>Published:</b> about 7 Dec 2026 (not confirmed)</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>A six-step workflow for editing video with Claude Code in the desktop app: setup with footage and references, a rough cut, a storyboard split into beats, editing each beat as its own clip, sound design and a final render. It also shows how to turn a good edit into a reusable template.</p>
+      <p><span class="label">Why it is worth watching</span>It is a concrete, repeatable process rather than a one-prompt demo, so you can see where the human still reviews and decides.</p>
+      <button type="button" class="yt" data-id="EYzW3slyG24" aria-label="Play video"><img src="https://i.ytimg.com/vi/EYzW3slyG24/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://chaseai.io/blog/claude-video-editing-workflow" target="_blank" rel="noopener">written version</a></p>
     </li>
     <li class="card video">
       <div class="card-top"><span class="num">V3</span><span class="pill video">Creating AI agents with Claude</span></div>
-      <h3>How to Know If Your AI Agent Is Any Good: Evals With Phoenix &amp; Claude</h3>
-      <div class="facts"><span><b>Channel:</b> AI Engineer (talk by Laurie Voss, Arize AI)</span><span><b>Published:</b> about 18 Oct 2026</span><span><b>Views:</b> not confirmed</span></div>
-      <p><span class="label">What it is about</span>A hands-on conference workshop that builds a deliberately weak "financial analyst" agent with the Claude Agent SDK and improves it with the open-source Phoenix tool. It covers tracing, cheap code checks, choosing and validating an LLM judge, proving fixes with experiments, and running evaluations in CI.</p>
-      <p><span class="label">Why it is worth watching</span>Most agent tutorials stop at "it runs"; this one teaches how to measure whether an agent is actually good, which is ideal for a course on information systems quality.</p>
-      <button type="button" class="yt" data-id="SHMCGrNJJGc" aria-label="Play video"><img src="https://i.ytimg.com/vi/SHMCGrNJJGc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
-      <p class="source"><a href="https://www.youtube.com/watch?v=SHMCGrNJJGc" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://openclawdatabase.com/news/videos/2026-10-18-phoenix-evals-claude-agent-sdk-traces-judges-experiments/" target="_blank" rel="noopener">video notes</a></p>
+      <h3>Machine Trust</h3>
+      <div class="facts"><span><b>Channel:</b> AI Engineer (talk by CJ Avilla, Anthropic)</span><span><b>Published:</b> Dec 2026 (exact day not confirmed)</span><span><b>Views:</b> about 6,800 (28 Dec)</span></div>
+      <p><span class="label">What it is about</span>An Anthropic engineer explains why agents create a trust problem: people cannot inspect every action, as they could with ordinary software. He proposes four layers (model, boundaries, observation, response) and shows them with Claude Managed Agents, Claude Code permissions and sandboxing, OpenTelemetry monitoring and revoking keys when things go wrong.</p>
+      <p><span class="label">Why it is worth watching</span>It moves from "how to build an agent" to "how to keep it under control", a key topic for anyone teaching information systems governance.</p>
+      <button type="button" class="yt" data-id="_uyN-ie7L9g" aria-label="Play video"><img src="https://i.ytimg.com/vi/_uyN-ie7L9g/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=_uyN-ie7L9g" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://aietalks.com/talks/machine-trust" target="_blank" rel="noopener">talk notes</a></p>
     </li>
   </ol>
 </section>
 
-<footer>Collected by web search on 28 December 2026. Summaries are written in the agent's own words; follow the links for the full reports.</footer>
+<footer>Collected by web search on 29 December 2026. Summaries are written in the agent's own words; follow the links for the full reports.</footer>
 </div>
 
 
@@ -305,7 +313,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 <header class="masthead">
   <p class="hello">سلام کیوان،</p>
   <h1>خلاصهٔ اخبار</h1>
-  <div class="date">دوشنبه ۲۸ دسامبر ۲۰۲۶</div>
+  <div class="date">سه‌شنبه ۲۹ دسامبر ۲۰۲۶</div>
   <a class="archive" href="#archive">همهٔ خلاصه‌ها</a>
 </header>
 
@@ -313,95 +321,103 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <h2>شعرهای روز</h2>
   <div class="poems">
     <figure class="quote">
+      <span class="q-label">حافظ</span>
+      <p>دلا بسوز که سوز تو کارها بکند<br>نیاز نیم‌شبی دفع صد بلا بکند</p>
+      <cite>حافظ، دیوان (سدهٔ چهاردهم میلادی)</cite>
+    </figure>
+    <figure class="quote">
       <span class="q-label">سعدی</span>
-      <p>به نزد من آن کس نکوخواه توست<br>که گوید فلان خار در راه توست</p>
-      <cite>سعدی، بوستان (۱۲۵۷ میلادی)</cite>
+      <p>عالمِ ناپرهیزگار<br>کورِ مشعله‌دار است</p>
+      <cite>سعدی، گلستان، باب هشتم (۱۲۵۸ میلادی)</cite>
     </figure>
     <figure class="quote">
       <span class="q-label">مولوی</span>
-      <p>از محبت تلخ‌ها شیرین شود<br>از محبت مس‌ها زرین شود</p>
-      <cite>مولوی، مثنوی معنوی، دفتر دوم (سدهٔ سیزدهم میلادی)</cite>
-    </figure>
-    <figure class="quote">
-      <span class="q-label">حافظ</span>
-      <p>عیب رندان مکن ای زاهد پاکیزه‌سرشت<br>که گناه دگران بر تو نخواهند نوشت</p>
-      <cite>حافظ، دیوان (سدهٔ چهاردهم میلادی)</cite>
+      <p>هر که او بیدارتر پردردتر<br>هر که او آگاه‌تر رخ زردتر</p>
+      <cite>مولوی، مثنوی معنوی، دفتر اول (سدهٔ سیزدهم میلادی)</cite>
     </figure>
   </div>
 </section>
 
 <section>
   <h2>نگاه کلی</h2>
-  <p class="overview">مهم‌ترین خبر سیاستی یک چرخش در Washington است: رئیس‌جمهور Trump می‌گوید قانون صادرات تراشه‌های هوش مصنوعی را امضا نمی‌کند اما می‌گذارد بدون امضای او به قانون تبدیل شود؛ هم‌زمان پیامی از کاخ سفید هشدار داده بود که این قانون ممکن است به حملهٔ چین به Taiwan بینجامد. Google DeepMind هم به Anthropic و OpenAI پیوست و کمک به شکستن رمزنگاری را مسدود کرد، و نفوذهای تازه به سامانه‌های دولتی Japan و کرهٔ جنوبی به موج حمله‌های پایان سال در آسیا افزوده شد. یک دادگاه چینی حکم داد که «هوش مصنوعی نوشته» بهانه‌ای برای انتشار ادعای نادرست نیست، Nvidia می‌گوید می‌خواهد سازندهٔ مدل‌های پیشرو شود، و مؤسسهٔ NII ژاپن یک مدل باز را همراه با داده‌های آموزشی‌اش منتشر کرد.</p>
-  <p class="note">یکشنبه روز آرامی بود، پس برخی موارد مربوط به ۲۲ تا ۲۵ دسامبر هستند اما در ۲۷ دسامبر خبرساز شدند (یا نخستین بار به‌طور گسترده گزارش شدند)؛ تاریخ هر خبر روی کارت آن هست. امروز خبر مهم تازه‌ای دربارهٔ کتابخانه‌های دیجیتال یا آموزش پیدا نشد.</p>
+  <p class="overview">موضوع امروز اعتماد به ابزارهایی است که به آن‌ها وابسته‌ایم. Anthropic پس از افشای یک بررسی پنهان دستگاه در Claude Desktop توسط یک توسعه‌دهنده، آن را خاموش کرد؛ مهاجمان به Ansible Galaxy، مخزن اصلی کدهای خودکارسازی Ansible، نفوذ کردند؛ و Springer Nature و دانشگاه Arizona هنوز درگیر بازیابی پس از حمله‌های سایبری شب کریسمس‌اند. چین نخستین قانون جامع هوش مصنوعی خود را به مجلس فرستاد، OpenAI مدعی اثباتی ساخته‌شده با هوش مصنوعی برای کل حدس Birch و Swinnerton-Dyer است که اکنون در حال بررسی است، و سیاست حریم خصوصی تازهٔ PlayStation شرکت Sony آموزش هوش مصنوعی با دادهٔ بازیکنان را بدون امکان انصراف مجاز می‌کند.</p>
+  <p class="note">تعطیلات آرامی بود، پس چند خبر از ۲۴ تا ۲۶ دسامبر آغاز شدند اما در ۲۸ دسامبر واقعیت‌های مهم تازه‌ای پیدا کردند؛ تاریخ‌ها روی هر کارت آمده است. امروز خبر مهم تازه‌ای دربارهٔ بازار کار هوش مصنوعی پیدا نشد.</p>
 </section>
 
 <section>
   <h2>اخبار</h2>
   <ol class="cards">
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">۰۱</span><span class="pill ai">هوش مصنوعی · حریم خصوصی</span></div>
+      <h3>Anthropic یک بررسی پنهان در Claude Desktop را که برای یافتن فروشندگان غیرمجاز حساب، رایانهٔ کاربران را بررسی می‌کرد خاموش کرد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>گروهی از توسعه‌دهندگان به نام LiteLoaderCC در Claude Desktop یک ماژول رمزگذاری‌شده به نام «Umber Finch» پیدا کردند. در آزمون آن‌ها، این ماژول می‌توانست گزارشی ۱۳۶ فیلدی از رایانه جمع کند، از جمله درگاه‌های باز شبکه، نام‌های کاربری، وضعیت آنتی‌ویروس، شناسهٔ دستگاه و کلیدهای تراشهٔ امنیتی، و به مدت پنج ثانیه تعداد ضربه‌های صفحه‌کلید و حرکت‌های ماوس را می‌شمرد (بدون ثبت کلیدها). Addy Osmani از Anthropic در ۲۷ دسامبر گفت این آزمایشی روی برخی حساب‌ها برای یافتن مزرعه‌های حساب و فروشندگان غیرمجاز بوده، هرگز گفت‌وگوها را نخوانده و اکنون خاموش شده است.</p>
+      <p><span class="label">چرا مهم است</span>بررسی‌های ضدسوءاستفاده‌ای که بدون اطلاع و بدون امکان انصراف اجرا می‌شوند، نمونهٔ کلاسیک تعارض امنیت و حریم خصوصی‌اند. سیاست حریم خصوصی Anthropic از شناسه‌های دستگاه نام می‌برد اما نه از صفحه‌کلید، ماوس یا دادهٔ آنتی‌ویروس؛ پس این مورد نمونهٔ خوبی برای آموزش شفافیت و کمینه‌سازی داده است.</p>
+      <p class="caveat">توجه: ۱۳۶ فیلد نشان می‌دهد کد چه کاری می‌توانست بکند، نه این‌که ثابت شده باشد همهٔ آن‌ها ارسال شده‌اند؛ در یک جلسهٔ واقعی، سرور ۲۶ بررسی درخواست کرد. Anthropic نگفته چند حساب آزمایش شدند، چه داده‌ای نگه داشته شد و آیا کسی در نتیجهٔ آن مسدود شد یا نه.</p>
+      <p class="source">منبع: <a href="https://qz.com/anthropic-claude-desktop-hidden-check-resellers-122826" target="_blank" rel="noopener">Quartz</a> · ۲۸ دسامبر ۲۰۲۶; <a href="https://madrobot.blog/2026/12/28/claude-desktop-hidden-device-check-test/" target="_blank" rel="noopener">MadRobot</a> · ۲۸ دسامبر ۲۰۲۶</p>
+    </li>
     <li class="card field">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۱</span><span class="pill field">کل حوزه · قانون · تراشه‌های هوش مصنوعی</span></div>
-      <h3>Trump پس از هشداری دربارهٔ Taiwan، می‌گذارد قانون صادرات تراشه بدون امضای او اجرا شود</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>رئیس‌جمهور Trump روز ۲۷ دسامبر در Truth Social نوشت که قانون Export Controls Modernization Act را امضا نمی‌کند، چون آن را غیرضروری و زیان‌بار برای روابط آمریکا و چین می‌داند، اما «اجازه می‌دهد» پیش برود؛ یعنی بدون امضای او به قانون تبدیل می‌شود. این برخلاف گفتهٔ او در شب کریسمس است که قصد امضای آن را داشت. به گزارش Axios، پیامی از کاخ سفید به نمایندگان جمهوری‌خواه ادعا کرده بود که این قانون حملهٔ چین به Taiwan را «اجتناب‌ناپذیر» می‌کند.</p>
-      <p><span class="label">چرا مهم است</span>این قانون تعیین می‌کند چه کسانی می‌توانند قوی‌ترین تراشه‌های هوش مصنوعی و ابزارهای ساخت تراشه را بخرند، و این بر قیمت و دسترسی به رایانش هوش مصنوعی در سراسر جهان، از جمله برای دانشگاه‌ها، اثر می‌گذارد. همچنین نشان می‌دهد سخت‌افزار هوش مصنوعی به موضوعی محوری در سیاست خارجی تبدیل شده است.</p>
-      <p class="caveat">توجه: این لایحه در هر دو مجلس به اتفاق آرا تصویب شد. روز دقیق اجرای آن به تاریخ تحویل رسمی لایحه بستگی دارد؛ چین به اقدام متقابل تهدید کرده است. خلاصهٔ ۲۵ دسامبر گفته بود Trump آن را امضا می‌کند؛ اکنون چنین نیست.</p>
-      <p class="source">منبع: <a href="https://www.cbsnews.com/news/trump-chip-export-bill-will-not-sign-allow-to-move-forward/" target="_blank" rel="noopener">CBS News</a> · ۲۷ دسامبر ۲۰۲۶; <a href="https://www.axios.com/2026/12/27/trump-china-taiwan-invasion" target="_blank" rel="noopener">Axios</a> · ۲۷ دسامبر ۲۰۲۶</p>
-    </li>
-    <li class="card ai">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۲</span><span class="pill ai">هوش مصنوعی · ایمنی</span></div>
-      <h3>Google DeepMind پس از Anthropic و OpenAI، کمک Gemini به شکستن رمزنگاری را مسدود می‌کند</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>Google DeepMind روز ۲۷ دسامبر عرضهٔ حفاظ‌هایی را روی مدل‌های Gemini Carbon و Neon آغاز کرد. این مدل‌ها باید از کمک به شکستن طرح‌های رمزنگاری رایج، تضعیف فرض‌های دشواری که امنیت آن‌ها بر آن‌ها استوار است، یا کم کردن فاصلهٔ کلاس‌های پیچیدگی به شکلی که بر رمزنگاری اثر بگذارد خودداری کنند. کارهای دفاعی، مانند انتقال سامانه‌ها به رمزنگاری پساکوانتومی، بازبینی امنیتی و مطالعهٔ درسی، همچنان مجاز است.</p>
-      <p><span class="label">چرا مهم است</span>اکنون هر سه آزمایشگاه پیشرو رمزشکنی را مانند زیست‌شناسی خطرناک و حملهٔ سایبری حوزه‌ای محدودشده می‌دانند. استادان و پژوهشگران امنیت، نظریهٔ اعداد و پیچیدگی ممکن است گاهی با پاسخ منفی روبه‌رو شوند، و این قاعده نشان می‌دهد آزمایشگاه‌ها ریاضیات کمک‌گرفته از هوش مصنوعی علیه رمزنگاری را چقدر جدی می‌گیرند.</p>
-      <p class="caveat">توجه: Google می‌پذیرد که برخی درخواست‌های مشروع هم رد خواهند شد و می‌گوید سیاست استفادهٔ ممنوع خود را به‌روز می‌کند، اما تاریخ یا نرخ رد را اعلام نکرده است. نخستین آزمون مستقل Sulat برای هشت درخواست مجاز هیچ ردی نیافت.</p>
-      <p class="source">منبع: <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener">Google DeepMind blog</a> · ۲۷ دسامبر ۲۰۲۶; <a href="https://www.digitaltrends.com/computing/google-banned-its-ai-from-cracking-codes/" target="_blank" rel="noopener">Digital Trends</a> · ۲۷ دسامبر ۲۰۲۶; <a href="https://news.sulat.com/2026/12/28/gemini-cryptanalysis-safeguards/" target="_blank" rel="noopener">Sulat</a> · ۲۸ دسامبر ۲۰۲۶</p>
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۲</span><span class="pill field">کل حوزه · قانون · مقررات هوش مصنوعی</span></div>
+      <h3>چین نخستین قانون جامع هوش مصنوعی خود را به مجلس فرستاد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>در ۲۸ دسامبر پیش‌نویس «قانون هوش مصنوعی» با شش فصل و ۸۱ ماده برای نخستین قرائت به کمیتهٔ دائمی کنگرهٔ ملی خلق رسید، در نشستی که از ۲۸ تا ۳۱ دسامبر برگزار می‌شود. این پیش‌نویس یک سازوکار هماهنگی ملی، کنترل ریسک در کل چرخهٔ عمر هوش مصنوعی، قواعد سطح‌بندی‌شده و دسته‌بندی‌شده، قواعد ویژه برای سامانه‌های حیاتی هوش مصنوعی و مسئولیت حقوقی برای کوتاهی در وظایف ایمنی پیشنهاد می‌کند.</p>
+      <p><span class="label">چرا مهم است</span>در کنار EU AI Act، این قانون به دو قانون‌گذار بزرگ بیرون از آمریکا یک قانون عمومی هوش مصنوعی می‌دهد و بر هر شرکت و دانشگاهی که با شریکان چینی هوش مصنوعی می‌سازد یا به کار می‌برد اثر می‌گذارد. مقایسهٔ این دو متن تمرین خوبی برای درس‌های سیاست اطلاعات است.</p>
+      <p class="caveat">توجه: متن کامل پیش‌نویس هنوز منتشر نشده و خلاصه‌ها از Xinhua و رسانه‌های دولتی است. تصویب قانون در چین معمولاً به دو یا سه قرائت نیاز دارد و تاریخ قرائت بعدی معلوم نیست.</p>
+      <p class="source">منبع: <a href="https://www.globaltimes.cn/page/202612/1377019.shtml" target="_blank" rel="noopener">Global Times</a> · ۲۸ دسامبر ۲۰۲۶; <a href="https://english.news.cn/20261228/4bca4c36ca1e419ea215b8d95c5b98c7/c.html" target="_blank" rel="noopener">Xinhua</a> · ۲۸ دسامبر ۲۰۲۶; <a href="https://ai.info/news/china-draft-ai-law-first-legislative-review" target="_blank" rel="noopener">AI.info</a> · ۲۸ دسامبر ۲۰۲۶</p>
     </li>
     <li class="card is">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">۰۳</span><span class="pill is">سامانه‌های اطلاعاتی · حریم خصوصی · دولت الکترونیک</span></div>
-      <h3>نفوذ به درگاه‌های دولتی Japan و کرهٔ جنوبی: دادهٔ تا ۱٫۱۶ میلیون نفر در خطر</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>آژانس دیجیتال Japan می‌گوید دسترسی غیرمجاز به Mynaportal و یک سرویس ثبت شرکت ممکن است دادهٔ حدود ۳۰۰٬۰۰۰ نفر را، بیشتر از درخواست‌های آنلاینِ نیمه‌تمام، فاش کرده باشد؛ حدود ۹٬۰۰۰ رکورد شمارهٔ شناسایی My Number و حدود ۱۱٬۰۰۰ رکورد شمارهٔ حساب بانکی دارند. گمرک کرهٔ جنوبی می‌گوید حمله‌ای که احتمالاً با هوش مصنوعی انجام شده و در ۲۲ دسامبر کشف شد، ممکن است نام، تاریخ تولد و اظهارنامه‌های حدود ۸۶۰٬۰۰۰ مسافر را فاش کرده باشد. گزارش ۲۷ دسامبر TechCrunch هر دو را بخشی از موج نفوذهای پایان سال در آسیا و اقیانوسیه می‌داند.</p>
-      <p><span class="label">چرا مهم است</span>فرم‌های نیمه‌تمام و اظهارنامه‌های قدیمی داده‌هایی‌اند که سامانه‌ها اغلب بی‌دلیل نگه می‌دارند. این موارد مثال‌های خوبی برای آموزش کمینه‌سازی داده و محدودیت نگهداری در سامانه‌های اطلاعاتی بخش عمومی هستند.</p>
-      <p class="caveat">توجه: هر دو عدد تخمینی‌اند. کره توضیح نداده چرا به استفاده از هوش مصنوعی مشکوک است؛ Japan می‌گوید سوءاستفاده‌ای تأیید نشده و امیدوار است خدمات را در ژانویه بازگرداند.</p>
-      <p class="source">منبع: <a href="https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/" target="_blank" rel="noopener">TechCrunch</a> · ۲۷ دسامبر ۲۰۲۶; <a href="https://smartscope.blog/en/blog/mynaportal-possible-data-leak-affecting-about-300-000-2026/" target="_blank" rel="noopener">SmartScope (Digital Agency notice)</a> · ۲۵ دسامبر ۲۰۲۶; <a href="https://thenextweb.com/news/south-korea-customs-hack-ai-860000-travellers" target="_blank" rel="noopener">The Next Web</a> · دسامبر ۲۰۲۶</p>
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۳</span><span class="pill is">سامانه‌های اطلاعاتی · زنجیرهٔ تأمین نرم‌افزار</span></div>
+      <h3>مهاجمان به Ansible Galaxy، مخزن رسمی کدهای خودکارسازی Ansible، نفوذ کردند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>شرکت امنیتی Lava می‌گوید یک مهاجم در ۷ دسامبر با یک آسیب‌پذیری ناشناخته (zero-day) به سامانه‌های اصلی Ansible Galaxy راه یافت؛ Lava در ۲۶ دسامبر به Red Hat خبر داد. تیم جامعهٔ Ansible در ۲۸ دسامبر یک رخداد امنیتی را تأیید کرد: Galaxy از حدود ۲۶ دسامبر از دسترس خارج است، اعتبارنامه‌ها عوض شده و همهٔ کاربران از حساب بیرون رانده شده‌اند. Lava توصیه می‌کند هر کس از ۷ دسامبر collection یا role دریافت کرده، checksum یا امضای آن را با نسخهٔ سالم مقایسه کند و در صورت هر تفاوت، اعتبارنامه‌ها را عوض کند.</p>
+      <p><span class="label">چرا مهم است</span>Ansible برای پیکربندی سرورها، از جمله در فناوری اطلاعات دانشگاه‌ها، بسیار به کار می‌رود. یک مخزن آلوده می‌تواند هم‌زمان کد بد را به سازمان‌های زیادی برساند، و Lava تأکید می‌کند که ثابت کردن نسخه ثابت نمی‌کند کد همان چیزی است که بازبینی کرده‌اید.</p>
+      <p class="caveat">توجه: هنوز هیچ collection تغییریافته‌ای تأیید یا نام برده نشده و CVE هم وجود ندارد. این نظر Lava که ابزارهای هوش مصنوعی به سرعت حمله کمک کرده‌اند حدس است. انتشار نسخه‌های تازهٔ Ansible تا بازگشت Galaxy متوقف است.</p>
+      <p class="source">منبع: <a href="https://lava.security/blog/ansible-galaxy-compromise" target="_blank" rel="noopener">Lava Security</a> · ۲۸ دسامبر ۲۰۲۶; <a href="https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041" target="_blank" rel="noopener">Ansible forum</a> · ۲۸ دسامبر ۲۰۲۶; <a href="https://news.sulat.com/2026/12/29/ansible-galaxy-compromise/" target="_blank" rel="noopener">Sulat</a> · ۲۹ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">۰۴</span><span class="pill ai">هوش مصنوعی · پژوهش</span></div>
+      <h3>OpenAI اکنون مدعی اثبات کامل حدس Birch و Swinnerton-Dyer با هوش مصنوعی است؛ بررسی‌ها ادامه دارد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>OpenAI در ۲۷ دسامبر هشت دست‌نوشته و یک صورت‌بندی Lean 4 را به مخزن عمومی ریاضی خود افزود که مدعی اثبات فرمول کامل Birch و Swinnerton-Dyer، یکی از مسائل جایزهٔ هزاره، به دست مدل‌های داخلیِ بی‌نام است. این فراتر از نتیجهٔ «رتبه» است که در ۱۹ دسامبر منتشر کرده بود. تا ۲۸ دسامبر، بررسی Michael Rubinstein از دانشگاه Waterloo نشان داد همهٔ ۱۸٬۱۰۸ ماژول Lean بدون خطا کامپایل می‌شوند، اما چند بررسی‌گر مستقل هنوز در حال اجرا بودند یا موفق نشده بودند.</p>
+      <p><span class="label">چرا مهم است</span>اگر درست باشد، نقطهٔ عطفی برای هوش مصنوعی در پژوهش است، و الگوی تازه‌ای از نشر علمی را نشان می‌دهد: مقاله‌های نوشتهٔ ماشین به‌همراه اثباتی که ماشین می‌تواند بررسی کند و هر کسی می‌تواند آن را راستی‌آزمایی کند.</p>
+      <p class="caveat">توجه: تأیید نشده است. بررسی Lean نشان می‌دهد گزاره‌های صوری از اصول موضوعه نتیجه می‌شوند، اما انسان‌ها هنوز باید بررسی کنند که تعریف‌های Lean همان معنایی را دارند که مقاله ادعا می‌کند؛ بخشی از کار به نتایجی بیرون از Lean تکیه دارد و هنوز هیچ بررسی تخصصی منتشر نشده است.</p>
+      <p class="source">منبع: <a href="https://ai.info/news/openai-strong-birch-swinnerton-dyer-claim" target="_blank" rel="noopener">AI.info</a> · ۲۸ دسامبر ۲۰۲۶; <a href="https://www.datastudios.org/post/openai-full-birch-swinnerton-dyer-proof-claim-8-papers-lean" target="_blank" rel="noopener">DataStudios</a> · ۲۸ دسامبر ۲۰۲۶; <a href="https://math.uwaterloo.ca/~mrubinst/openai_bsd/" target="_blank" rel="noopener">Rubinstein verification page</a> · ۲۸ دسامبر ۲۰۲۶</p>
     </li>
     <li class="card is">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۴</span><span class="pill is">کیفیت اطلاعات · قانون</span></div>
-      <h3>دادگاه چینی: «هوش مصنوعی نوشته» بهانه‌ای برای انتشار ادعای نادرست نیست</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>دادگاه اینترنتی Guangzhou یک بلاگر مالی را به عذرخواهی و پرداخت ۱۰٬۰۰۰ یوان به یک شرکت بورسی محکوم کرد. او یک سند کوتاه با منشأ نامعلوم را به یک ابزار هوش مصنوعی مولد داده بود که مقاله‌ای ۱۵٬۰۰۰ نویسه‌ای با اتهام تقلب به شرکت ساخت، و آن را بدون بررسی و بدون برچسب منتشر کرد؛ این مطلب بیش از ۱٬۰۰۰ بار بازنشر شد. دادگاه گفت «توهم» هوش مصنوعی کاربر را از وظیفهٔ راستی‌آزمایی محتوایی که منتشر می‌کند معاف نمی‌کند.</p>
-      <p><span class="label">چرا مهم است</span>این پرونده مسئولیت راستی‌آزمایی و برچسب‌گذاری را بر دوش ناشر انسانی می‌گذارد، نه ابزار. نمونه‌ای روشن برای آموزش سواد اطلاعاتی و ارزیابی منابع است.</p>
-      <p class="caveat">توجه: شرکت ۵۰۰٬۰۰۰ یوان خواسته بود. گزارش از Cailian Press به نقل از CCTV است و متن کامل حکم آنلاین نیست.</p>
-      <p class="source">منبع: <a href="https://ai.info/news/guangzhou-court-ai-generated-defamation-blogger" target="_blank" rel="noopener">AI.info</a> · ۲۷ دسامبر ۲۰۲۶; <a href="https://api3.cls.cn/share/article/2573576?app=&amp;os=CailianpressWeb&amp;sv=834" target="_blank" rel="noopener">Cailian Press (Chinese)</a> · ۲۷ دسامبر ۲۰۲۶</p>
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">۰۵</span><span class="pill is">کتابخانه‌های دیجیتال · نشر علمی</span></div>
+      <h3>Nature، SpringerLink و BMC پس از حملهٔ سایبری به Springer Nature هنوز از دسترس خارج‌اند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Springer Nature در ۲۴ دسامبر پس از کشف یک رخداد امنیتی سایت‌های خود را از دسترس خارج کرد. در ۲۸ دسامبر، Nature، SpringerLink، BioMed Central و سامانهٔ ارسال مقالهٔ Snapp (که بیش از ۱٬۰۰۰ مجله از آن استفاده می‌کنند) هنوز پیام «Service Unavailable» نشان می‌دادند. ناشر می‌گوید «شواهدی از آسیب به سوابق پژوهشی وجود ندارد» و دسترسی از همین هفته به‌صورت مرحله‌ای باز می‌گردد.</p>
+      <p><span class="label">چرا مهم است</span>قطعی یک ناشر، بخش بزرگی از سوابق علمی را روزها از دسترس خارج کرده است. آزمونی از Sulat نشان داد حدود نیمی از ۴۰۰ مقالهٔ تصادفی سال ۲۰۲۵ نسخهٔ دیگری در اینترنت ندارند؛ استدلالی قوی به سود مخزن‌های باز و خدمات نگهداری کتابخانه‌ها.</p>
+      <p class="caveat">توجه: Springer Nature نگفته چه اتفاقی افتاده یا آیا دست‌نوشته‌های منتشرنشده و داوری‌ها در امان‌اند؛ جملهٔ قبلی‌اش دربارهٔ دادهٔ مشتریان در آخرین بیانیه تکرار نشد.</p>
+      <p class="source">منبع: <a href="https://thenextweb.com/news/springer-nature-cybersecurity-incident-nature-offline" target="_blank" rel="noopener">The Next Web</a> · ۲۶ دسامبر ۲۰۲۶، به‌روزشده ۲۸ دسامبر ۲۰۲۶; <a href="https://www.secure.com/news/springer-nature-cyberattack" target="_blank" rel="noopener">Secure.com</a> · ۲۸ دسامبر ۲۰۲۶; <a href="https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/" target="_blank" rel="noopener">BleepingComputer</a> · دسامبر ۲۰۲۶</p>
     </li>
-    <li class="card ai">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">۰۵</span><span class="pill ai">هوش مصنوعی · شرکت‌های بزرگ</span></div>
-      <h3>Nvidia می‌گوید با مدل‌های پایهٔ باز به یک «شرکت مدل‌های پیشرو» تبدیل می‌شود</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>Jensen Huang، مدیرعامل Nvidia، در پادکست No Priors گفت این شرکت مدل‌های پایهٔ باز می‌سازد که شرکایی مانند Perplexity، Mistral و Cognition آن‌ها را بازآموزی می‌کنند. او پذیرفت که Nvidia در مدل‌های زبانی عقب است، اما مدعی برتری در مدل‌های رباتیک، رانندگی و زیست‌شناسی شد و گفت Nemotron 4 Super برای اوایل ۲۰۲۷ برنامه‌ریزی شده است.</p>
-      <p><span class="label">چرا مهم است</span>اگر بزرگ‌ترین سازندهٔ تراشهٔ هوش مصنوعی مدل‌های باز قوی هم عرضه کند، گزینه‌های باز برای دانشگاه‌ها و شرکت‌ها بیشتر می‌شود، اما وابستگی به یک فروشنده در سخت‌افزار و مدل هم ممکن است بیشتر شود.</p>
-      <p class="caveat">توجه: Huang گفت Mistral 5 بر پایهٔ Nemotron 4 ساخته شده، اما کارت مدل Mistral می‌گوید از صفر آموزش دیده است. پادکست در ۲۲ دسامبر پخش شد و گزارش‌ها در ۲۷ دسامبر منتشر شدند.</p>
-      <p class="source">منبع: <a href="https://www.techspot.com/news/115117-nvidia-jensen-huang-company-frontier-ai-model-company.html" target="_blank" rel="noopener">TechSpot</a> · ۲۷ دسامبر ۲۰۲۶; <a href="https://ai.info/news/nvidia-huang-frontier-ai-models-nemotron" target="_blank" rel="noopener">AI.info</a> · ۲۷ دسامبر ۲۰۲۶</p>
-    </li>
-    <li class="card ai">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">۰۶</span><span class="pill ai">هوش مصنوعی · پژوهش باز</span></div>
-      <h3>مؤسسهٔ ملی انفورماتیک Japan یک مدل استدلالی باز را همراه با داده‌های آموزشی‌اش منتشر کرد</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>مرکز LLM-jp در مؤسسهٔ NII مدل LLM-jp-4.2-8b-thinking را با مجوز Apache 2.0 منتشر کرد، همراه با داده‌هایی که برای تنظیم دقیق، آموزش ترجیحی و یادگیری تقویتی به کار رفته‌اند. این مدل در ارزیابی مؤسسه ۶۷٫۱ امتیاز گرفت، در برابر ۵۵٫۵ برای مدل ۸B قبلی، و بیشترین پیشرفت را در کارهای عامل‌محور و استدلال داشت. مدل‌های بزرگ‌تر در ردهٔ ۳۲B هم در برنامه است.</p>
-      <p><span class="label">چرا مهم است</span>وقتی یک مؤسسهٔ دولتی هم وزن‌ها و هم داده‌های آموزشی را منتشر می‌کند، مدل قابل بازتولید و ممیزی می‌شود؛ چیزی کم‌یاب و مفید برای پژوهش و آموزش دربارهٔ منشأ داده.</p>
-      <p class="caveat">توجه: NII آن را مدلی پژوهشی می‌داند، نه برای استفادهٔ مستقیم در محیط عملیاتی. بخش زیادی از دادهٔ تنظیم دقیق با gpt-oss-120b تولید شده است.</p>
-      <p class="source">منبع: <a href="https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/" target="_blank" rel="noopener">NII LLM-jp blog</a> · ۲۵ دسامبر ۲۰۲۶; <a href="https://ai.info/news/nii-releases-llm-jp-4-2-8b-reasoning-model" target="_blank" rel="noopener">AI.info</a> · ۲۷ دسامبر ۲۰۲۶</p>
-    </li>
-    <li class="card ai">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="num">۰۷</span><span class="pill ai">هوش مصنوعی · اعداد پژوهشی</span></div>
-      <h3>Epoch AI: مدل‌های باز هم‌اندازهٔ لپ‌تاپ حدود ۱۱ ماه بعد به سطح مدل‌های پیشرو می‌رسند</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>Epoch AI برآورد می‌کند مدل‌های بازی که روی یک لپ‌تاپ ۴۸ گیگابایتی اجرا می‌شوند (زیر ۴۰ میلیارد پارامتر) به‌طور میانگین حدود ۱۱ ماه از بهترین مدل‌ها عقب‌اند. این فاصله در برنامه‌نویسی و استدلال علمی فقط ۵ تا ۷ ماه است، اما در یادآوری واقعیت‌ها حدود ۲۸ ماه، چون این توانایی به اندازهٔ مدل وابسته است. تحلیل دیگری از Epoch نشان می‌دهد تراشه‌های هوش مصنوعی Nvidia در ۲۰۲۶ از ۶ تا ۹ درصد ظرفیت جهانی لیتوگرافی EUV استفاده کرده‌اند، در برابر حدود ۱ درصد در ۲۰۲۳.</p>
-      <p><span class="label">چرا مهم است</span>مدل‌های محلی روزبه‌روز بهتر می‌توانند استدلال و برنامه‌نویسی را به‌صورت خصوصی روی لپ‌تاپ انجام دهند، اما به‌عنوان منبع واقعیت ضعیف می‌مانند و هنوز به بازیابی از مجموعه‌های معتبر نیاز دارند. عدد مربوط به تراشه‌ها یک محدودیت فیزیکی بر سرعت رشد رایانش هوش مصنوعی را نشان می‌دهد.</p>
-      <p class="caveat">توجه: هر دو تحلیل در ۲۲ دسامبر منتشر شدند و در ۲۷ دسامبر از پربحث‌ترین موضوع‌های Hacker News بودند. برخی امتیازها را خود سازندگان مدل گزارش کرده‌اند.</p>
-      <p class="source">منبع: <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" target="_blank" rel="noopener">Epoch AI (open models)</a> · ۲۲ دسامبر ۲۰۲۶; <a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener">Epoch AI (EUV share)</a> · ۲۲ دسامبر ۲۰۲۶; <a href="https://www.techtimes.com/articles/332960/20261224/local-ai-models-code-within-months-frontier-recall-facts-like-28-month-old-ones-epoch-finds.htm" target="_blank" rel="noopener">Tech Times</a> · ۲۴ دسامبر ۲۰۲۶</p>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۶</span><span class="pill field">آموزش · امنیت</span></div>
+      <h3>دانشگاه Arizona پس از حملهٔ سایبری شب کریسمس، ایمیل، Zoom و درگاه دانشجویی را بست</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>پس از رخدادی در ۲۴ دسامبر، دانشگاه Arizona دسترسی به همهٔ سامانه‌هایی را که با ورود NetID کار می‌کنند قطع کرد، از جمله Microsoft 365، Zoom، Box، درگاه UAccess و سامانهٔ آموزشی؛ Wi-Fi دانشگاه هم قطع بود. کلاس‌های دورهٔ زمستانی متوقف شدند. دانشگاه شامگاه ۲۸ دسامبر گفت یک «راه‌حل موقت» اجازه می‌دهد کلاس‌ها از ۲۹ دسامبر از سر گرفته شوند.</p>
+      <p><span class="label">چرا مهم است</span>سامانهٔ ورود یکپارچه یک نقطهٔ شکست واحد است: وقتی خاموش شود، آموزش، حقوق و خدمات دانشگاه با هم متوقف می‌شوند. دانشگاه‌ها باید برنامهٔ کار بدون ورود مرکزی را آزمایش کنند.</p>
+      <p class="caveat">توجه: دانشگاه نوع حمله را اعلام نکرده و هنوز نمی‌توانست تأیید کند که آیا دادهٔ مالی شخصی برده شده است یا نه.</p>
+      <p class="source">منبع: <a href="https://www.kold.com/2026/12/29/university-arizona-winter-classes-resume-after-cybersecurity-incident/" target="_blank" rel="noopener">KOLD</a> · ۲۸ دسامبر ۲۰۲۶; <a href="https://www.kjzz.org/education/2026-12-28/university-of-arizona-shuts-down-email-delays-winter-classes-after-christmas-eve-cyberattack" target="_blank" rel="noopener">KJZZ</a> · ۲۸ دسامبر ۲۰۲۶; <a href="https://it.arizona.edu/incident" target="_blank" rel="noopener">University of Arizona IT</a> · دسامبر ۲۰۲۶</p>
     </li>
     <li class="card is">
-      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><span class="num">۰۸</span><span class="pill is">بازیابی اطلاعات · API جست‌وجو</span></div>
-      <h3>Search API شرکت DeepSeek اکنون تصویر را با متن، با تصویر نمونه یا با بخشی از تصویر پیدا می‌کند</h3>
-      <p><span class="label">چه اتفاقی افتاد</span>DeepSeek جست‌وجوی تصویر را به Search API که در اکتبر باز کرده بود افزود. توسعه‌دهندگان می‌توانند با یک پرسش متنی یا یک تصویر مرجع، و در صورت نیاز فقط بخشی انتخاب‌شده از آن تصویر، جست‌وجو کنند و تصویر و متن دریافت کنند؛ هزینهٔ آن برابر جست‌وجوی متنی است. پیوندهای تصاویر نتیجه موقتی‌اند.</p>
-      <p><span class="label">چرا مهم است</span>بازیابی تصویر بر پایهٔ ناحیه، که مدت‌ها موضوع پژوهش در بازیابی محتوامحور بوده، اکنون یک فراخوانی ارزان API برای عامل‌های هوش مصنوعی است. پیوندهای موقت پرسش‌هایی دربارهٔ استناد و بازتولیدپذیری پیش می‌آورند.</p>
-      <p class="caveat">توجه: DeepSeek دربارهٔ نمایهٔ تصویری یا معیارهای کیفیت خود جزئیاتی نداده است.</p>
-      <p class="source">منبع: <a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">DeepSeek API changelog</a> · ۲۵ دسامبر ۲۰۲۶; <a href="https://ai.info/news/deepseek-search-api-image-region-search" target="_blank" rel="noopener">AI.info</a> · ۲۷ دسامبر ۲۰۲۶</p>
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">۰۷</span><span class="pill is">حریم خصوصی · حکمرانی داده</span></div>
+      <h3>سیاست حریم خصوصی PlayStation شرکت Sony اکنون آموزش هوش مصنوعی با دادهٔ بازیکنان را بدون گزینهٔ روشن انصراف مجاز می‌کند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>بازیکنان حوالی کریسمس ایمیلی دربارهٔ سیاست حریم خصوصی جهانیِ به‌روزشدهٔ Sony دریافت کردند، و در ۲۸ دسامبر چند رسانه نشان دادند که این سیاست به Sony اجازه می‌دهد از اطلاعات شخصی برای ساخت و آموزش مدل‌های هوش مصنوعی و یادگیری ماشین استفاده کند. داده‌هایی که سیاست پوشش می‌دهد شامل ضبط بازی، استفاده از منوها، خریدها و محتوای پیام‌هاست. کاربران می‌توانند از تبلیغات شخصی‌سازی‌شده و بازاریابی انصراف دهند، اما گزینه‌ای برای آموزش هوش مصنوعی فهرست نشده است.</p>
+      <p><span class="label">چرا مهم است</span>این هم یک سکوی بزرگ دیگر است که بی‌سروصدا آموزش هوش مصنوعی را به هدف‌های استفاده از داده‌های موجود افزوده است؛ نمونه‌ای خوب برای بحث دربارهٔ محدودیت هدف و رضایت، و تفاوت آن‌ها در آمریکا، بریتانیا و اتحادیهٔ اروپا.</p>
+      <p class="caveat">توجه: این سیاست از ۲۹ سپتامبر ۲۰۲۶ اجرا شده است. روشن نیست کدام داده واقعاً به کار می‌رود، آیا پیش‌تر هم آموزشی انجام شده و حقوق GDPR چگونه اعمال می‌شود؛ Sony تا زمان انتشار گزارش‌ها پاسخی نداده بود.</p>
+      <p class="source">منبع: <a href="https://gizmodo.com/sony-playstation-ai-training-personal-information-2000857342" target="_blank" rel="noopener">Gizmodo</a> · ۲۸ دسامبر ۲۰۲۶; <a href="https://www.ghacks.net/2026/12/28/playstation-privacy-policy-sony-ai-training/" target="_blank" rel="noopener">gHacks</a> · ۲۸ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۸</span><span class="pill field">پژوهش امنیتی · رمزنگاری</span></div>
+      <h3>رکورد تازهٔ حمله به SHA-512: برخورد واقعی برای ۳۸ گام از ۸۰ گام آن</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Sitong Yuan و Hongbo Yu (از نویسندگان حمله‌های مشهور به MD5 و SHA-1) مقاله‌ای منتشر کردند که نخستین برخوردهای عملی را برای SHA-512 کاهش‌یافته به ۳۷ و ۳۸ گام، و یک حملهٔ نظری به ۳۹ گام نشان می‌دهد. رکورد عملیِ منتشرشدهٔ پیشین ۲۸ گام در سال ۲۰۲۴ بود. این مقاله در ۲۸ دسامبر از پربحث‌ترین موضوع‌های Hacker News بود.</p>
+      <p><span class="label">چرا مهم است</span>SHA-512 کامل (۸۰ گام) شکسته نشده و Ed25519، کلیدهای SSH و HMAC-SHA512 آسیبی نمی‌بینند. اما حاشیهٔ امنیت یک تابع درهم‌ساز پرکاربرد به‌سرعت کم شده، و این برای بایگانی‌های بلندمدت و امضاهای دیجیتال اهمیت دارد.</p>
+      <p class="caveat">توجه: بایگانی ePrint داوری همتا ندارد. هزینهٔ حملهٔ ۳۹ گامی برآورد خود نویسندگان است و کارشناسان دربارهٔ پیامد آن برای SHA-256 هم‌نظر نیستند.</p>
+      <p class="source">منبع: <a href="https://eprint.iacr.org/2026/3595" target="_blank" rel="noopener">IACR ePrint 2026/3595</a> · ۲۵ دسامبر ۲۰۲۶; <a href="https://dev.to/alanwest/is-sha-512-broken-38-of-80-steps-now-collide-your-ed25519-keys-are-fine-4j3i" target="_blank" rel="noopener">DEV Community explainer</a> · دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-cloud"/></svg></span><span class="num">۰۹</span><span class="pill ai">هوش مصنوعی · ابزارها · امنیت</span></div>
+      <h3>Mistral به کاربران ابزار برنامه‌نویسی Vibe هشدار داد که ممکن است به فضاهای کاری‌شان دسترسی پیدا شده باشد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Mistral می‌گوید یک طرف ناشناس به شمار محدودی از فضاهای کاری ابری Vibe که در ۳ و ۴ نوامبر ساخته شده بودند دسترسی یافت و شرکت نمی‌تواند بگوید چه چیزی کپی شده است. این فضاها ممکن بود کد منبع GitHub، فایل‌های بارگذاری‌شده و تاریخچهٔ جلسه‌ها را داشته باشند. Mistral به AFP گفت دسترسی را ظرف چند ساعت مهار کرده و اعتبارنامه‌های دزدیده‌شده را باطل کرده است؛ به کاربران توصیه می‌کند هر رمز ذخیره‌شده در آن‌جا را عوض کنند.</p>
+      <p><span class="label">چرا مهم است</span>عامل‌های برنامه‌نویسی هوش مصنوعی که در ابر کار می‌کنند اغلب به کد خصوصی دسترسی دارند. این مورد نشان می‌دهد چرا چنین فضاهایی باید اعتبارنامه‌های کوتاه‌عمر و با دامنهٔ محدود داشته باشند.</p>
+      <p class="caveat">توجه: کاربران در ۲۴ دسامبر، حدود ۵۰ روز پس از دسترسی، باخبر شدند و Mistral دلیل این تأخیر را توضیح نداده است.</p>
+      <p class="source">منبع: <a href="https://ai.info/news/mistral-vibe-workspace-code-exposure-warning" target="_blank" rel="noopener">AI.info</a> · ۲۸ دسامبر ۲۰۲۶; <a href="https://fuitesinfos.fr/article/2026-12-24-mistral-ai" target="_blank" rel="noopener">Fuites Infos (French)</a> · ۲۷ دسامبر ۲۰۲۶</p>
     </li>
   </ol>
 </section>
@@ -409,47 +425,48 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 <section>
   <h2>ارزش دنبال کردن</h2>
   <ul class="watch">
-    <li><strong>وصلهٔ PaperCut امشب می‌رسد</strong>اصلاحیهٔ حمله‌های ساخته‌شده با هوش مصنوعی علیه سرورهای چاپ PaperCut NG/MF (که در مدرسه‌ها و دانشگاه‌ها رایج‌اند) ساعت ۲۳:۰۰ UTC روز ۲۸ دسامبر منتشر می‌شود: نسخه‌های 26.0.8 و 25.0.15. نسخهٔ ۲۴ و قدیمی‌تر اصلاحیه‌ای نمی‌گیرند. تیم‌های فناوری اطلاعات باید سریع به‌روزرسانی کنند. <a href="https://thenextweb.com/news/papercut-print-servers-ai-attacks-anthropic-patch" target="_blank" rel="noopener">The Next Web</a> · ۲۵ دسامبر ۲۰۲۶</li>
-    <li><strong>واژهٔ سال Japan یعنی «شغلت را به هوش مصنوعی باختن»</strong>ناشر فرهنگ لغت Sanseido واژهٔ <em>gyurareru</em> را برترین واژهٔ نوی ۲۰۲۶ برگزید؛ نشانه‌ای از نگرانی کارمندان اداری در کشوری که هم‌زمان با کمبود شدید نیروی کار روبه‌روست. <a href="https://scmp.com/week-asia/lifestyle-culture/article/3378871/japan-has-term-losing-your-job-ai-and-its-new-word-year" target="_blank" rel="noopener">South China Morning Post</a> · ۲۲ دسامبر ۲۰۲۶</li>
+    <li><strong>#DeClaude: ادعاهای پژوهشگران علیه Anthropic گسترش می‌یابد اما اثبات نشده است</strong>پست‌هایی ادعا می‌کنند Anthropic از ایده‌های منتشرنشدهٔ پژوهشگران در گفت‌وگوهای Claude استفاده می‌کند و حساب‌هایشان را مسدود می‌کند. How-To Geek شاهدی برای مسدودسازی یا خرابکاری عمدی پیدا نکرد؛ Anthropic به برخی پژوهشگران جداگانه پاسخ داده اما پاسخ کاملی نداده است. <a href="https://www.howtogeek.com/claude-is-accused-of-copying-research-and-banning-the-people-behind-it/" target="_blank" rel="noopener">How-To Geek</a> · ۲۸ دسامبر ۲۰۲۶</li>
+    <li><strong>دولت Japan برای خود مدل پایه می‌خرد</strong>آژانس دیجیتال Japan برای تأمین حق استفاده از یک مدل پایه در سامانهٔ هوش مصنوعی دولت در سال مالی ۲۰۲۷ پیشنهاد می‌خواهد؛ مهلت درخواست ۲۷ ژانویه است. <a href="https://ai.info/news/japan-government-ai-foundation-model-procurement" target="_blank" rel="noopener">AI.info</a> · ۲۹ دسامبر ۲۰۲۶</li>
   </ul>
 </section>
 
 <section>
   <h2>سه ویدیوی برتر</h2>
-  <p class="note">امروز هم YouTube بررسی مستقیم را مسدود کرد، پس تاریخ‌ها از صفحه‌های خلاصهٔ ویدیو آمده‌اند و تعداد بازدیدها تأیید نشد.</p>
+  <p class="note">امروز هم YouTube بررسی مستقیم را مسدود کرد. تاریخ‌ها و بازدیدها تا جای ممکن از صفحه‌های دیگر آمده‌اند؛ هر چه را نتوانستیم بررسی کنیم «تأیید نشده» نوشته‌ایم.</p>
   <ol class="cards">
     <li class="card video">
       <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
-      <h3>Official Claude demo: install an artifact as a desktop app (exact YouTube title not confirmed)</h3>
-      <div class="facts"><span><b>کانال:</b> Claude (کانال رسمی Anthropic)</span><span><b>تاریخ انتشار:</b> ۲۴ نوامبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
-      <p><span class="label">دربارهٔ چیست</span>نمایش کوتاه و رسمی Anthropic از قابلیت «Install as app» در Claude Desktop: از Claude می‌خواهید یک artifact بسازد، با یک کلیک آن را نصب می‌کنید و مانند یک اپ مستقل در Mac یا Windows باز می‌شود. اپ‌های نصب‌شده می‌توانند از اتصال‌دهنده‌های شما استفاده کنند و با اجازهٔ شما اعلان بفرستند یا در نوار منو قرار بگیرند.</p>
-      <p><span class="label">چرا ارزش دیدن دارد</span>از منبع رسمی نشان می‌دهد Claude Desktop چگونه یک گفت‌وگو را به یک ابزار شخصی کوچک تبدیل می‌کند؛ نقطهٔ شروع خوبی برای آموزش ساخت اپ توسط کاربر نهایی.</p>
-      <button type="button" class="yt" data-id="vBDP--QD_Og" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/vBDP--QD_Og/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
-      <p class="source"><a href="https://www.youtube.com/watch?v=vBDP--QD_Og" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://www.ai.joaoqueiros.com/blog/brock-mesarich-claude-apps-install-artifacts-desktop" target="_blank" rel="noopener">یادداشت‌های ویدیو</a></p>
+      <h3>Claude Just Turned Every Chat Into a Desktop App (+ 3 More Drops)</h3>
+      <div class="facts"><span><b>کانال:</b> تأیید نشده</span><span><b>تاریخ انتشار:</b> پس از ۲۴ نوامبر ۲۰۲۶ (تاریخ دقیق تأیید نشده)</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>معرفی قابلیت تازهٔ «Install as app» در Claude Desktop که چیزی را که Claude در گفت‌وگو ساخته به یک اپ مستقل در Mac یا Windows تبدیل می‌کند. بر پایهٔ عنوانش، سه به‌روزرسانی تازهٔ دیگر Claude را هم پوشش می‌دهد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>یکی از بزرگ‌ترین تغییرهای اخیر در کارهایی را نشان می‌دهد که می‌توان با Claude Desktop انجام داد: ساخت ابزارهای شخصی کوچک بدون کدنویسی.</p>
+      <button type="button" class="yt" data-id="MpWdcQtfJQ8" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/MpWdcQtfJQ8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=MpWdcQtfJQ8" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://claude.com/blog/install-as-app" target="_blank" rel="noopener">صفحهٔ معرفی Anthropic</a></p>
     </li>
     <li class="card video">
       <div class="card-top"><span class="num">V2</span><span class="pill video">ویرایش ویدیو با Claude</span></div>
-      <h3>Marina Mogilko: editing Reels with Claude Code (exact YouTube title not confirmed)</h3>
-      <div class="facts"><span><b>کانال:</b> Marina Mogilko (@linguamarina)</span><span><b>تاریخ انتشار:</b> حدود ۳۰ نوامبر ۲۰۲۶ (تأیید نشده)</span><span><b>بازدید:</b> تأیید نشده</span></div>
-      <p><span class="label">دربارهٔ چیست</span>این تولیدکنندهٔ محتوا و کارآفرین شناخته‌شده، Claude Code را به‌عنوان جایگزینی سریع برای تدوینگران انسانی خود در ساخت Reelهای کوتاه Instagram آزمایش می‌کند. او یک روند کاری گام‌به‌گام نشان می‌دهد و فایل skill ساخته‌شده از آزمون‌هایش را به اشتراک می‌گذارد.</p>
-      <p><span class="label">چرا ارزش دیدن دارد</span>گزارشی صادقانه از یک کانال بزرگ است: او می‌گوید راه‌اندازی سخت‌تر از ادعای بسیاری است، اما کار می‌کند.</p>
-      <button type="button" class="yt" data-id="qMUJBlTjTXg" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/qMUJBlTjTXg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
-      <p class="source"><a href="https://www.youtube.com/watch?v=qMUJBlTjTXg" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://newsletter.marinamogilko.co/p/claude-my-editor" target="_blank" rel="noopener">یادداشت خبرنامهٔ او</a></p>
+      <h3>The #1 Claude Video Editing Workflow Just Dropped</h3>
+      <div class="facts"><span><b>کانال:</b> Chase AI (تأیید نشده)</span><span><b>تاریخ انتشار:</b> حدود ۷ دسامبر ۲۰۲۶ (تأیید نشده)</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>یک روند شش‌مرحله‌ای برای تدوین ویدیو با Claude Code در اپ دسکتاپ: آماده‌سازی با فیلم خام و نمونه‌ها، برش اولیه، استوری‌بورد تقسیم‌شده به بخش‌ها، تدوین هر بخش به‌صورت کلیپ جدا، طراحی صدا و خروجی نهایی. همچنین نشان می‌دهد چگونه یک تدوین خوب را به قالبی قابل استفادهٔ دوباره تبدیل کنیم.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>یک فرایند مشخص و تکرارپذیر است، نه نمایش یک‌دستوره، پس می‌بینید انسان کجا هنوز بازبینی و تصمیم‌گیری می‌کند.</p>
+      <button type="button" class="yt" data-id="EYzW3slyG24" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/EYzW3slyG24/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://chaseai.io/blog/claude-video-editing-workflow" target="_blank" rel="noopener">نسخهٔ نوشتاری</a></p>
     </li>
     <li class="card video">
       <div class="card-top"><span class="num">V3</span><span class="pill video">ساخت عامل‌های هوش مصنوعی با Claude</span></div>
-      <h3>How to Know If Your AI Agent Is Any Good: Evals With Phoenix &amp; Claude</h3>
-      <div class="facts"><span><b>کانال:</b> AI Engineer (ارائهٔ Laurie Voss از Arize AI)</span><span><b>تاریخ انتشار:</b> حدود ۱۸ اکتبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
-      <p><span class="label">دربارهٔ چیست</span>یک کارگاه عملی در کنفرانس که با Claude Agent SDK یک عامل «تحلیل‌گر مالی» عمداً ضعیف می‌سازد و آن را با ابزار متن‌باز Phoenix بهتر می‌کند. ردیابی، بررسی‌های ارزان کدی، انتخاب و اعتبارسنجی یک داور LLM، اثبات اصلاحات با آزمایش و اجرای ارزیابی‌ها در CI را پوشش می‌دهد.</p>
-      <p><span class="label">چرا ارزش دیدن دارد</span>بیشتر آموزش‌های عامل در «اجرا می‌شود» متوقف می‌شوند؛ این یکی می‌آموزد چگونه بسنجیم یک عامل واقعاً خوب است، که برای درسی دربارهٔ کیفیت سامانه‌های اطلاعاتی ایده‌آل است.</p>
-      <button type="button" class="yt" data-id="SHMCGrNJJGc" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/SHMCGrNJJGc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
-      <p class="source"><a href="https://www.youtube.com/watch?v=SHMCGrNJJGc" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://openclawdatabase.com/news/videos/2026-10-18-phoenix-evals-claude-agent-sdk-traces-judges-experiments/" target="_blank" rel="noopener">یادداشت‌های ویدیو</a></p>
+      <h3>Machine Trust</h3>
+      <div class="facts"><span><b>کانال:</b> AI Engineer (ارائهٔ CJ Avilla از Anthropic)</span><span><b>تاریخ انتشار:</b> دسامبر ۲۰۲۶ (روز دقیق تأیید نشده)</span><span><b>بازدید:</b> حدود ۶٬۸۰۰ (۲۸ دسامبر)</span></div>
+      <p><span class="label">دربارهٔ چیست</span>یک مهندس Anthropic توضیح می‌دهد چرا عامل‌ها مسئلهٔ اعتماد می‌سازند: برخلاف نرم‌افزار معمولی، نمی‌توان هر اقدام آن‌ها را بررسی کرد. او چهار لایه (مدل، مرزها، مشاهده، واکنش) پیشنهاد می‌کند و آن‌ها را با Claude Managed Agents، مجوزها و sandbox در Claude Code، پایش با OpenTelemetry و باطل کردن کلیدها هنگام خطا نشان می‌دهد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>از «چگونه عامل بسازیم» به «چگونه آن را زیر کنترل نگه داریم» می‌رسد؛ موضوعی کلیدی برای هر کسی که حکمرانی سامانه‌های اطلاعاتی درس می‌دهد.</p>
+      <button type="button" class="yt" data-id="_uyN-ie7L9g" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/_uyN-ie7L9g/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=_uyN-ie7L9g" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://aietalks.com/talks/machine-trust" target="_blank" rel="noopener">یادداشت‌های ارائه</a></p>
     </li>
   </ol>
 </section>
 
-<footer>گردآوری‌شده با جست‌وجوی وب در ۲۸ دسامبر ۲۰۲۶. خلاصه‌ها با کلمات خود عامل نوشته شده‌اند؛ برای گزارش کامل روی پیوندها کلیک کنید.</footer>
+<footer>گردآوری‌شده با جست‌وجوی وب در ۲۹ دسامبر ۲۰۲۶. خلاصه‌ها با کلمات خود عامل نوشته شده‌اند؛ برای گزارش کامل روی پیوندها کلیک کنید.</footer>
 </div>
+
 
 
 
@@ -457,6 +474,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <h2>All digests · <span class="fa" lang="fa">همهٔ خلاصه‌ها</span></h2>
   <ul>
     <!-- ARCHIVE:START -->
+    <li><a href="digests/2026-12-29.html">2026-12-29</a></li>
     <li><a href="digests/2026-12-28.html">2026-12-28</a></li>
     <li><a href="digests/2026-12-27.html">2026-12-27</a></li>
     <li><a href="digests/2026-12-26.html">2026-12-26</a></li>
@@ -488,6 +506,11 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <!-- ARCHIVE:END -->
   </ul>
 </nav>
+
+
+
+
+
 
 </div>
 <script>
