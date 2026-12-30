@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News digest 30 Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column, dated masthead with a language switch, stacked cards with a coloured category stripe. */
+:root {
+  --bg: #f3f5f8; --surface: #ffffff; --ink: #17212c; --muted: #586473; --line: #dbe1e8; --accent: #1d5bb8;
+  --cat-ai: #4a3fc4; --cat-ai-bg: #ecebfb; --cat-is: #0d7468; --cat-is-bg: #e2f3f0;
+  --cat-field: #9a5a00; --cat-field-bg: #fbf0dc; --cat-video: #b02a4c; --cat-video-bg: #fbe6ec;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-fa: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+    --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+    --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+  --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+  --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+  color-scheme: dark;
+}
+
+/* Daily colour: --h (hue) is set by the script from the digest date. */
+:root { --h: 215; --bg: hsl(var(--h) 30% 96%); --accent: hsl(var(--h) 65% 38%); --hero-a: hsl(var(--h) 70% 42%); --hero-b: hsl(calc(var(--h) + 45) 70% 55%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); } }
+:root[data-theme="dark"] { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.page { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 24px; }
+.switch { display: flex; gap: 8px; justify-content: flex-end; }
+.switch button {
+  font: 600 0.9rem var(--font-body); padding: 6px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.switch button[lang="fa"] { font-family: var(--font-fa); }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang { display: flex; flex-direction: column; gap: 40px; }
+.lang[hidden] { display: none; }
+.lang[lang="fa"] { font-family: var(--font-fa); line-height: 1.9; }
+.lang[lang="fa"] h1, .lang[lang="fa"] h2, .lang[lang="fa"] h3 { font-family: var(--font-fa); font-weight: 700; letter-spacing: 0; }
+.lang[lang="fa"] .label { text-transform: none; letter-spacing: 0; }
+header.masthead { border-bottom: 3px solid var(--ink); padding-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
+.masthead h1 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.masthead .hello { margin: 0; font-size: 1.15rem; color: var(--accent); font-weight: 600; }
+.masthead .date { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.masthead .archive { font-size: 0.9rem; }
+.overview { font-size: 1.1rem; margin: 0; }
+.note { margin: 0; color: var(--muted); font-size: 0.9rem; border-inline-start: 3px solid var(--line); padding-inline-start: 12px; }
+section { display: flex; flex-direction: column; gap: 16px; }
+section > h2 { font-family: var(--font-display); font-size: 1.45rem; margin: 0; text-wrap: balance; }
+.cards { display: flex; flex-direction: column; gap: 16px; list-style: none; margin: 0; padding: 0; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--stripe, var(--line));
+  border-radius: 8px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.card.ai { --stripe: var(--cat-ai); } .card.is { --stripe: var(--cat-is); }
+.card.field { --stripe: var(--cat-field); } .card.video { --stripe: var(--cat-video); }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.pill { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; padding: 3px 10px; border-radius: 999px; }
+.lang[lang="fa"] .pill { letter-spacing: 0; font-size: 0.8rem; }
+.pill.ai { color: var(--cat-ai); background: var(--cat-ai-bg); } .pill.is { color: var(--cat-is); background: var(--cat-is-bg); }
+.pill.field { color: var(--cat-field); background: var(--cat-field-bg); } .pill.video { color: var(--cat-video); background: var(--cat-video-bg); }
+.card h3 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.35; margin: 0; text-wrap: balance; }
+.card p { margin: 0; }
+.label { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); display: block; margin-bottom: 2px; }
+.caveat { color: var(--muted); font-size: 0.92rem; }
+.source { border-top: 1px solid var(--line); padding-top: 10px; font-size: 0.88rem; color: var(--muted); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.9rem; color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 600; }
+.watch { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.watch li { background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; padding: 14px 18px; }
+.watch strong { display: block; margin-bottom: 2px; }
+.archive-list { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 24px; }
+.archive-list h2 { font-size: 1.1rem; margin: 0; }
+.archive-list h2 .fa, .archive-list .fa { font-family: var(--font-fa); }
+.archive-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.archive-list a { display: inline-block; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; text-decoration: none; font-variant-numeric: tabular-nums; }
+.yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; }
+.yt img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.9; transition: opacity .2s; }
+.yt:hover img, .yt:focus-visible img { opacity: 1; }
+.yt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.yt .play { position: absolute; inset: 0; margin: auto; width: 68px; height: 48px; border-radius: 12px; background: rgba(204,0,0,.92); display: grid; place-items: center; }
+.yt .play::after { content: ""; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+.yt-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; display: block; }
+.hero { position: relative; height: 170px; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.quote { margin: 0; padding: 16px 20px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--accent); display: flex; flex-direction: column; gap: 6px; }
+.quote .q-label { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+.quote p { margin: 0; font-size: 1.15rem; line-height: 1.7; }
+.quote cite { font-style: normal; color: var(--muted); font-size: 0.88rem; }
+.icon-tile { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+.icon-tile svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card.ai .icon-tile { background: var(--cat-ai-bg); color: var(--cat-ai); }
+.card.is .icon-tile { background: var(--cat-is-bg); color: var(--cat-is); }
+.card.field .icon-tile { background: var(--cat-field-bg); color: var(--cat-field); }
+.poems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.poems .quote p { font-size: 1.02rem; }
+@media (max-width: 720px) { .poems { grid-template-columns: 1fr; } }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 480px) { .page { padding: 24px 16px 48px; } .card { padding: 16px; } }
+</style>
+</head>
+<body data-date="2026-12-30">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15.5 14.5h2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+</svg>
+
+<div class="page">
+
+<div class="switch" role="group" aria-label="Language">
+  <button type="button" id="btn-en" lang="en" aria-pressed="false">English</button>
+  <button type="button" id="btn-fa" lang="fa" aria-pressed="true">فارسی</button>
+</div>
+
+<div class="hero" aria-hidden="true"><canvas id="hero-art"></canvas></div>
+
+
+
+<!-- ===================== ENGLISH ===================== -->
+<div class="lang" lang="en" dir="ltr" id="content-en" hidden>
+
+<header class="masthead">
+  <p class="hello">Hello Kayvan,</p>
+  <h1>News digest</h1>
+  <div class="date">Wednesday 30 December 2026</div>
+  <a class="archive" href="../index.html#archive">All digests</a>
+</header>
+
+<section>
+  <h2>Poems of the day</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">Rumi</span>
+      <p>Knowledge is a sea without limit or shore;<br>the seeker of knowledge is a diver in that sea.</p>
+      <cite>Rumi, Masnavi (13th century) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Saadi</span>
+      <p>Wealth lies in skill, not in money;<br>greatness lies in wisdom, not in years.</p>
+      <cite>Saadi, Golestan (1258) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Hafez</span>
+      <p>In the end our home is the valley of the silent;<br>so for now, fill the dome of the sky with your song.</p>
+      <cite>Hafez, Divan (14th century) · our own translation</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Overview</h2>
+  <p class="overview">Today the AI systems themselves became the target. Google says an attacker stole code for two Gemini models from a testing environment over Christmas, and a separate report shows how one web flaw let an attacker take the master key of a LiteLLM AI gateway and create a key with a $1 million budget. In Europe, a GDPR change that frees most organisations under 1,000 staff from keeping records of processing was published in the Official Journal. The heads of five leading AI companies have agreed to testify to the US House in February, and Springer Nature's journals are back online after five days.</p>
+  <p class="note">It is a quiet holiday week, so a few items began on 27–28 December; each card shows its dates. No important new item about the AI job market or a major new AI model was found today.</p>
+</section>
+
+<section>
+  <h2>News</h2>
+  <ol class="cards">
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">01</span><span class="pill ai">Artificial intelligence · security</span></div>
+      <h3>Google says an attacker stole code for two Gemini models from a testing environment</h3>
+      <p><span class="label">What happened</span>On 29 December Google disclosed that an attacker broke into a separate cloud testing environment on 24–25 December and copied "code" from versions of Gemini 4 Hydrogen and Gemini 4 Carbon, two models already available to developers. Google says the attacker used a weakness involving an employee credential, that access is now blocked, and that it found no tampering with models and no access to customer, user or training data. Alphabet reported the incident to the SEC as a material cybersecurity incident.</p>
+      <p><span class="label">Why it matters</span>Reports call this the first known theft of model code from a frontier AI lab. It shows that trained models are now high-value information assets that need the same access control and monitoring as the most sensitive databases.</p>
+      <p class="caveat">Note: Google has not said whether model weights were taken, which model versions were reached, what the exact flaw was, or who the attacker is.</p>
+      <p class="source">Source: <a href="https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach" target="_blank" rel="noopener">The Next Web</a> · 29 Dec 2026; <a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html" target="_blank" rel="noopener">The Hacker News</a> · 29 Dec 2026; <a href="https://www.investing.com/news/stock-market-news/google-says-attacker-stole-code-of-two-gemini-ai-models-in-testing-environment-breach-5106129" target="_blank" rel="noopener">Reuters via Investing.com</a> · 29 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">02</span><span class="pill is">Data governance · GDPR</span></div>
+      <h3>EU publishes a GDPR change: most organisations under 1,000 staff no longer need full processing records</h3>
+      <p><span class="label">What happened</span>Regulation (EU) 2026/2835, known as "Omnibus IV", was published in the Official Journal on 29 December and enters into force on 18 January 2027. It raises the limit for the exemption from keeping a record of processing activities (GDPR Article 30) from fewer than 250 to fewer than 1,000 employees. Records are still required for processing that is likely to be high-risk and where the core activity needs a data protection officer, and public bodies are not covered by the exemption.</p>
+      <p><span class="label">Why it matters</span>The record of processing is the basic inventory of personal data in many organisations. Mid-sized companies can now drop much of it, which changes how data governance and privacy compliance are taught and audited.</p>
+      <p class="caveat">Note: Summaries come from law firms and trade press; check the exact wording in the Official Journal before relying on it. There is no transition period.</p>
+      <p class="source">Source: <a href="https://data.europa.eu/eli/reg/2026/2835/oj" target="_blank" rel="noopener">Official Journal of the EU (ELI)</a> · 29 Dec 2026; <a href="https://ppc.land/eu-firms-under-1-000-staff-can-drop-low-risk-gdpr-records-from-january-18" target="_blank" rel="noopener">PPC Land</a> · 29 Dec 2026; <a href="https://www.taylorwessing.com/en/insights-and-events/insights/2026/12/omnibus-iv" target="_blank" rel="noopener">Taylor Wessing</a> · Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">03</span><span class="pill field">Regulation · politics</span></div>
+      <h3>Musk, Altman, Zuckerberg, Pichai and Amodei agree to testify to the US House on AI safety</h3>
+      <p><span class="label">What happened</span>The New York Times reported on 29 December that the heads of SpaceX, OpenAI, Meta, Google and Anthropic will appear before the House Energy and Commerce Committee on 9 February 2027. The hearing was announced on 16 December by Frank Pallone, who becomes chair when Democrats take control of the House in January. Expected topics are safety, the companies' growing power and whether they would support new rules.</p>
+      <p><span class="label">Why it matters</span>It is the first time all five leaders face one committee together, as both parties promise a national AI law in 2027. What they say could shape US rules on testing, liability and data use.</p>
+      <p class="caveat">Note: The list of witnesses comes from the NYT report; the committee has not yet published an official notice.</p>
+      <p class="source">Source: <a href="https://thenextweb.com/news/ai-ceos-testify-congress-february-9-musk-altman-zuckerberg" target="_blank" rel="noopener">The Next Web</a> · 29 Dec 2026; <a href="https://qz.com/musk-zuckerberg-altman-testify-congress-ai-hearing-122926" target="_blank" rel="noopener">Quartz</a> · 29 Dec 2026; <a href="https://www.spokesman.com/stories/2026/dec/29/musk-altman-zuckerberg-amodei-to-testify-at-house-/" target="_blank" rel="noopener">The Spokesman-Review</a> · 29 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">04</span><span class="pill is">Digital libraries · scholarly publishing</span></div>
+      <h3>Nature and Springer Nature Link are back online after five days; submissions still closed</h3>
+      <p><span class="label">What happened</span>On the evening of 29 December Springer Nature said nature.com and Springer Nature Link (formerly SpringerLink) are back, and that all published research can be read and downloaded again. Publishing new papers should resume this week, and an update on new submissions will follow "in the coming days". In CASRAI's tests the same day, article pages loaded but PDF downloads and the Snapp submission system still failed.</p>
+      <p><span class="label">Why it matters</span>This follows our item of 29 December. The five-day outage showed how much of the scholarly record depends on one publisher's systems, and the phased return is a useful case for library continuity planning.</p>
+      <p class="caveat">Note: Springer Nature still has not said what the incident was or whether unpublished manuscripts and peer reviews were exposed; it repeats that there is "no evidence" research records were affected.</p>
+      <p class="source">Source: <a href="https://www.newmediawire.com/news/springer-nature-restores-research-content-access-following-cybersecurity-incident-7092171" target="_blank" rel="noopener">Springer Nature press release (NewMediaWire)</a> · 29 Dec 2026; <a href="https://casrai.org/news/nature-journals-back-online-pdfs-submission-down-2026" target="_blank" rel="noopener">CASRAI</a> · 29 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">05</span><span class="pill ai">Artificial intelligence · tools · security</span></div>
+      <h3>One web flaw gave an attacker the master key of a LiteLLM AI gateway and a $1 million spending key</h3>
+      <p><span class="label">What happened</span>Security firm Lupovis describes how an attacker used the React2Shell flaw (CVE-2025-55182) in a Next.js app at a Turkish company, read the master key of the LiteLLM gateway that ran beside it, and created a 30-day "virtual key" with a $1 million budget for any model. The attacker also found nine working keys for Anthropic, OpenAI, Gemini, Replicate and ElevenLabs. A second group attacked public LiteLLM gateways through an older SQL-injection flaw; scans found thousands of reachable servers, some with default keys.</p>
+      <p><span class="label">Why it matters</span>AI gateways now hold the keys and budgets for many models at once, so they deserve the same protection as a payment system. Keep master keys out of application servers and give each app its own capped key.</p>
+      <p class="caveat">Note: The $1 million is a spending limit, not confirmed spending. The Lupovis report is from 21 December; it was widely reported on 28–29 December.</p>
+      <p class="source">Source: <a href="https://www.lupovis.io/blog/litellm-gateways-ai-provider-keys-two-crews" target="_blank" rel="noopener">Lupovis</a> · 21 Dec 2026; <a href="https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html" target="_blank" rel="noopener">The Hacker News</a> · 29 Dec 2026; <a href="https://pasqualepillitteri.it/en/news/49141/litellm-react2shell-master-key-stolen" target="_blank" rel="noopener">Pasquale Pillitteri</a> · 28 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">06</span><span class="pill is">Research practice · information science</span></div>
+      <h3>Study of 1.4 million preprints: AI is changing how scientists report statistics</h3>
+      <p><span class="label">What happened</span>Manuel Tonneau and seven co-authors analysed 1.4 million preprints and more than 500,000 peer reviews from 2022 to 2026, plus two experiments with AI agents. Claims of preregistration and methods such as the Holm correction rose sharply in 2026, more so in work with signs of AI use, and AI-flagged reviews praised these practices more often. But preregistration plans were less often public or archived; one report says public plans fell from 73% in 2024 to 21% by late 2026.</p>
+      <p><span class="label">Why it matters</span>AI writing and reviewing tools may make papers look more rigorous on paper without the checks behind it. This matters for research evaluation, metadata and how libraries and journals verify methods.</p>
+      <p class="caveat">Note: A preprint, not yet peer reviewed, and mostly observational. It was posted on 18 December (revised 21 December) and covered in the news on 29 December.</p>
+      <p class="source">Source: <a href="https://arxiv.org/abs/2612.31175" target="_blank" rel="noopener">arXiv 2612.31175</a> · 18 Dec 2026; <a href="https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/" target="_blank" rel="noopener">The Decoder</a> · 29 Dec 2026; <a href="https://letsdatascience.com/news/study-finds-ai-agents-reshaping-statistical-practice-in-prep-206d1dd7" target="_blank" rel="noopener">Let's Data Science</a> · Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">07</span><span class="pill is">Data security · company decision</span></div>
+      <h3>Proofpoint completes its $6.3 billion purchase of Varonis to control what people and AI agents can read</h3>
+      <p><span class="label">What happened</span>Proofpoint closed its all-cash acquisition of data-security company Varonis on 28 December, and Varonis shares stopped trading on Nasdaq. The company says the aim is to combine data discovery and governance with controls over how people and AI agents access data in cloud, collaboration and AI tools.</p>
+      <p><span class="label">Why it matters</span>Knowing what data you hold and who, or which agent, can reach it is becoming a core part of AI governance. Fewer independent vendors in this market also affects choices for universities and public bodies.</p>
+      <p class="source">Source: <a href="https://www.globenewswire.com/news-release/2026/12/28/3427723/0/en/proofpoint-completes-acquisition-of-varonis.html" target="_blank" rel="noopener">Proofpoint press release (GlobeNewswire)</a> · 28 Dec 2026; <a href="https://thenextweb.com/news/proofpoint-varonis-acquisition-completed-6-3bn" target="_blank" rel="noopener">The Next Web</a> · 28 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">08</span><span class="pill field">IT services · security</span></div>
+      <h3>Published "Halo2Shell" exploit forces HaloPSA service-desk platform offline; attacks follow</h3>
+      <p><span class="label">What happened</span>On 27 December an independent researcher published a no-login exploit chain for HaloPSA, a ticketing and service-desk platform used by IT teams and managed service providers. Halo took all hosted customers offline the same night and had them patched and back by the morning of 28 December (fixed versions 2.250.115 and 2.264.9). Huntress saw the first real attack attempts a few hours later and urges self-hosted users to go offline until they patch.</p>
+      <p><span class="label">Why it matters</span>Service-desk systems store integration keys for Microsoft 365 and remote-management tools, so one flaw can open many client networks. It also reopens the debate about publishing exploits before a fix exists.</p>
+      <p class="caveat">Note: No CVE had been assigned when Huntress published. Huntress saw limited exploitation at one organisation and found no evidence of code execution there.</p>
+      <p class="source">Source: <a href="https://huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">Huntress</a> · 27 Dec 2026, updated 28 Dec 2026; <a href="https://bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks" target="_blank" rel="noopener">BleepingComputer</a> · 28 Dec 2026</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>Worth watching</h2>
+  <ul class="watch">
+    <li><strong>Claude Desktop device check: removal confirmed, details still thin</strong>The developers who found the "Umber Finch" module say it is gone from Claude Desktop 20.3155.2. Some outlets quote an Anthropic support note saying the test ran on fewer than 10% of accounts from 15 to 27 December and that the data is being deleted; we could not open that note to confirm it. <a href="https://unite.ai/liteloadercc-verifies-umber-finch-removal-from-claude-desktop" target="_blank" rel="noopener">Unite.AI</a> · 28 Dec 2026</li>
+    <li><strong>Ansible Galaxy: first independent check finds no tampered collections, but no all-clear</strong>StepSecurity compared 1,026 collection versions published from 7 to 26 December and found no malicious change, but some files could not be recovered and Galaxy has no date to return. <a href="https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure" target="_blank" rel="noopener">StepSecurity</a> · 28 Dec 2026</li>
+    <li><strong>US states' AI safety lawsuit: company replies due 30 December</strong>In Rhode Island v. OpenAI Foundation, four states want outside safety checks before new high-risk models are released; former OpenAI and Anthropic safety staff have filed sworn statements. The companies deny the claims. <a href="https://stockanalysis.com/news/former-staff-openai-anthropic-safety-filings/" target="_blank" rel="noopener">StockAnalysis</a> · 20 Dec 2026</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Top 3 videos</h2>
+  <p class="note">YouTube blocked direct checks again today. Dates and views come from other pages where possible; anything we could not check says "not confirmed".</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
+      <h3>Claude Engineering Lead: "Stop Using Claude Like It's 2024"</h3>
+      <div class="facts"><span><b>Channel:</b> Silicon Valley Girl (Marina Mogilko), with Felix Rieseberg of Anthropic</span><span><b>Published:</b> about 20 Oct 2026 (not confirmed)</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>The engineering lead for Claude.ai, Cowork and Claude Desktop explains how he works with Claude every day: building many prototypes, using separate "critic" sessions to catch errors, and giving Claude bigger goals instead of role prompts. He recommends starting with the desktop app and its built-in browser and adding connectors only once a workflow proves useful.</p>
+      <p><span class="label">Why it is worth watching</span>It comes from the person who builds Claude Desktop, so it shows how the tool is meant to be used rather than one creator's tricks.</p>
+      <button type="button" class="yt" data-id="D-SVFneJ_Nk" aria-label="Play video"><img src="https://i.ytimg.com/vi/D-SVFneJ_Nk/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://marinamogilko.co/episode/D-SVFneJ_Nk/" target="_blank" rel="noopener">episode page</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">Editing video with Claude</span></div>
+      <h3>Jerad Hill: Claude Code edits a full YouTube video (exact title not confirmed)</h3>
+      <div class="facts"><span><b>Channel:</b> Jerad Hill</span><span><b>Published:</b> early December 2026 (companion article dated 8 Dec; video date not confirmed)</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>A creator shows Claude Code editing his real footage from three cameras: syncing the sources by audio, cutting retakes and silences from the transcript, switching angles and exporting a Premiere Pro timeline with chapter markers. It then proposes short clips with captions and makes thumbnail stills, while he does the final review and colour.</p>
+      <p><span class="label">Why it is worth watching</span>It is an honest production workflow that shows where Claude saves time and where a human still has to fix the cut.</p>
+      <button type="button" class="yt" data-id="rZ23jlFkeig" aria-label="Play video"><img src="https://i.ytimg.com/vi/rZ23jlFkeig/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=rZ23jlFkeig" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://jeradhill.com/claude-code-video-editing/" target="_blank" rel="noopener">written version</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">Creating AI agents with Claude</span></div>
+      <h3>Rethinking Claude Code Best Practices</h3>
+      <div class="facts"><span><b>Channel:</b> AI Engineer (talk by Lydia Hallie, Anthropic; channel not confirmed)</span><span><b>Published:</b> November 2026 (write-ups dated 16 and 27 Nov; exact day not confirmed)</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>An Anthropic engineer explains how to move from approving every step of a coding agent to running many long, self-checking agent sessions. She covers auto mode, deny rules for actions that cannot be undone, sandboxes and disposable cloud sessions, and hooks and tests that force the agent to verify its work.</p>
+      <p><span class="label">Why it is worth watching</span>It gives concrete, official guidance on setting safe limits for agents, which is exactly what goes wrong in many of today's security stories.</p>
+      <button type="button" class="yt" data-id="vlfCjWuv4es" aria-label="Play video"><img src="https://i.ytimg.com/vi/vlfCjWuv4es/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=vlfCjWuv4es" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://www.developersdigest.tech/blog/lydia-hallie-rethinking-claude-code-best-practices-ai-engineer-2026" target="_blank" rel="noopener">talk notes</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>Collected by web search on 30 December 2026. Summaries are written in the agent's own words; follow the links for the full reports.</footer>
+</div>
+
+
+
+<!-- ===================== FARSI ===================== -->
+<div class="lang" lang="fa" dir="rtl" id="content-fa">
+
+<header class="masthead">
+  <p class="hello">سلام کیوان،</p>
+  <h1>خلاصهٔ اخبار</h1>
+  <div class="date">چهارشنبه ۳۰ دسامبر ۲۰۲۶</div>
+  <a class="archive" href="../index.html#archive">همهٔ خلاصه‌ها</a>
+</header>
+
+<section>
+  <h2>شعرهای روز</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">مولوی</span>
+      <p>علم دریایی است بی‌حد و کنار<br>طالب علم است غواص بحار</p>
+      <cite>مولوی، مثنوی معنوی (سدهٔ سیزدهم میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">سعدی</span>
+      <p>توانگری به هنر است نه به مال،<br>و بزرگی به عقل است نه به سال.</p>
+      <cite>سعدی، گلستان (۱۲۵۸ میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">حافظ</span>
+      <p>عاقبت منزل ما وادی خاموشان است<br>حالیا غلغله در گنبد افلاک انداز</p>
+      <cite>حافظ، دیوان (سدهٔ چهاردهم میلادی)</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>نگاه کلی</h2>
+  <p class="overview">امروز خود سامانه‌های هوش مصنوعی هدف حمله بودند. Google می‌گوید مهاجمی در روزهای کریسمس کد دو مدل Gemini را از یک محیط آزمایشی دزدیده است، و گزارشی دیگر نشان می‌دهد چگونه یک آسیب‌پذیری وب به مهاجم امکان داد کلید اصلی یک دروازهٔ هوش مصنوعی LiteLLM را بردارد و کلیدی با بودجهٔ یک میلیون دلار بسازد. در اروپا، اصلاحیه‌ای در GDPR که بیشتر سازمان‌های زیر ۱٬۰۰۰ کارمند را از نگهداری سوابق پردازش معاف می‌کند در روزنامهٔ رسمی منتشر شد. مدیران پنج شرکت بزرگ هوش مصنوعی پذیرفته‌اند در فوریه در مجلس نمایندگان آمریکا شهادت دهند، و مجله‌های Springer Nature پس از پنج روز دوباره در دسترس‌اند.</p>
+  <p class="note">این هفته به‌خاطر تعطیلات آرام است، پس چند خبر از ۲۷ و ۲۸ دسامبر آغاز شده‌اند؛ تاریخ‌ها روی هر کارت آمده است. امروز خبر مهم تازه‌ای دربارهٔ بازار کار هوش مصنوعی یا مدل بزرگ تازه‌ای پیدا نشد.</p>
+</section>
+
+<section>
+  <h2>اخبار</h2>
+  <ol class="cards">
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۱</span><span class="pill ai">هوش مصنوعی · امنیت</span></div>
+      <h3>Google می‌گوید مهاجمی کد دو مدل Gemini را از یک محیط آزمایشی دزدیده است</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Google در ۲۹ دسامبر اعلام کرد مهاجمی در ۲۴ و ۲۵ دسامبر به یک محیط آزمایشی ابری جداگانه نفوذ کرده و «کد» نسخه‌هایی از Gemini 4 Hydrogen و Gemini 4 Carbon را کپی کرده است؛ دو مدلی که در دسترس توسعه‌دهندگان هستند. به گفتهٔ Google، مهاجم از ضعفی مربوط به اعتبارنامهٔ یکی از کارکنان استفاده کرده، دسترسی او اکنون بسته شده و نشانه‌ای از دست‌کاری مدل‌ها یا دسترسی به دادهٔ مشتریان، کاربران یا دادهٔ آموزشی پیدا نشده است. Alphabet این رخداد را به‌عنوان رخداد امنیتی مهم به SEC گزارش کرده است.</p>
+      <p><span class="label">چرا مهم است</span>گزارش‌ها این را نخستین سرقت شناخته‌شدهٔ کد مدل از یک آزمایشگاه پیشرو هوش مصنوعی می‌دانند. این ماجرا نشان می‌دهد مدل‌های آموزش‌دیده اکنون دارایی‌های اطلاعاتی بسیار ارزشمندی‌اند که همان کنترل دسترسی و پایش حساس‌ترین پایگاه‌های داده را لازم دارند.</p>
+      <p class="caveat">توجه: Google نگفته آیا وزن‌های مدل هم برده شده، به کدام نسخه‌ها دسترسی پیدا شده، آسیب‌پذیری دقیقاً چه بوده و مهاجم کیست.</p>
+      <p class="source">منبع: <a href="https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach" target="_blank" rel="noopener">The Next Web</a> · ۲۹ دسامبر ۲۰۲۶; <a href="https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html" target="_blank" rel="noopener">The Hacker News</a> · ۲۹ دسامبر ۲۰۲۶; <a href="https://www.investing.com/news/stock-market-news/google-says-attacker-stole-code-of-two-gemini-ai-models-in-testing-environment-breach-5106129" target="_blank" rel="noopener">Reuters via Investing.com</a> · ۲۹ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۲</span><span class="pill is">حکمرانی داده · GDPR</span></div>
+      <h3>اتحادیهٔ اروپا اصلاحیهٔ GDPR را منتشر کرد: بیشتر سازمان‌های زیر ۱٬۰۰۰ کارمند دیگر به سوابق کامل پردازش نیاز ندارند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>مقررات (EU) 2026/2835 که به «Omnibus IV» معروف است، در ۲۹ دسامبر در روزنامهٔ رسمی اتحادیهٔ اروپا منتشر شد و از ۱۸ ژانویهٔ ۲۰۲۷ لازم‌الاجرا می‌شود. این مقررات سقف معافیت از نگهداری سوابق فعالیت‌های پردازش (مادهٔ ۳۰ GDPR) را از کمتر از ۲۵۰ به کمتر از ۱٬۰۰۰ کارمند بالا می‌برد. برای پردازش‌هایی که احتمالاً پرخطرند و جایی که فعالیت اصلی به مسئول حفاظت داده نیاز دارد، سوابق همچنان لازم است و نهادهای دولتی مشمول این معافیت نیستند.</p>
+      <p><span class="label">چرا مهم است</span>سوابق پردازش فهرست پایهٔ دادهٔ شخصی در بسیاری از سازمان‌هاست. شرکت‌های متوسط اکنون می‌توانند بخش بزرگی از آن را کنار بگذارند، و این شیوهٔ آموزش و ممیزی حکمرانی داده و انطباق با حریم خصوصی را تغییر می‌دهد.</p>
+      <p class="caveat">توجه: خلاصه‌ها از مؤسسه‌های حقوقی و رسانه‌های تخصصی است؛ پیش از استناد، متن دقیق را در روزنامهٔ رسمی بررسی کنید. دورهٔ گذاری وجود ندارد.</p>
+      <p class="source">منبع: <a href="https://data.europa.eu/eli/reg/2026/2835/oj" target="_blank" rel="noopener">Official Journal of the EU (ELI)</a> · ۲۹ دسامبر ۲۰۲۶; <a href="https://ppc.land/eu-firms-under-1-000-staff-can-drop-low-risk-gdpr-records-from-january-18" target="_blank" rel="noopener">PPC Land</a> · ۲۹ دسامبر ۲۰۲۶; <a href="https://www.taylorwessing.com/en/insights-and-events/insights/2026/12/omnibus-iv" target="_blank" rel="noopener">Taylor Wessing</a> · دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۳</span><span class="pill field">مقررات · سیاست</span></div>
+      <h3>Musk، Altman، Zuckerberg، Pichai و Amodei پذیرفتند دربارهٔ ایمنی هوش مصنوعی در مجلس نمایندگان آمریکا شهادت دهند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>New York Times در ۲۹ دسامبر گزارش داد که مدیران SpaceX، OpenAI، Meta، Google و Anthropic در ۹ فوریهٔ ۲۰۲۷ در کمیتهٔ انرژی و بازرگانی مجلس نمایندگان حاضر می‌شوند. این جلسه را Frank Pallone در ۱۶ دسامبر اعلام کرده بود؛ او پس از آن‌که دموکرات‌ها در ژانویه کنترل مجلس را به دست بگیرند رئیس کمیته می‌شود. موضوع‌های پیش‌بینی‌شده ایمنی، قدرت روزافزون این شرکت‌ها و موافقت یا مخالفت آن‌ها با قواعد تازه است.</p>
+      <p><span class="label">چرا مهم است</span>نخستین بار است که هر پنج مدیر با هم در برابر یک کمیته قرار می‌گیرند، آن هم در حالی که هر دو حزب وعدهٔ یک قانون ملی هوش مصنوعی در ۲۰۲۷ را داده‌اند. گفته‌های آن‌ها می‌تواند قواعد آمریکا دربارهٔ آزمون، مسئولیت و استفاده از داده را شکل دهد.</p>
+      <p class="caveat">توجه: فهرست شاهدان از گزارش NYT است؛ کمیته هنوز اطلاعیهٔ رسمی منتشر نکرده است.</p>
+      <p class="source">منبع: <a href="https://thenextweb.com/news/ai-ceos-testify-congress-february-9-musk-altman-zuckerberg" target="_blank" rel="noopener">The Next Web</a> · ۲۹ دسامبر ۲۰۲۶; <a href="https://qz.com/musk-zuckerberg-altman-testify-congress-ai-hearing-122926" target="_blank" rel="noopener">Quartz</a> · ۲۹ دسامبر ۲۰۲۶; <a href="https://www.spokesman.com/stories/2026/dec/29/musk-altman-zuckerberg-amodei-to-testify-at-house-/" target="_blank" rel="noopener">The Spokesman-Review</a> · ۲۹ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">۰۴</span><span class="pill is">کتابخانه‌های دیجیتال · نشر علمی</span></div>
+      <h3>Nature و Springer Nature Link پس از پنج روز دوباره در دسترس‌اند؛ ارسال مقاله هنوز بسته است</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Springer Nature شامگاه ۲۹ دسامبر اعلام کرد nature.com و Springer Nature Link (نام تازهٔ SpringerLink) برگشته‌اند و همهٔ پژوهش‌های منتشرشده دوباره قابل خواندن و دریافت‌اند. انتشار مقاله‌های تازه باید همین هفته از سر گرفته شود و دربارهٔ ارسال مقاله‌های جدید «در روزهای آینده» خبر می‌دهد. در آزمون‌های CASRAI در همان روز، صفحه‌های مقاله باز می‌شدند اما دریافت PDF و سامانهٔ ارسال مقالهٔ Snapp هنوز کار نمی‌کردند.</p>
+      <p><span class="label">چرا مهم است</span>این دنبالهٔ خبر ۲۹ دسامبر ماست. قطعی پنج‌روزه نشان داد چه بخش بزرگی از سوابق علمی به سامانه‌های یک ناشر وابسته است، و بازگشت مرحله‌ای آن نمونهٔ خوبی برای برنامه‌ریزی تداوم خدمات کتابخانه است.</p>
+      <p class="caveat">توجه: Springer Nature هنوز نگفته رخداد چه بوده یا آیا دست‌نوشته‌های منتشرنشده و داوری‌ها افشا شده‌اند؛ فقط تکرار می‌کند که «شواهدی» از آسیب به سوابق پژوهشی وجود ندارد.</p>
+      <p class="source">منبع: <a href="https://www.newmediawire.com/news/springer-nature-restores-research-content-access-following-cybersecurity-incident-7092171" target="_blank" rel="noopener">Springer Nature press release (NewMediaWire)</a> · ۲۹ دسامبر ۲۰۲۶; <a href="https://casrai.org/news/nature-journals-back-online-pdfs-submission-down-2026" target="_blank" rel="noopener">CASRAI</a> · ۲۹ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۵</span><span class="pill ai">هوش مصنوعی · ابزارها · امنیت</span></div>
+      <h3>یک آسیب‌پذیری وب، کلید اصلی یک دروازهٔ هوش مصنوعی LiteLLM و کلیدی با بودجهٔ یک میلیون دلار را به مهاجم داد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>شرکت امنیتی Lupovis شرح می‌دهد که مهاجمی با آسیب‌پذیری React2Shell (CVE-2025-55182) در یک اپ Next.js در شرکتی ترکیه‌ای، کلید اصلی دروازهٔ LiteLLM را که کنار آن اجرا می‌شد خواند و یک «کلید مجازی» ۳۰ روزه با بودجهٔ یک میلیون دلار برای هر مدلی ساخت. مهاجم همچنین نُه کلید فعال برای Anthropic، OpenAI، Gemini، Replicate و ElevenLabs پیدا کرد. گروه دومی هم از طریق یک آسیب‌پذیری قدیمی‌تر تزریق SQL به دروازه‌های عمومی LiteLLM حمله کرد؛ اسکن‌ها هزاران سرور در دسترس پیدا کردند که برخی کلید پیش‌فرض داشتند.</p>
+      <p><span class="label">چرا مهم است</span>دروازه‌های هوش مصنوعی اکنون کلیدها و بودجهٔ مدل‌های زیادی را یک‌جا نگه می‌دارند، پس باید مانند یک سامانهٔ پرداخت از آن‌ها محافظت کرد. کلید اصلی را از سرورهای اپ دور نگه دارید و به هر اپ کلید جداگانه با سقف مشخص بدهید.</p>
+      <p class="caveat">توجه: یک میلیون دلار سقف خرج است، نه خرج تأییدشده. گزارش Lupovis مربوط به ۲۱ دسامبر است و در ۲۸ و ۲۹ دسامبر به‌طور گسترده بازتاب یافت.</p>
+      <p class="source">منبع: <a href="https://www.lupovis.io/blog/litellm-gateways-ai-provider-keys-two-crews" target="_blank" rel="noopener">Lupovis</a> · ۲۱ دسامبر ۲۰۲۶; <a href="https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html" target="_blank" rel="noopener">The Hacker News</a> · ۲۹ دسامبر ۲۰۲۶; <a href="https://pasqualepillitteri.it/en/news/49141/litellm-react2shell-master-key-stolen" target="_blank" rel="noopener">Pasquale Pillitteri</a> · ۲۸ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">۰۶</span><span class="pill is">شیوهٔ پژوهش · علم اطلاعات</span></div>
+      <h3>بررسی ۱٫۴ میلیون پیش‌چاپ: هوش مصنوعی شیوهٔ گزارش آمار در پژوهش را تغییر می‌دهد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Manuel Tonneau و هفت همکارش ۱٫۴ میلیون پیش‌چاپ و بیش از ۵۰۰ هزار داوری از ۲۰۲۲ تا ۲۰۲۶ را تحلیل کردند و دو آزمایش هم با عامل‌های هوش مصنوعی انجام دادند. ادعای پیش‌ثبت و روش‌هایی مانند تصحیح Holm در ۲۰۲۶ به‌شدت افزایش یافت، به‌ویژه در کارهایی که نشانهٔ استفاده از هوش مصنوعی داشتند، و داوری‌هایی که نشانهٔ هوش مصنوعی داشتند بیشتر این شیوه‌ها را می‌ستودند. اما طرح‌های پیش‌ثبت کمتر عمومی یا بایگانی شده بودند؛ به گفتهٔ یک گزارش، طرح‌های عمومی از ۷۳٪ در ۲۰۲۴ به ۲۱٪ در اواخر ۲۰۲۶ رسیده است.</p>
+      <p><span class="label">چرا مهم است</span>ابزارهای نوشتن و داوری با هوش مصنوعی ممکن است مقاله‌ها را روی کاغذ دقیق‌تر نشان دهند بی‌آن‌که بررسی واقعی پشت آن باشد. این برای ارزیابی پژوهش، فراداده و شیوهٔ راستی‌آزمایی روش‌ها در کتابخانه‌ها و مجله‌ها اهمیت دارد.</p>
+      <p class="caveat">توجه: این یک پیش‌چاپ است و هنوز داوری نشده و بیشتر مشاهده‌ای است. در ۱۸ دسامبر منتشر شد (بازبینی ۲۱ دسامبر) و در ۲۹ دسامبر در خبرها آمد.</p>
+      <p class="source">منبع: <a href="https://arxiv.org/abs/2612.31175" target="_blank" rel="noopener">arXiv 2612.31175</a> · ۱۸ دسامبر ۲۰۲۶; <a href="https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/" target="_blank" rel="noopener">The Decoder</a> · ۲۹ دسامبر ۲۰۲۶; <a href="https://letsdatascience.com/news/study-finds-ai-agents-reshaping-statistical-practice-in-prep-206d1dd7" target="_blank" rel="noopener">Let's Data Science</a> · دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">۰۷</span><span class="pill is">امنیت داده · تصمیم شرکت</span></div>
+      <h3>Proofpoint خرید ۶٫۳ میلیارد دلاری Varonis را برای کنترل دسترسی انسان‌ها و عامل‌های هوش مصنوعی به داده نهایی کرد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Proofpoint در ۲۸ دسامبر خرید نقدی شرکت امنیت دادهٔ Varonis را تکمیل کرد و سهام Varonis از Nasdaq خارج شد. شرکت می‌گوید هدف، ترکیب کشف و حکمرانی داده با کنترل شیوهٔ دسترسی انسان‌ها و عامل‌های هوش مصنوعی به داده در ابزارهای ابری، همکاری و هوش مصنوعی است.</p>
+      <p><span class="label">چرا مهم است</span>دانستن این‌که چه داده‌ای دارید و چه کسی، یا کدام عامل، به آن دسترسی دارد به بخش اصلی حکمرانی هوش مصنوعی تبدیل می‌شود. کم شدن فروشندگان مستقل در این بازار، گزینه‌های دانشگاه‌ها و نهادهای عمومی را هم تحت تأثیر قرار می‌دهد.</p>
+      <p class="source">منبع: <a href="https://www.globenewswire.com/news-release/2026/12/28/3427723/0/en/proofpoint-completes-acquisition-of-varonis.html" target="_blank" rel="noopener">Proofpoint press release (GlobeNewswire)</a> · ۲۸ دسامبر ۲۰۲۶; <a href="https://thenextweb.com/news/proofpoint-varonis-acquisition-completed-6-3bn" target="_blank" rel="noopener">The Next Web</a> · ۲۸ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۸</span><span class="pill field">خدمات فناوری اطلاعات · امنیت</span></div>
+      <h3>انتشار اکسپلویت «Halo2Shell» سکوی میز خدمت HaloPSA را از دسترس خارج کرد؛ حمله‌ها آغاز شد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>در ۲۷ دسامبر یک پژوهشگر مستقل زنجیره‌ای از اکسپلویت بدون نیاز به ورود برای HaloPSA منتشر کرد؛ سکوی تیکت و میز خدمت که تیم‌های فناوری اطلاعات و ارائه‌دهندگان خدمات مدیریت‌شده از آن استفاده می‌کنند. Halo همان شب همهٔ مشتریان میزبانی‌شده را از دسترس خارج کرد و تا صبح ۲۸ دسامبر آن‌ها را وصله و دوباره فعال کرد (نسخه‌های اصلاح‌شده 2.250.115 و 2.264.9). Huntress چند ساعت بعد نخستین تلاش‌های واقعی حمله را دید و به کاربرانی که خودشان میزبانی می‌کنند توصیه می‌کند تا نصب وصله آفلاین بمانند.</p>
+      <p><span class="label">چرا مهم است</span>سامانه‌های میز خدمت کلیدهای اتصال به Microsoft 365 و ابزارهای مدیریت از راه دور را نگه می‌دارند، پس یک آسیب‌پذیری می‌تواند شبکه‌های بسیاری از مشتریان را باز کند. این ماجرا بحث انتشار اکسپلویت پیش از وجود وصله را هم دوباره پیش می‌کشد.</p>
+      <p class="caveat">توجه: هنگام انتشار گزارش Huntress هنوز CVE تعیین نشده بود. Huntress بهره‌برداری محدودی در یک سازمان دید و شاهدی از اجرای کد در آن‌جا پیدا نکرد.</p>
+      <p class="source">منبع: <a href="https://huntress.com/blog/halo2shell-halopsa" target="_blank" rel="noopener">Huntress</a> · ۲۷ دسامبر ۲۰۲۶، به‌روزشده ۲۸ دسامبر ۲۰۲۶; <a href="https://bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks" target="_blank" rel="noopener">BleepingComputer</a> · ۲۸ دسامبر ۲۰۲۶</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>ارزش دنبال کردن</h2>
+  <ul class="watch">
+    <li><strong>بررسی دستگاه در Claude Desktop: حذف تأیید شد، اما جزئیات هنوز کم است</strong>توسعه‌دهندگانی که ماژول «Umber Finch» را پیدا کردند می‌گویند این ماژول از نسخهٔ 20.3155.2 Claude Desktop حذف شده است. برخی رسانه‌ها از یادداشت پشتیبانی Anthropic نقل می‌کنند که آزمون روی کمتر از ۱۰٪ حساب‌ها از ۱۵ تا ۲۷ دسامبر اجرا شده و داده‌ها در حال حذف‌اند؛ ما نتوانستیم آن یادداشت را باز کنیم و تأیید کنیم. <a href="https://unite.ai/liteloadercc-verifies-umber-finch-removal-from-claude-desktop" target="_blank" rel="noopener">Unite.AI</a> · ۲۸ دسامبر ۲۰۲۶</li>
+    <li><strong>Ansible Galaxy: نخستین بررسی مستقل collection دست‌کاری‌شده‌ای پیدا نکرد، اما هنوز خیال‌ها راحت نیست</strong>StepSecurity ۱٬۰۲۶ نسخهٔ collection منتشرشده از ۷ تا ۲۶ دسامبر را مقایسه کرد و تغییر مخربی نیافت، اما برخی فایل‌ها بازیابی نشدند و برای بازگشت Galaxy تاریخی اعلام نشده است. <a href="https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure" target="_blank" rel="noopener">StepSecurity</a> · ۲۸ دسامبر ۲۰۲۶</li>
+    <li><strong>شکایت ایالت‌های آمریکا دربارهٔ ایمنی هوش مصنوعی: مهلت پاسخ شرکت‌ها ۳۰ دسامبر است</strong>در پروندهٔ Rhode Island v. OpenAI Foundation، چهار ایالت خواهان بررسی ایمنی بیرونی پیش از عرضهٔ مدل‌های پرخطر تازه‌اند؛ کارکنان پیشین ایمنی OpenAI و Anthropic اظهارنامهٔ سوگندخورده داده‌اند. شرکت‌ها این ادعاها را رد می‌کنند. <a href="https://stockanalysis.com/news/former-staff-openai-anthropic-safety-filings/" target="_blank" rel="noopener">StockAnalysis</a> · ۲۰ دسامبر ۲۰۲۶</li>
+  </ul>
+</section>
+
+<section>
+  <h2>سه ویدیوی برتر</h2>
+  <p class="note">امروز هم YouTube بررسی مستقیم را مسدود کرد. تاریخ‌ها و بازدیدها تا جای ممکن از صفحه‌های دیگر آمده‌اند؛ هر چه را نتوانستیم بررسی کنیم «تأیید نشده» نوشته‌ایم.</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
+      <h3>Claude Engineering Lead: "Stop Using Claude Like It's 2024"</h3>
+      <div class="facts"><span><b>کانال:</b> Silicon Valley Girl (Marina Mogilko)، گفت‌وگو با Felix Rieseberg از Anthropic</span><span><b>تاریخ انتشار:</b> حدود ۲۰ اکتبر ۲۰۲۶ (تأیید نشده)</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>سرپرست مهندسی Claude.ai، Cowork و Claude Desktop توضیح می‌دهد هر روز چگونه با Claude کار می‌کند: ساختن نمونه‌های اولیهٔ فراوان، استفاده از جلسه‌های جداگانهٔ «منتقد» برای یافتن خطا، و دادن هدف‌های بزرگ‌تر به Claude به‌جای دستورهای نقش‌محور. او پیشنهاد می‌کند با اپ دسکتاپ و مرورگر داخلی آن شروع کنید و connectorها را فقط وقتی اضافه کنید که یک روند کاری مفید بودنش ثابت شد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>از زبان کسی است که خود Claude Desktop را می‌سازد، پس نشان می‌دهد این ابزار برای چه کاری طراحی شده، نه ترفندهای یک تولیدکنندهٔ محتوا.</p>
+      <button type="button" class="yt" data-id="D-SVFneJ_Nk" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/D-SVFneJ_Nk/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=D-SVFneJ_Nk" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://marinamogilko.co/episode/D-SVFneJ_Nk/" target="_blank" rel="noopener">صفحهٔ قسمت</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">ویرایش ویدیو با Claude</span></div>
+      <h3>Jerad Hill: Claude Code edits a full YouTube video (exact title not confirmed)</h3>
+      <div class="facts"><span><b>کانال:</b> Jerad Hill</span><span><b>تاریخ انتشار:</b> اوایل دسامبر ۲۰۲۶ (مقالهٔ همراه ۸ دسامبر؛ تاریخ ویدیو تأیید نشده)</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>یک تولیدکنندهٔ محتوا نشان می‌دهد Claude Code چگونه فیلم واقعی او از سه دوربین را تدوین می‌کند: هم‌گام‌سازی منابع با صدا، حذف تکرارها و سکوت‌ها بر اساس متن گفتار، تعویض زاویه‌ها و خروجی گرفتن یک خط زمانی Premiere Pro با نشانگرهای فصل. سپس کلیپ‌های کوتاه با زیرنویس پیشنهاد می‌دهد و تصویرهای بندانگشتی می‌سازد، و او بازبینی نهایی و اصلاح رنگ را انجام می‌دهد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>یک روند تولید واقعی و صادقانه است که نشان می‌دهد Claude کجا وقت صرفه‌جویی می‌کند و کجا هنوز انسان باید تدوین را اصلاح کند.</p>
+      <button type="button" class="yt" data-id="rZ23jlFkeig" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/rZ23jlFkeig/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=rZ23jlFkeig" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://jeradhill.com/claude-code-video-editing/" target="_blank" rel="noopener">نسخهٔ نوشتاری</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">ساخت عامل‌های هوش مصنوعی با Claude</span></div>
+      <h3>Rethinking Claude Code Best Practices</h3>
+      <div class="facts"><span><b>کانال:</b> AI Engineer (ارائهٔ Lydia Hallie از Anthropic؛ کانال تأیید نشده)</span><span><b>تاریخ انتشار:</b> نوامبر ۲۰۲۶ (گزارش‌های نوشتاری ۱۶ و ۲۷ نوامبر؛ روز دقیق تأیید نشده)</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>یک مهندس Anthropic توضیح می‌دهد چگونه از تأیید تک‌تک گام‌های یک عامل برنامه‌نویسی به اجرای جلسه‌های طولانی و خودبررسی‌کنندهٔ متعدد برسیم. او auto mode، قواعد منع برای کارهای برگشت‌ناپذیر، sandbox و جلسه‌های ابری یک‌بارمصرف، و hookها و آزمون‌هایی را که عامل را به بررسی کار خود وادار می‌کنند پوشش می‌دهد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>راهنمای مشخص و رسمی برای تعیین مرزهای امن برای عامل‌ها می‌دهد؛ همان چیزی که در بسیاری از خبرهای امنیتی امروز درست کار نکرده است.</p>
+      <button type="button" class="yt" data-id="vlfCjWuv4es" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/vlfCjWuv4es/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=vlfCjWuv4es" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://www.developersdigest.tech/blog/lydia-hallie-rethinking-claude-code-best-practices-ai-engineer-2026" target="_blank" rel="noopener">یادداشت‌های ارائه</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>گردآوری‌شده با جست‌وجوی وب در ۳۰ دسامبر ۲۰۲۶. خلاصه‌ها با کلمات خود عامل نوشته شده‌اند؛ برای گزارش کامل روی پیوندها کلیک کنید.</footer>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<script>
+(function () {
+  var en = document.getElementById("content-en");
+  var fa = document.getElementById("content-fa");
+  var bEn = document.getElementById("btn-en");
+  var bFa = document.getElementById("btn-fa");
+  function show(lang) {
+    var isFa = lang === "fa";
+    en.hidden = isFa;
+    fa.hidden = !isFa;
+    bEn.setAttribute("aria-pressed", String(!isFa));
+    bFa.setAttribute("aria-pressed", String(isFa));
+    document.documentElement.lang = isFa ? "fa" : "en";
+    try { localStorage.setItem("digest-lang", lang); } catch (e) {}
+  }
+  bEn.addEventListener("click", function () { show("en"); });
+  bFa.addEventListener("click", function () { show("fa"); });
+  var saved = null;
+  try { saved = localStorage.getItem("digest-lang"); } catch (e) {}
+  show(saved === "en" ? "en" : "fa");
+})();
+
+(function () {
+  document.querySelectorAll("button.yt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.className = "yt-frame";
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+      f.title = b.getAttribute("aria-label");
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+})();
+
+(function () {
+  var hues = [215, 160, 280, 25, 340, 195, 95];
+  var d = document.body.getAttribute("data-date") || "";
+  var t = Date.parse(d + "T00:00:00Z");
+  var day = isNaN(t) ? 0 : Math.floor(t / 86400000);
+  document.documentElement.style.setProperty("--h", hues[day % hues.length]);
+  var seed = day * 2654435761 >>> 0;
+  function rnd() { seed = (seed + 0x6D2B79F5) >>> 0; var x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }
+  var c = document.getElementById("hero-art");
+  if (!c || !c.getContext) return;
+  function draw() {
+    var s0 = day * 2654435761 >>> 0; seed = s0;
+    var r = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+    c.width = w * r; c.height = h * r;
+    var g = c.getContext("2d"); g.scale(r, r); g.clearRect(0, 0, w, h);
+    for (var i = 0; i < 16; i++) {
+      g.beginPath(); g.arc(rnd() * w, rnd() * h, 10 + rnd() * 70, 0, Math.PI * 2);
+      g.fillStyle = "rgba(255,255,255," + (0.04 + rnd() * 0.12) + ")"; g.fill();
+    }
+    for (var k = 0; k < 7; k++) {
+      var amp = 8 + rnd() * 28, freq = 0.004 + rnd() * 0.012, ph = rnd() * 6.3, y0 = h * (0.15 + rnd() * 0.7);
+      g.beginPath();
+      for (var x = 0; x <= w; x += 4) { var y = y0 + Math.sin(x * freq + ph) * amp + Math.sin(x * freq * 2.3 + ph) * amp * 0.3; if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+      g.strokeStyle = "rgba(255,255,255," + (0.18 + rnd() * 0.3) + ")"; g.lineWidth = 1 + rnd() * 2; g.stroke();
+    }
+  }
+  draw();
+  var to; window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(draw, 150); });
+})();
+</script>
+</body>
+</html>
