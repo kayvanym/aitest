@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News digest 31 Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column, dated masthead with a language switch, stacked cards with a coloured category stripe. */
+:root {
+  --bg: #f3f5f8; --surface: #ffffff; --ink: #17212c; --muted: #586473; --line: #dbe1e8; --accent: #1d5bb8;
+  --cat-ai: #4a3fc4; --cat-ai-bg: #ecebfb; --cat-is: #0d7468; --cat-is-bg: #e2f3f0;
+  --cat-field: #9a5a00; --cat-field-bg: #fbf0dc; --cat-video: #b02a4c; --cat-video-bg: #fbe6ec;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-fa: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+    --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+    --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+  --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+  --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+  color-scheme: dark;
+}
+
+/* Daily colour: --h (hue) is set by the script from the digest date. */
+:root { --h: 215; --bg: hsl(var(--h) 30% 96%); --accent: hsl(var(--h) 65% 38%); --hero-a: hsl(var(--h) 70% 42%); --hero-b: hsl(calc(var(--h) + 45) 70% 55%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); } }
+:root[data-theme="dark"] { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.page { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 24px; }
+.switch { display: flex; gap: 8px; justify-content: flex-end; }
+.switch button {
+  font: 600 0.9rem var(--font-body); padding: 6px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.switch button[lang="fa"] { font-family: var(--font-fa); }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang { display: flex; flex-direction: column; gap: 40px; }
+.lang[hidden] { display: none; }
+.lang[lang="fa"] { font-family: var(--font-fa); line-height: 1.9; }
+.lang[lang="fa"] h1, .lang[lang="fa"] h2, .lang[lang="fa"] h3 { font-family: var(--font-fa); font-weight: 700; letter-spacing: 0; }
+.lang[lang="fa"] .label { text-transform: none; letter-spacing: 0; }
+header.masthead { border-bottom: 3px solid var(--ink); padding-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
+.masthead h1 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.masthead .hello { margin: 0; font-size: 1.15rem; color: var(--accent); font-weight: 600; }
+.masthead .date { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.masthead .archive { font-size: 0.9rem; }
+.overview { font-size: 1.1rem; margin: 0; }
+.note { margin: 0; color: var(--muted); font-size: 0.9rem; border-inline-start: 3px solid var(--line); padding-inline-start: 12px; }
+section { display: flex; flex-direction: column; gap: 16px; }
+section > h2 { font-family: var(--font-display); font-size: 1.45rem; margin: 0; text-wrap: balance; }
+.cards { display: flex; flex-direction: column; gap: 16px; list-style: none; margin: 0; padding: 0; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--stripe, var(--line));
+  border-radius: 8px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.card.ai { --stripe: var(--cat-ai); } .card.is { --stripe: var(--cat-is); }
+.card.field { --stripe: var(--cat-field); } .card.video { --stripe: var(--cat-video); }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.pill { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; padding: 3px 10px; border-radius: 999px; }
+.lang[lang="fa"] .pill { letter-spacing: 0; font-size: 0.8rem; }
+.pill.ai { color: var(--cat-ai); background: var(--cat-ai-bg); } .pill.is { color: var(--cat-is); background: var(--cat-is-bg); }
+.pill.field { color: var(--cat-field); background: var(--cat-field-bg); } .pill.video { color: var(--cat-video); background: var(--cat-video-bg); }
+.card h3 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.35; margin: 0; text-wrap: balance; }
+.card p { margin: 0; }
+.label { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); display: block; margin-bottom: 2px; }
+.caveat { color: var(--muted); font-size: 0.92rem; }
+.source { border-top: 1px solid var(--line); padding-top: 10px; font-size: 0.88rem; color: var(--muted); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.9rem; color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 600; }
+.watch { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.watch li { background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; padding: 14px 18px; }
+.watch strong { display: block; margin-bottom: 2px; }
+.archive-list { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 24px; }
+.archive-list h2 { font-size: 1.1rem; margin: 0; }
+.archive-list h2 .fa, .archive-list .fa { font-family: var(--font-fa); }
+.archive-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.archive-list a { display: inline-block; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; text-decoration: none; font-variant-numeric: tabular-nums; }
+.yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; }
+.yt img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.9; transition: opacity .2s; }
+.yt:hover img, .yt:focus-visible img { opacity: 1; }
+.yt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.yt .play { position: absolute; inset: 0; margin: auto; width: 68px; height: 48px; border-radius: 12px; background: rgba(204,0,0,.92); display: grid; place-items: center; }
+.yt .play::after { content: ""; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+.yt-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; display: block; }
+.hero { position: relative; height: 170px; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.quote { margin: 0; padding: 16px 20px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--accent); display: flex; flex-direction: column; gap: 6px; }
+.quote .q-label { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+.quote p { margin: 0; font-size: 1.15rem; line-height: 1.7; }
+.quote cite { font-style: normal; color: var(--muted); font-size: 0.88rem; }
+.icon-tile { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+.icon-tile svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card.ai .icon-tile { background: var(--cat-ai-bg); color: var(--cat-ai); }
+.card.is .icon-tile { background: var(--cat-is-bg); color: var(--cat-is); }
+.card.field .icon-tile { background: var(--cat-field-bg); color: var(--cat-field); }
+.poems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.poems .quote p { font-size: 1.02rem; }
+@media (max-width: 720px) { .poems { grid-template-columns: 1fr; } }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 480px) { .page { padding: 24px 16px 48px; } .card { padding: 16px; } }
+</style>
+</head>
+<body data-date="2026-12-31">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15.5 14.5h2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+</svg>
+
+<div class="page">
+
+<div class="switch" role="group" aria-label="Language">
+  <button type="button" id="btn-en" lang="en" aria-pressed="false">English</button>
+  <button type="button" id="btn-fa" lang="fa" aria-pressed="true">فارسی</button>
+</div>
+
+<div class="hero" aria-hidden="true"><canvas id="hero-art"></canvas></div>
+
+
+
+<!-- ===================== ENGLISH ===================== -->
+<div class="lang" lang="en" dir="ltr" id="content-en" hidden>
+
+<header class="masthead">
+  <p class="hello">Hello Kayvan,</p>
+  <h1>News digest</h1>
+  <div class="date">Thursday 31 December 2026</div>
+  <a class="archive" href="../index.html#archive">All digests</a>
+</header>
+
+<section>
+  <h2>Poems of the day</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">Rumi</span>
+      <p>When reason tried to explain it, it fell asleep like a donkey stuck in mud;<br>only love itself could explain love and being a lover.</p>
+      <cite>Rumi, Masnavi, Book 1 (13th century) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Saadi</span>
+      <p>Whoever shares no bread with others while alive<br>will have no name spoken once he is dead.</p>
+      <cite>Saadi, Golestan (1258) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Hafez</span>
+      <p>Come, for the palace of hope is built on weak ground;<br>bring wine, for the foundation of life is built on the wind.</p>
+      <cite>Hafez, Divan (14th century) · our own translation</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Overview</h2>
+  <p class="overview">On the last day of 2026 the main themes are data rights and accountability. The New York Times reports that SpaceX engineers used Anthropic's Claude for more than a year to help train Grok, and Italy's data protection authority says it received more breach reports in two months than in all of 2025. Courts and regulators are also drawing lines for AI: a Delhi court threw out a judgment drafted with AI, India's central bank asks who answers for AI agents' mistakes, and China's police tell companies to stop automatic bank payments after AI-assisted thefts. In research, an anonymous 18-million-line Lean proof of part of the Langlands programme is passing its first machine checks.</p>
+  <p class="note">It is a quiet holiday week; some items began on 29 December and each card shows its dates. No important new item about digital libraries or information retrieval was found today; the Springer Nature recovery has no new official update since our last digest.</p>
+</section>
+
+<section>
+  <h2>News</h2>
+  <ol class="cards">
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">01</span><span class="pill ai">Artificial intelligence · data rights</span></div>
+      <h3>NYT: SpaceX engineers used Claude for over a year to help train Grok; Musk disputes parts of the story</h3>
+      <p><span class="label">What happened</span>The New York Times reported on 30 December that SpaceX engineers used Anthropic's Claude models to produce training material for Grok for more than a year, including a project meant to collect a million Claude coding examples that stopped at about 100,000. After Anthropic complained last month, SpaceX ended the access; the NYT also says Anthropic won the right to check how SpaceX uses its models. Elon Musk says he cut off Claude himself over a dispute about data and calls the amount used "microscopic", but did not deny that Claude output was used in training.</p>
+      <p><span class="label">Why it matters</span>Training one model on another company's model output ("distillation") is a growing question of data ownership and terms of service. It shows why provenance records for training data are becoming a core governance task.</p>
+      <p class="caveat">Note: Anthropic declined to comment, and SpaceX and Tesla did not answer the NYT before publication. Musk's claim of a new Tesla–Anthropic deal has not been confirmed by either company.</p>
+      <p class="source">Source: <a href="https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation" target="_blank" rel="noopener">The Next Web (summarising the NYT)</a> · 30 Dec 2026; <a href="https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/" target="_blank" rel="noopener">Engadget</a> · 30 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">02</span><span class="pill is">Data protection · GDPR</span></div>
+      <h3>Italy's privacy authority got more breach reports in two months than in all of 2025</h3>
+      <p><span class="label">What happened</span>The Garante said on 30 December that it received more than 2,800 personal-data breach notifications between 1 November and 30 December 2026, compared with 2,415 in the whole of 2025. About 2,500 came through its online service and about 300 by certified email, which is not an accepted channel. Authorities in the Netherlands and Austria have reported similar jumps in recent weeks.</p>
+      <p><span class="label">Why it matters</span>A seven-fold rise in reports puts pressure on regulators and on the 72-hour reporting process under GDPR. It is a strong signal for incident-response planning in universities and public bodies.</p>
+      <p class="caveat">Note: The statement gives no sectors, causes or numbers of people affected, and "breach" includes lost devices and human error, not only attacks. The per-day comparison is a reporter's calculation.</p>
+      <p class="source">Source: <a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10343681" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a> · 30 Dec 2026; <a href="https://www.milanofinanza.it/news/privacy-oltre-2-500-data-breach-in-due-mesi-allarme-del-garante-superato-il-totale-del-2025-202612301826246901" target="_blank" rel="noopener">Milano Finanza</a> · 30 Dec 2026; <a href="https://pasqualepillitteri.it/en/news/50699/italy-data-breach-notifications-record-2026" target="_blank" rel="noopener">Pasquale Pillitteri</a> · 30 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">03</span><span class="pill field">Law · courts</span></div>
+      <h3>Delhi High Court throws out a judgment drafted with AI and says a "judge in the loop" is mandatory</h3>
+      <p><span class="label">What happened</span>Justices Prathiba M. Singh and Dinesh Bhatt set aside a ₹1.08 crore commercial-court decree against Akasa Air's operator, because the trial judgment cited the same Supreme Court case for two contradictory points, a sign of AI use without real checking. The case goes back to another judge. The court said judges may use AI for research and even drafting, but must verify everything before signing, must not upload case files to public AI tools, and must keep the decision itself.</p>
+      <p><span class="label">Why it matters</span>It is a clear court rule for human oversight of AI in a high-stakes information process. The same principles apply to any official document drafted with AI.</p>
+      <p class="caveat">Note: The ruling is reported by legal news sites; the High Court's exact judgment date is not given in these reports.</p>
+      <p class="source">Source: <a href="https://www.barandbench.com/news/litigation/delhi-high-court-sets-aside-108-crore-decree-against-akasa-air-after-trial-court-used-ai" target="_blank" rel="noopener">Bar and Bench</a> · 29 Dec 2026; <a href="https://lawbeat.in/news-updates/delhi-hc-sets-aside-akasa-air-decree-ai-use-judgment-1665670" target="_blank" rel="noopener">LawBeat</a> · Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">04</span><span class="pill ai">Artificial intelligence · research</span></div>
+      <h3>Anonymous 18-million-line Lean proof claims a big part of the Langlands programme; first checks pass</h3>
+      <p><span class="label">What happened</span>An anonymous GitHub account ("constantterm") posted about 18 million lines of Lean code that claim to prove Langlands reciprocity for general linear groups over number fields, and also the grand Riemann hypothesis. MIT's Andrew Sutherland is running eight independent machine checks with help from Claude Code: by 29–30 December five had passed, none had rejected the proof, and two could not finish because the files are too large. Scientific American reports that AI was used, but no model or author has been confirmed.</p>
+      <p><span class="label">Why it matters</span>A machine check confirms the logic, not that the 37,779 lines of definitions mean what their names say, so human experts must still read them. It is a new test case for how science verifies, credits and archives huge AI-made proofs.</p>
+      <p class="caveat">Note: The work is unfinished and the author is unknown; a code comment names Anthropic mathematician Levent Alpöge, but he has not claimed it.</p>
+      <p class="source">Source: <a href="https://thenextweb.com/news/anonymous-langlands-proof-github-18-million-lines-lean" target="_blank" rel="noopener">The Next Web</a> · 30 Dec 2026; <a href="https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai" target="_blank" rel="noopener">Scientific American</a> · Dec 2026; <a href="https://casrai.org/news/anonymous-ai-proof-langlands-riemann-lean-audit-2026" target="_blank" rel="noopener">CASRAI</a> · 29 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-wallet"/></svg></span><span class="num">05</span><span class="pill field">Security · payments</span></div>
+      <h3>China's police tell companies to stop automatic bank payments after AI-assisted thefts</h3>
+      <p><span class="label">What happened</span>On 29 December the Criminal Investigation Bureau of China's Ministry of Public Security recommended seven measures for companies that connect their systems directly to banks. They include fixing vulnerabilities, turning off unneeded remote access, confirming payments manually instead of automatically, allowing transfers only to approved recipients, stopping automated payments outside office hours, and setting transfer limits. The advice follows attacks in which hackers used AI tools to find weaknesses and send false payment orders.</p>
+      <p><span class="label">Why it matters</span>This follows our item of 27 December. It is one of the first official responses that asks organisations to put humans back into automated financial workflows because of AI-driven attacks.</p>
+      <p class="source">Source: <a href="https://www.channelnewsasia.com/east-asia/china-firms-boost-cybersecurity-ai-hacking-6741141" target="_blank" rel="noopener">CNA</a> · 29 Dec 2026; <a href="https://www.aiaffairs.com/government/china-ministry-cybersecurity-ai-payment-attacks/" target="_blank" rel="noopener">AI Affairs</a> · 29 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">06</span><span class="pill ai">Artificial intelligence · governance</span></div>
+      <h3>India's central bank asks who is responsible when an AI agent makes a mistake</h3>
+      <p><span class="label">What happened</span>The Reserve Bank of India's annual "Report on Trend and Progress of Banking in India 2025-26", released on 29 December, asks how banks can hold AI agents accountable, protect them from manipulation and monitor them at machine speed. It says banks' monitoring must tell apart actions a customer authorised from transactions an agent started with valid credentials, and that customers should know whether they deal with a person or a machine. Its voluntary AI guidance asks banks to limit what agents can do alone and to say when a human must step in.</p>
+      <p><span class="label">Why it matters</span>Logging who, or which agent, did what is becoming a basic requirement for information systems in regulated sectors.</p>
+      <p class="caveat">Note: We could not open the RBI report itself; this summary is based on news reports.</p>
+      <p class="source">Source: <a href="https://www.aiaffairs.com/government/rbi-autonomous-ai-agents-banking-accountability/" target="_blank" rel="noopener">AI Affairs</a> · 30 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="num">07</span><span class="pill field">Jobs · companies</span></div>
+      <h3>Meta's AI chief apologises after leaked audio in which he says AI will build businesses better than humans</h3>
+      <p><span class="label">What happened</span>The New York Times obtained a 45-minute recording from a private summer retreat in which Alexandr Wang, Meta's chief AI officer, says AI will be better than people at building businesses, warns that a few tech giants could "siphon" wealth from everyone else, and uses an offensive slur. On 29–30 December Wang wrote that his words were "totally dumb and wrong" and apologised, but said the excerpts lacked context.</p>
+      <p><span class="label">Why it matters</span>It shows a gap between what AI leaders say in public about jobs and what they say in private. Students and staff planning careers in information systems follow these signals closely.</p>
+      <p class="source">Source: <a href="https://decrypt.co/385846/meta-ai-chief-apologizes-leaked-audio-reveals" target="_blank" rel="noopener">Decrypt</a> · 30 Dec 2026; <a href="https://www.foxbusiness.com/technology/meta-ai-chief-apologizes-dumb-wrong-language-after-leaked-audio-surfaces" target="_blank" rel="noopener">Fox Business</a> · Dec 2026</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>Worth watching</h2>
+  <ul class="watch">
+    <li><strong>Claude Desktop device check: Anthropic support note now cited directly</strong>Newsletters now link an Anthropic support article saying the anti-fraud test reached fewer than 10% of Claude Desktop accounts from 15 to 27 December, collected hardware, disk-encryption and VPN details, did not read chats, and that the data is being deleted except where law requires keeping it. We still could not open the note ourselves. <a href="https://samonai.substack.com/p/ai-brief-december-30-2026" target="_blank" rel="noopener">Sam on AI</a> · 30 Dec 2026</li>
+    <li><strong>States' AI safety lawsuit reaches its first deadline</strong>In Rhode Island v. OpenAI Foundation, the companies' first replies were due on 30 December; sworn statements from seven former OpenAI and Anthropic staff are now public. We found no report yet of what the companies filed. <a href="https://www.courtlistener.com/docket/75520540/state-of-rhode-island-v-openai-foundation/" target="_blank" rel="noopener">CourtListener docket</a> · updated Dec 2026</li>
+    <li><strong>Pushback on 30-day data retention for Claude Opus 5.6</strong>Self-serve API customers' data for Opus 5.6 is kept for 30 days to detect multi-session attacks, even where they expected zero retention; enterprise customers can still get ZDR. Some business users say this breaks their data-governance promises. <a href="https://claude.com/changelog/claude-opus-5-6-data-retention" target="_blank" rel="noopener">Anthropic changelog</a> · 21 Dec 2026, updated 22 Dec</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Top 3 videos</h2>
+  <p class="note">YouTube blocked direct checks again today. Dates and views come from other pages where possible; anything we could not check says "not confirmed".</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
+      <h3>Skill Leap AI: Claude's new office tools (docs, sheets, slides) in practice (exact title not confirmed)</h3>
+      <div class="facts"><span><b>Channel:</b> Skill Leap AI</span><span><b>Published:</b> mid-November 2026 (embedded in an article of 18 Nov; video date not confirmed)</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>A hands-on tour of using Claude as a full work app: turning one project prompt into a whiteboard timeline, then a tracker with statuses and formulas, a six-slide deck with speaker notes and a 12-month forecast. It also shows live sharing of a sheet with a colleague and a short data story built from real data.</p>
+      <p><span class="label">Why it is worth watching</span>It shows concrete, everyday office use cases for the Claude app instead of coding demos, from a long-running tutorial channel.</p>
+      <button type="button" class="yt" data-id="05u-fDAC014" aria-label="Play video"><img src="https://i.ytimg.com/vi/05u-fDAC014/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=05u-fDAC014" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://www.geeky-gadgets.com/claude-office-suite/" target="_blank" rel="noopener">written summary</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">Editing video with Claude</span></div>
+      <h3>Jon Law: three real demos of editing YouTube videos with Claude Code (exact title not confirmed)</h3>
+      <div class="facts"><span><b>Channel:</b> Jon Law</span><span><b>Published:</b> before 30 Nov 2026 (exact date not confirmed)</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>In about 18 minutes, Claude Code cleans up a raw talking-head recording (cutting retakes, filler words and pauses by almost half, then adding captions and music), builds a 30-second product ad from a few photos, and cuts one finished video into three vertical clips plus a LinkedIn post. The edits run through an editing app connected to Claude Code by MCP, with export to Premiere Pro, DaVinci Resolve or Final Cut.</p>
+      <p><span class="label">Why it is worth watching</span>It splits the work into checkable steps, which is a good model for keeping a human in control of AI editing.</p>
+      <button type="button" class="yt" data-id="MhtfhZTVx6o" aria-label="Play video"><img src="https://i.ytimg.com/vi/MhtfhZTVx6o/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=MhtfhZTVx6o" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://chatcut.io/blog/edit-youtube-videos-with-claude-code-workflow" target="_blank" rel="noopener">demo notes (vendor blog)</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">Creating AI agents with Claude</span></div>
+      <h3>Lessons from building agents on the Claude Platform</h3>
+      <div class="facts"><span><b>Channel:</b> Claude (Anthropic's official channel)</span><span><b>Published:</b> 24 Nov 2026</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>Three Anthropic team members behind Claude Managed Agents explain why they rebuilt the platform three times before release, and how they separate the "brain" (Claude and its harness) from the "hands" (sandboxes and tools). They cover multi-agent workflows, keeping costs under control as models change, and how agent memory and "dreaming" work.</p>
+      <p><span class="label">Why it is worth watching</span>It is first-hand design advice from the people who build Anthropic's agent platform.</p>
+      <button type="button" class="yt" data-id="8Aoq6mJeAXI" aria-label="Play video"><img src="https://i.ytimg.com/vi/8Aoq6mJeAXI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=8Aoq6mJeAXI" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://news.sulat.com/2026/11/25/claude-managed-agents-lessons/" target="_blank" rel="noopener">talk notes</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>Collected by web search on 31 December 2026. Summaries are written in the agent's own words; follow the links for the full reports.</footer>
+</div>
+
+
+
+<!-- ===================== FARSI ===================== -->
+<div class="lang" lang="fa" dir="rtl" id="content-fa">
+
+<header class="masthead">
+  <p class="hello">سلام کیوان،</p>
+  <h1>خلاصهٔ اخبار</h1>
+  <div class="date">پنجشنبه ۳۱ دسامبر ۲۰۲۶</div>
+  <a class="archive" href="../index.html#archive">همهٔ خلاصه‌ها</a>
+</header>
+
+<section>
+  <h2>شعرهای روز</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">مولوی</span>
+      <p>عقل در شرحش چو خر در گل بخفت<br>شرح عشق و عاشقی هم عشق گفت</p>
+      <cite>مولوی، مثنوی معنوی، دفتر اول (سدهٔ سیزدهم میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">سعدی</span>
+      <p>هر که در زندگانی نانش نخورند،<br>چون بمیرد نامش نبرند.</p>
+      <cite>سعدی، گلستان (۱۲۵۸ میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">حافظ</span>
+      <p>بیا که قصر امل سخت سست‌بنیاد است<br>بیار باده که بنیاد عمر بر باد است</p>
+      <cite>حافظ، دیوان (سدهٔ چهاردهم میلادی)</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>نگاه کلی</h2>
+  <p class="overview">در آخرین روز ۲۰۲۶، موضوع اصلی حق مالکیت داده و پاسخ‌گویی است. New York Times گزارش می‌دهد مهندسان SpaceX بیش از یک سال از Claude ساختهٔ Anthropic برای آموزش Grok کمک گرفته‌اند، و نهاد حفاظت از دادهٔ ایتالیا می‌گوید در دو ماه بیش از کل سال ۲۰۲۵ گزارش نشت داده دریافت کرده است. دادگاه‌ها و ناظران هم برای هوش مصنوعی مرز تعیین می‌کنند: دادگاهی در دهلی حکمی را که با هوش مصنوعی نوشته شده بود باطل کرد، بانک مرکزی هند می‌پرسد چه کسی پاسخ‌گوی خطای عامل‌های هوش مصنوعی است، و پلیس چین پس از سرقت‌های مبتنی بر هوش مصنوعی از شرکت‌ها می‌خواهد پرداخت خودکار بانکی را متوقف کنند. در پژوهش، یک اثبات ناشناس ۱۸ میلیون خطی به زبان Lean دربارهٔ بخشی از برنامهٔ Langlands نخستین بررسی‌های ماشینی را با موفقیت می‌گذراند.</p>
+  <p class="note">این هفته به‌خاطر تعطیلات آرام است؛ برخی خبرها از ۲۹ دسامبر آغاز شده‌اند و تاریخ‌ها روی هر کارت آمده است. امروز خبر مهم تازه‌ای دربارهٔ کتابخانه‌های دیجیتال یا بازیابی اطلاعات پیدا نشد؛ از بازگشت Springer Nature هم از آخرین خلاصهٔ ما به این سو خبر رسمی تازه‌ای نیامده است.</p>
+</section>
+
+<section>
+  <h2>اخبار</h2>
+  <ol class="cards">
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-building"/></svg></span><span class="num">۰۱</span><span class="pill ai">هوش مصنوعی · حق مالکیت داده</span></div>
+      <h3>NYT: مهندسان SpaceX بیش از یک سال از Claude برای آموزش Grok کمک گرفتند؛ Musk بخش‌هایی از گزارش را رد می‌کند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>New York Times در ۳۰ دسامبر گزارش داد که مهندسان SpaceX بیش از یک سال با مدل‌های Claude ساختهٔ Anthropic دادهٔ آموزشی برای Grok تولید می‌کردند؛ از جمله پروژه‌ای برای جمع‌آوری یک میلیون نمونهٔ کدنویسی Claude که در حدود ۱۰۰ هزار نمونه متوقف شد. پس از اعتراض Anthropic در ماه گذشته، SpaceX این دسترسی را قطع کرد؛ به گفتهٔ NYT، Anthropic حق بررسی شیوهٔ استفادهٔ SpaceX از مدل‌هایش را هم به دست آورده است. Elon Musk می‌گوید خودش به‌خاطر اختلاف بر سر داده Claude را قطع کرده و مقدار استفاده‌شده را «ناچیز» می‌خواند، اما استفاده از خروجی Claude در آموزش را رد نکرد.</p>
+      <p><span class="label">چرا مهم است</span>آموزش یک مدل با خروجی مدل شرکتی دیگر («تقطیر») به پرسشی جدی دربارهٔ مالکیت داده و شرایط استفاده تبدیل شده است. این ماجرا نشان می‌دهد چرا ثبت منشأ دادهٔ آموزشی به وظیفه‌ای اصلی در حکمرانی داده بدل می‌شود.</p>
+      <p class="caveat">توجه: Anthropic حاضر به اظهارنظر نشد و SpaceX و Tesla پیش از انتشار به NYT پاسخ ندادند. ادعای Musk دربارهٔ قرارداد تازهٔ Tesla و Anthropic را هیچ‌یک از دو شرکت تأیید نکرده‌اند.</p>
+      <p class="source">منبع: <a href="https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation" target="_blank" rel="noopener">The Next Web (summarising the NYT)</a> · ۳۰ دسامبر ۲۰۲۶; <a href="https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/" target="_blank" rel="noopener">Engadget</a> · ۳۰ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۲</span><span class="pill is">حفاظت از داده · GDPR</span></div>
+      <h3>نهاد حریم خصوصی ایتالیا در دو ماه بیش از کل سال ۲۰۲۵ گزارش نشت داده دریافت کرد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Garante در ۳۰ دسامبر اعلام کرد که از ۱ نوامبر تا ۳۰ دسامبر ۲۰۲۶ بیش از ۲٬۸۰۰ گزارش نقض دادهٔ شخصی دریافت کرده است، در حالی که این عدد در کل سال ۲۰۲۵ برابر ۲٬۴۱۵ بود. حدود ۲٬۵۰۰ گزارش از راه سامانهٔ برخط و حدود ۳۰۰ گزارش با ایمیل رسمی (PEC) آمده که راه پذیرفته‌شده‌ای نیست. نهادهای هلند و اتریش هم در هفته‌های اخیر جهش مشابهی گزارش کرده‌اند.</p>
+      <p><span class="label">چرا مهم است</span>افزایش هفت‌برابری گزارش‌ها بر ناظران و بر فرایند گزارش ۷۲ ساعته در GDPR فشار می‌آورد. این نشانهٔ روشنی برای برنامه‌ریزی واکنش به رخداد در دانشگاه‌ها و نهادهای عمومی است.</p>
+      <p class="caveat">توجه: این اطلاعیه بخش‌ها، علت‌ها و تعداد افراد آسیب‌دیده را نمی‌گوید، و «نقض داده» شامل گم شدن دستگاه و خطای انسانی هم می‌شود، نه فقط حمله. مقایسهٔ روزانه محاسبهٔ یک خبرنگار است.</p>
+      <p class="source">منبع: <a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10343681" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a> · ۳۰ دسامبر ۲۰۲۶; <a href="https://www.milanofinanza.it/news/privacy-oltre-2-500-data-breach-in-due-mesi-allarme-del-garante-superato-il-totale-del-2025-202612301826246901" target="_blank" rel="noopener">Milano Finanza</a> · ۳۰ دسامبر ۲۰۲۶; <a href="https://pasqualepillitteri.it/en/news/50699/italy-data-breach-notifications-record-2026" target="_blank" rel="noopener">Pasquale Pillitteri</a> · ۳۰ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۳</span><span class="pill field">حقوق · دادگاه‌ها</span></div>
+      <h3>دادگاه عالی دهلی حکمی را که با هوش مصنوعی نوشته شده بود باطل کرد و «قاضی در حلقه» را الزامی دانست</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>قاضی Prathiba M. Singh و قاضی Dinesh Bhatt حکم ۱٫۰۸ کرور روپیه‌ای یک دادگاه تجاری علیه شرکت گردانندهٔ Akasa Air را لغو کردند، چون در آن حکم یک رأی دیوان عالی برای دو نکتهٔ متناقض استناد شده بود؛ نشانه‌ای از استفاده از هوش مصنوعی بدون بررسی واقعی. پرونده به قاضی دیگری سپرده شد. دادگاه گفت قاضیان می‌توانند از هوش مصنوعی برای پژوهش و حتی نگارش استفاده کنند، اما باید پیش از امضا همه‌چیز را بررسی کنند، نباید پرونده‌ها را در ابزارهای عمومی هوش مصنوعی بارگذاری کنند و تصمیم نهایی باید با خودشان باشد.</p>
+      <p><span class="label">چرا مهم است</span>این یک قاعدهٔ روشن قضایی برای نظارت انسانی بر هوش مصنوعی در یک فرایند اطلاعاتی پرمخاطره است. همین اصول برای هر سند رسمی که با هوش مصنوعی نوشته می‌شود کاربرد دارد.</p>
+      <p class="caveat">توجه: این رأی را سایت‌های خبری حقوقی گزارش کرده‌اند؛ تاریخ دقیق صدور رأی دادگاه عالی در این گزارش‌ها نیامده است.</p>
+      <p class="source">منبع: <a href="https://www.barandbench.com/news/litigation/delhi-high-court-sets-aside-108-crore-decree-against-akasa-air-after-trial-court-used-ai" target="_blank" rel="noopener">Bar and Bench</a> · ۲۹ دسامبر ۲۰۲۶; <a href="https://lawbeat.in/news-updates/delhi-hc-sets-aside-akasa-air-decree-ai-use-judgment-1665670" target="_blank" rel="noopener">LawBeat</a> · دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">۰۴</span><span class="pill ai">هوش مصنوعی · پژوهش</span></div>
+      <h3>اثبات ناشناس ۱۸ میلیون خطی به زبان Lean ادعای حل بخش بزرگی از برنامهٔ Langlands را دارد؛ نخستین بررسی‌ها موفق بوده‌اند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>یک حساب ناشناس در GitHub با نام «constantterm» حدود ۱۸ میلیون خط کد Lean منتشر کرده که ادعا می‌کند هم‌سانی Langlands را برای گروه‌های خطی عام روی میدان‌های عددی، و نیز فرضیهٔ بزرگ‌تر Riemann را اثبات می‌کند. Andrew Sutherland از MIT با کمک Claude Code هشت بررسی ماشینی مستقل اجرا می‌کند: تا ۲۹ و ۳۰ دسامبر پنج بررسی موفق بوده، هیچ‌کدام اثبات را رد نکرده و دو بررسی به‌خاطر حجم زیاد فایل‌ها به نتیجه نرسیده است. Scientific American می‌گوید از هوش مصنوعی استفاده شده، اما نه مدل و نه نویسنده تأیید شده است.</p>
+      <p><span class="label">چرا مهم است</span>بررسی ماشینی درستی منطق را تأیید می‌کند، نه این‌که ۳۷٬۷۷۹ خط تعریف واقعاً همان معنایی را دارند که نامشان می‌گوید؛ پس متخصصان انسانی هنوز باید آن‌ها را بخوانند. این نمونهٔ تازه‌ای است برای این‌که علم چگونه اثبات‌های عظیم ساختهٔ هوش مصنوعی را راستی‌آزمایی، اعتباردهی و بایگانی کند.</p>
+      <p class="caveat">توجه: کار هنوز تمام نشده و نویسنده ناشناس است؛ یک توضیح در کد نام Levent Alpöge، ریاضی‌دان Anthropic، را آورده، اما او این کار را به نام خود اعلام نکرده است.</p>
+      <p class="source">منبع: <a href="https://thenextweb.com/news/anonymous-langlands-proof-github-18-million-lines-lean" target="_blank" rel="noopener">The Next Web</a> · ۳۰ دسامبر ۲۰۲۶; <a href="https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai" target="_blank" rel="noopener">Scientific American</a> · دسامبر ۲۰۲۶; <a href="https://casrai.org/news/anonymous-ai-proof-langlands-riemann-lean-audit-2026" target="_blank" rel="noopener">CASRAI</a> · ۲۹ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-wallet"/></svg></span><span class="num">۰۵</span><span class="pill field">امنیت · پرداخت</span></div>
+      <h3>پلیس چین پس از سرقت‌های مبتنی بر هوش مصنوعی از شرکت‌ها می‌خواهد پرداخت خودکار بانکی را متوقف کنند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>ادارهٔ تحقیقات جنایی وزارت امنیت عمومی چین در ۲۹ دسامبر هفت اقدام را به شرکت‌هایی که سامانه‌هایشان مستقیم به بانک وصل است توصیه کرد. از جمله: رفع آسیب‌پذیری‌ها، بستن دسترسی‌های از راه دور غیرضروری، تأیید دستی پرداخت‌ها به‌جای تأیید خودکار، مجاز کردن انتقال فقط به گیرندگان تأییدشده، توقف پرداخت خودکار در خارج از ساعت کاری و تعیین سقف انتقال. این توصیه پس از حمله‌هایی آمد که در آن‌ها هکرها با ابزارهای هوش مصنوعی ضعف‌ها را پیدا کردند و دستور پرداخت جعلی فرستادند.</p>
+      <p><span class="label">چرا مهم است</span>این دنبالهٔ خبر ۲۷ دسامبر ماست. از نخستین واکنش‌های رسمی است که به‌خاطر حمله‌های مبتنی بر هوش مصنوعی از سازمان‌ها می‌خواهد انسان را دوباره وارد روندهای مالی خودکار کنند.</p>
+      <p class="source">منبع: <a href="https://www.channelnewsasia.com/east-asia/china-firms-boost-cybersecurity-ai-hacking-6741141" target="_blank" rel="noopener">CNA</a> · ۲۹ دسامبر ۲۰۲۶; <a href="https://www.aiaffairs.com/government/china-ministry-cybersecurity-ai-payment-attacks/" target="_blank" rel="noopener">AI Affairs</a> · ۲۹ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۶</span><span class="pill ai">هوش مصنوعی · حکمرانی</span></div>
+      <h3>بانک مرکزی هند می‌پرسد وقتی یک عامل هوش مصنوعی خطا می‌کند، چه کسی مسئول است</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>گزارش سالانهٔ بانک مرکزی هند (RBI) با عنوان «Report on Trend and Progress of Banking in India 2025-26» که در ۲۹ دسامبر منتشر شد، می‌پرسد بانک‌ها چگونه می‌توانند عامل‌های هوش مصنوعی را پاسخ‌گو کنند، از دست‌کاری آن‌ها جلوگیری کنند و آن‌ها را با سرعت ماشین پایش کنند. به گفتهٔ گزارش، پایش بانک‌ها باید کارهایی را که مشتری اجازه داده از تراکنش‌هایی که یک عامل با اعتبارنامهٔ معتبر آغاز کرده جدا کند، و مشتری باید بداند با انسان سروکار دارد یا ماشین. راهنمای داوطلبانهٔ RBI هم از بانک‌ها می‌خواهد کارهای مستقل عامل‌ها را محدود کنند و روشن کنند انسان کی باید دخالت کند.</p>
+      <p><span class="label">چرا مهم است</span>ثبت این‌که چه کسی، یا کدام عامل، چه کاری کرده، به نیاز پایه‌ای سامانه‌های اطلاعاتی در بخش‌های تحت نظارت تبدیل می‌شود.</p>
+      <p class="caveat">توجه: نتوانستیم خود گزارش RBI را باز کنیم؛ این خلاصه بر پایهٔ گزارش‌های خبری است.</p>
+      <p class="source">منبع: <a href="https://www.aiaffairs.com/government/rbi-autonomous-ai-agents-banking-accountability/" target="_blank" rel="noopener">AI Affairs</a> · ۳۰ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="num">۰۷</span><span class="pill field">مشاغل · شرکت‌ها</span></div>
+      <h3>رئیس هوش مصنوعی Meta پس از افشای فایل صوتی‌ای که در آن می‌گوید هوش مصنوعی بهتر از انسان کسب‌وکار می‌سازد، عذرخواهی کرد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>New York Times به یک فایل صوتی ۴۵ دقیقه‌ای از یک نشست خصوصی تابستانی دست یافت که در آن Alexandr Wang، مدیر ارشد هوش مصنوعی Meta، می‌گوید هوش مصنوعی در ساختن کسب‌وکار از انسان بهتر خواهد بود، هشدار می‌دهد چند غول فناوری ممکن است ثروت دیگران را «بمکند»، و از یک واژهٔ توهین‌آمیز استفاده می‌کند. Wang در ۲۹ و ۳۰ دسامبر نوشت سخنانش «کاملاً احمقانه و نادرست» بوده و عذرخواهی کرد، اما گفت بخش‌های منتشرشده بدون زمینه‌اند.</p>
+      <p><span class="label">چرا مهم است</span>این ماجرا فاصلهٔ میان گفته‌های عمومی و خصوصی رهبران هوش مصنوعی دربارهٔ مشاغل را نشان می‌دهد. دانشجویان و کارکنانی که برای شغل در سامانه‌های اطلاعاتی برنامه‌ریزی می‌کنند، این نشانه‌ها را از نزدیک دنبال می‌کنند.</p>
+      <p class="source">منبع: <a href="https://decrypt.co/385846/meta-ai-chief-apologizes-leaked-audio-reveals" target="_blank" rel="noopener">Decrypt</a> · ۳۰ دسامبر ۲۰۲۶; <a href="https://www.foxbusiness.com/technology/meta-ai-chief-apologizes-dumb-wrong-language-after-leaked-audio-surfaces" target="_blank" rel="noopener">Fox Business</a> · دسامبر ۲۰۲۶</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>ارزش دنبال کردن</h2>
+  <ul class="watch">
+    <li><strong>بررسی دستگاه در Claude Desktop: یادداشت پشتیبانی Anthropic اکنون مستقیم نقل می‌شود</strong>خبرنامه‌ها اکنون به مقالهٔ پشتیبانی Anthropic پیوند می‌دهند که می‌گوید آزمون ضدتقلب از ۱۵ تا ۲۷ دسامبر به کمتر از ۱۰٪ حساب‌های Claude Desktop رسیده، جزئیات سخت‌افزار، رمزگذاری دیسک و VPN را جمع کرده، گفت‌وگوها را نخوانده، و داده‌ها جز در مواردی که قانون نگهداری را لازم می‌داند در حال حذف‌اند. ما هنوز نتوانستیم خود یادداشت را باز کنیم. <a href="https://samonai.substack.com/p/ai-brief-december-30-2026" target="_blank" rel="noopener">Sam on AI</a> · ۳۰ دسامبر ۲۰۲۶</li>
+    <li><strong>شکایت ایالت‌ها دربارهٔ ایمنی هوش مصنوعی به نخستین مهلت رسید</strong>در پروندهٔ Rhode Island v. OpenAI Foundation، نخستین پاسخ‌های شرکت‌ها تا ۳۰ دسامبر باید ارائه می‌شد؛ اظهارنامه‌های سوگندخوردهٔ هفت کارمند پیشین OpenAI و Anthropic اکنون عمومی است. هنوز گزارشی دربارهٔ محتوای پاسخ شرکت‌ها پیدا نکردیم. <a href="https://www.courtlistener.com/docket/75520540/state-of-rhode-island-v-openai-foundation/" target="_blank" rel="noopener">CourtListener docket</a> · به‌روزشده دسامبر ۲۰۲۶</li>
+    <li><strong>اعتراض به نگهداری ۳۰ روزهٔ داده در Claude Opus 5.6</strong>دادهٔ مشتریان سلف‌سرویس API برای Opus 5.6 به مدت ۳۰ روز نگه داشته می‌شود تا حمله‌های چندجلسه‌ای شناسایی شوند، حتی جایی که انتظار نگهداری صفر داشتند؛ مشتریان سازمانی همچنان می‌توانند ZDR بگیرند. برخی کاربران تجاری می‌گویند این با تعهدهای حکمرانی دادهٔ آن‌ها ناسازگار است. <a href="https://claude.com/changelog/claude-opus-5-6-data-retention" target="_blank" rel="noopener">Anthropic changelog</a> · ۲۱ دسامبر ۲۰۲۶، به‌روزشده ۲۲ دسامبر</li>
+  </ul>
+</section>
+
+<section>
+  <h2>سه ویدیوی برتر</h2>
+  <p class="note">امروز هم YouTube بررسی مستقیم را مسدود کرد. تاریخ‌ها و بازدیدها تا جای ممکن از صفحه‌های دیگر آمده‌اند؛ هر چه را نتوانستیم بررسی کنیم «تأیید نشده» نوشته‌ایم.</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">Claude Desktop</span></div>
+      <h3>Skill Leap AI: Claude's new office tools (docs, sheets, slides) in practice (exact title not confirmed)</h3>
+      <div class="facts"><span><b>کانال:</b> Skill Leap AI</span><span><b>تاریخ انتشار:</b> اواسط نوامبر ۲۰۲۶ (در مقاله‌ای به تاریخ ۱۸ نوامبر آمده؛ تاریخ ویدیو تأیید نشده)</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>گشتی عملی در استفاده از Claude به‌عنوان یک برنامهٔ کاری کامل: تبدیل یک درخواست پروژه به خط زمانی روی وایت‌بورد، سپس یک جدول پیگیری با وضعیت و فرمول، یک ارائهٔ شش‌اسلایدی با یادداشت سخنران و یک پیش‌بینی ۱۲ ماهه. همچنین هم‌رسانی زندهٔ یک جدول با همکار و یک داستان دادهٔ کوتاه از دادهٔ واقعی را نشان می‌دهد.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>به‌جای نمایش برنامه‌نویسی، کاربردهای روزمره و مشخص اداری اپ Claude را از یک کانال آموزشی باسابقه نشان می‌دهد.</p>
+      <button type="button" class="yt" data-id="05u-fDAC014" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/05u-fDAC014/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=05u-fDAC014" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://www.geeky-gadgets.com/claude-office-suite/" target="_blank" rel="noopener">خلاصهٔ نوشتاری</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">ویرایش ویدیو با Claude</span></div>
+      <h3>Jon Law: three real demos of editing YouTube videos with Claude Code (exact title not confirmed)</h3>
+      <div class="facts"><span><b>کانال:</b> Jon Law</span><span><b>تاریخ انتشار:</b> پیش از ۳۰ نوامبر ۲۰۲۶ (تاریخ دقیق تأیید نشده)</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>در حدود ۱۸ دقیقه، Claude Code یک ضبط خام گفت‌وگومحور را پاک‌سازی می‌کند (حذف تکرارها، کلمه‌های اضافی و مکث‌ها و کوتاه کردن آن تا نزدیک نصف، سپس افزودن زیرنویس و موسیقی)، از چند عکس یک آگهی ۳۰ ثانیه‌ای می‌سازد و یک ویدیوی کامل را به سه کلیپ عمودی و یک پست LinkedIn تبدیل می‌کند. ویرایش‌ها از راه یک برنامهٔ تدوین که با MCP به Claude Code وصل است انجام می‌شود و خروجی برای Premiere Pro، DaVinci Resolve یا Final Cut گرفته می‌شود.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>کار را به گام‌های قابل بررسی تقسیم می‌کند؛ الگوی خوبی برای این‌که انسان کنترل تدوین با هوش مصنوعی را در دست نگه دارد.</p>
+      <button type="button" class="yt" data-id="MhtfhZTVx6o" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/MhtfhZTVx6o/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=MhtfhZTVx6o" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://chatcut.io/blog/edit-youtube-videos-with-claude-code-workflow" target="_blank" rel="noopener">یادداشت‌های نمایش (وبلاگ فروشنده)</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">ساخت عامل‌های هوش مصنوعی با Claude</span></div>
+      <h3>Lessons from building agents on the Claude Platform</h3>
+      <div class="facts"><span><b>کانال:</b> Claude (کانال رسمی Anthropic)</span><span><b>تاریخ انتشار:</b> ۲۴ نوامبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>سه عضو تیم Anthropic که Claude Managed Agents را ساخته‌اند توضیح می‌دهند چرا این سکو را پیش از عرضه سه بار از نو ساختند و چگونه «مغز» (Claude و harness آن) را از «دست‌ها» (sandboxها و ابزارها) جدا می‌کنند. آن‌ها روندهای چندعاملی، مهار هزینه با تغییر مدل‌ها، و شیوهٔ کار حافظهٔ عامل و «dreaming» را بررسی می‌کنند.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>توصیه‌های طراحی دست‌اول از کسانی است که سکوی عامل Anthropic را می‌سازند.</p>
+      <button type="button" class="yt" data-id="8Aoq6mJeAXI" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/8Aoq6mJeAXI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=8Aoq6mJeAXI" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://news.sulat.com/2026/11/25/claude-managed-agents-lessons/" target="_blank" rel="noopener">یادداشت‌های ارائه</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>گردآوری‌شده با جست‌وجوی وب در ۳۱ دسامبر ۲۰۲۶. خلاصه‌ها با کلمات خود عامل نوشته شده‌اند؛ برای گزارش کامل روی پیوندها کلیک کنید.</footer>
+</div>
+
+
+</div>
+<script>
+(function () {
+  var en = document.getElementById("content-en");
+  var fa = document.getElementById("content-fa");
+  var bEn = document.getElementById("btn-en");
+  var bFa = document.getElementById("btn-fa");
+  function show(lang) {
+    var isFa = lang === "fa";
+    en.hidden = isFa;
+    fa.hidden = !isFa;
+    bEn.setAttribute("aria-pressed", String(!isFa));
+    bFa.setAttribute("aria-pressed", String(isFa));
+    document.documentElement.lang = isFa ? "fa" : "en";
+    try { localStorage.setItem("digest-lang", lang); } catch (e) {}
+  }
+  bEn.addEventListener("click", function () { show("en"); });
+  bFa.addEventListener("click", function () { show("fa"); });
+  var saved = null;
+  try { saved = localStorage.getItem("digest-lang"); } catch (e) {}
+  show(saved === "en" ? "en" : "fa");
+})();
+
+(function () {
+  document.querySelectorAll("button.yt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.className = "yt-frame";
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+      f.title = b.getAttribute("aria-label");
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+})();
+
+(function () {
+  var hues = [215, 160, 280, 25, 340, 195, 95];
+  var d = document.body.getAttribute("data-date") || "";
+  var t = Date.parse(d + "T00:00:00Z");
+  var day = isNaN(t) ? 0 : Math.floor(t / 86400000);
+  document.documentElement.style.setProperty("--h", hues[day % hues.length]);
+  var seed = day * 2654435761 >>> 0;
+  function rnd() { seed = (seed + 0x6D2B79F5) >>> 0; var x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }
+  var c = document.getElementById("hero-art");
+  if (!c || !c.getContext) return;
+  function draw() {
+    var s0 = day * 2654435761 >>> 0; seed = s0;
+    var r = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+    c.width = w * r; c.height = h * r;
+    var g = c.getContext("2d"); g.scale(r, r); g.clearRect(0, 0, w, h);
+    for (var i = 0; i < 16; i++) {
+      g.beginPath(); g.arc(rnd() * w, rnd() * h, 10 + rnd() * 70, 0, Math.PI * 2);
+      g.fillStyle = "rgba(255,255,255," + (0.04 + rnd() * 0.12) + ")"; g.fill();
+    }
+    for (var k = 0; k < 7; k++) {
+      var amp = 8 + rnd() * 28, freq = 0.004 + rnd() * 0.012, ph = rnd() * 6.3, y0 = h * (0.15 + rnd() * 0.7);
+      g.beginPath();
+      for (var x = 0; x <= w; x += 4) { var y = y0 + Math.sin(x * freq + ph) * amp + Math.sin(x * freq * 2.3 + ph) * amp * 0.3; if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+      g.strokeStyle = "rgba(255,255,255," + (0.18 + rnd() * 0.3) + ")"; g.lineWidth = 1 + rnd() * 2; g.stroke();
+    }
+  }
+  draw();
+  var to; window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(draw, 150); });
+})();
+</script>
+</body>
+</html>
