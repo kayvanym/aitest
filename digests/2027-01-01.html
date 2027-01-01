@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News digest 1 Jan 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column, dated masthead with a language switch, stacked cards with a coloured category stripe. */
+:root {
+  --bg: #f3f5f8; --surface: #ffffff; --ink: #17212c; --muted: #586473; --line: #dbe1e8; --accent: #1d5bb8;
+  --cat-ai: #4a3fc4; --cat-ai-bg: #ecebfb; --cat-is: #0d7468; --cat-is-bg: #e2f3f0;
+  --cat-field: #9a5a00; --cat-field-bg: #fbf0dc; --cat-video: #b02a4c; --cat-video-bg: #fbe6ec;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-fa: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+    --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+    --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #182029; --ink: #e7ecf2; --muted: #9ba8b6; --line: #2b3643; --accent: #86b4ff;
+  --cat-ai: #b3adff; --cat-ai-bg: #272452; --cat-is: #6fd3c5; --cat-is-bg: #123a36;
+  --cat-field: #f0b660; --cat-field-bg: #3d2c10; --cat-video: #ff9db5; --cat-video-bg: #47182a;
+  color-scheme: dark;
+}
+
+/* Daily colour: --h (hue) is set by the script from the digest date. */
+:root { --h: 215; --bg: hsl(var(--h) 30% 96%); --accent: hsl(var(--h) 65% 38%); --hero-a: hsl(var(--h) 70% 42%); --hero-b: hsl(calc(var(--h) + 45) 70% 55%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); } }
+:root[data-theme="dark"] { --bg: hsl(var(--h) 25% 8%); --accent: hsl(var(--h) 85% 74%); --hero-a: hsl(var(--h) 55% 28%); --hero-b: hsl(calc(var(--h) + 45) 55% 36%); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.page { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; display: flex; flex-direction: column; gap: 24px; }
+.switch { display: flex; gap: 8px; justify-content: flex-end; }
+.switch button {
+  font: 600 0.9rem var(--font-body); padding: 6px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.switch button[lang="fa"] { font-family: var(--font-fa); }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang { display: flex; flex-direction: column; gap: 40px; }
+.lang[hidden] { display: none; }
+.lang[lang="fa"] { font-family: var(--font-fa); line-height: 1.9; }
+.lang[lang="fa"] h1, .lang[lang="fa"] h2, .lang[lang="fa"] h3 { font-family: var(--font-fa); font-weight: 700; letter-spacing: 0; }
+.lang[lang="fa"] .label { text-transform: none; letter-spacing: 0; }
+header.masthead { border-bottom: 3px solid var(--ink); padding-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
+.masthead h1 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.masthead .hello { margin: 0; font-size: 1.15rem; color: var(--accent); font-weight: 600; }
+.masthead .date { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.masthead .archive { font-size: 0.9rem; }
+.overview { font-size: 1.1rem; margin: 0; }
+.note { margin: 0; color: var(--muted); font-size: 0.9rem; border-inline-start: 3px solid var(--line); padding-inline-start: 12px; }
+section { display: flex; flex-direction: column; gap: 16px; }
+section > h2 { font-family: var(--font-display); font-size: 1.45rem; margin: 0; text-wrap: balance; }
+.cards { display: flex; flex-direction: column; gap: 16px; list-style: none; margin: 0; padding: 0; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--stripe, var(--line));
+  border-radius: 8px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.card.ai { --stripe: var(--cat-ai); } .card.is { --stripe: var(--cat-is); }
+.card.field { --stripe: var(--cat-field); } .card.video { --stripe: var(--cat-video); }
+.card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.pill { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; padding: 3px 10px; border-radius: 999px; }
+.lang[lang="fa"] .pill { letter-spacing: 0; font-size: 0.8rem; }
+.pill.ai { color: var(--cat-ai); background: var(--cat-ai-bg); } .pill.is { color: var(--cat-is); background: var(--cat-is-bg); }
+.pill.field { color: var(--cat-field); background: var(--cat-field-bg); } .pill.video { color: var(--cat-video); background: var(--cat-video-bg); }
+.card h3 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.35; margin: 0; text-wrap: balance; }
+.card p { margin: 0; }
+.label { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); display: block; margin-bottom: 2px; }
+.caveat { color: var(--muted); font-size: 0.92rem; }
+.source { border-top: 1px solid var(--line); padding-top: 10px; font-size: 0.88rem; color: var(--muted); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.9rem; color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 600; }
+.watch { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.watch li { background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; padding: 14px 18px; }
+.watch strong { display: block; margin-bottom: 2px; }
+.archive-list { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 24px; }
+.archive-list h2 { font-size: 1.1rem; margin: 0; }
+.archive-list h2 .fa, .archive-list .fa { font-family: var(--font-fa); }
+.archive-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.archive-list a { display: inline-block; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; text-decoration: none; font-variant-numeric: tabular-nums; }
+.yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; }
+.yt img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.9; transition: opacity .2s; }
+.yt:hover img, .yt:focus-visible img { opacity: 1; }
+.yt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.yt .play { position: absolute; inset: 0; margin: auto; width: 68px; height: 48px; border-radius: 12px; background: rgba(204,0,0,.92); display: grid; place-items: center; }
+.yt .play::after { content: ""; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+.yt-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; display: block; }
+.hero { position: relative; height: 170px; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.quote { margin: 0; padding: 16px 20px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--accent); display: flex; flex-direction: column; gap: 6px; }
+.quote .q-label { font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+.quote p { margin: 0; font-size: 1.15rem; line-height: 1.7; }
+.quote cite { font-style: normal; color: var(--muted); font-size: 0.88rem; }
+.icon-tile { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+.icon-tile svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card.ai .icon-tile { background: var(--cat-ai-bg); color: var(--cat-ai); }
+.card.is .icon-tile { background: var(--cat-is-bg); color: var(--cat-is); }
+.card.field .icon-tile { background: var(--cat-field-bg); color: var(--cat-field); }
+.poems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.poems .quote p { font-size: 1.02rem; }
+@media (max-width: 720px) { .poems { grid-template-columns: 1fr; } }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 480px) { .page { padding: 24px 16px 48px; } .card { padding: 16px; } }
+</style>
+</head>
+<body data-date="2027-01-01">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15.5 14.5h2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+</svg>
+
+<div class="page">
+
+<div class="switch" role="group" aria-label="Language">
+  <button type="button" id="btn-en" lang="en" aria-pressed="false">English</button>
+  <button type="button" id="btn-fa" lang="fa" aria-pressed="true">فارسی</button>
+</div>
+
+<div class="hero" aria-hidden="true"><canvas id="hero-art"></canvas></div>
+
+
+
+<!-- ===================== ENGLISH ===================== -->
+<div class="lang" lang="en" dir="ltr" id="content-en" hidden>
+
+<header class="masthead">
+  <p class="hello">Hello Kayvan,</p>
+  <h1>News digest</h1>
+  <div class="date">Friday 1 January 2027</div>
+  <a class="archive" href="../index.html#archive">All digests</a>
+</header>
+
+<section>
+  <h2>Poems of the day</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">Hafez</span>
+      <p>Without taking pains on this road, you will get nowhere;<br>if you want the reward, follow the teaching of the master.</p>
+      <cite>Hafez, Divan (14th century) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Nezami</span>
+      <p>A wise enemy, even one who threatens your life,<br>is better than a friend who is ignorant.</p>
+      <cite>Nezami, Makhzan al-Asrar (12th century) · our own translation</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">Rumi</span>
+      <p>If you pour the sea into a jug,<br>how much will it hold? Only one day's share.</p>
+      <cite>Rumi, Masnavi, Book 1 (13th century) · our own translation</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Overview</h2>
+  <p class="overview">The new year starts with rules and repairs. Anthropic apologised for two privacy incidents in one week, including chat titles sent to a fraud-detection vendor for more than two years, and promised audits of all its vendors. In the United States, a wave of state AI and privacy laws took effect today, from rules on automated decisions in Colorado and California to provenance labels on large platforms, while Virginia became the latest state to declare a cyber emergency and federal agencies named the encryption schemes most at risk from recent AI findings. In research, a four-person start-up released a 2.66-trillion-parameter open-weight model, and OpenAI posted 55 new, unverified math and physics papers.</p>
+  <p class="note">It is a holiday; some items are from 30 December and each card shows its dates. No important new item about digital libraries or information retrieval was found in the last 24 hours.</p>
+</section>
+
+<section>
+  <h2>News</h2>
+  <ol class="cards">
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">01</span><span class="pill is">Privacy · data governance</span></div>
+      <h3>Anthropic apologises for two privacy incidents and starts an audit of all its vendors</h3>
+      <p><span class="label">What happened</span>Anthropic's CTO Rahul Patil apologised for two incidents: from June 2024 to December 2026, the titles of chats, projects and artifacts on web and desktop were sent by mistake to Sift, a fraud-detection vendor (with some mobile location data in limited cases), and a Claude Desktop anti-fraud test from 15 to 27 December collected more than it needed. Full conversations were not shared, the company says. It promises an audit of every vendor, an internal review to stop collecting data it does not need, clearer explanations for users, and public privacy principles in the coming weeks.</p>
+      <p><span class="label">Why it matters</span>Chat titles often reveal what a conversation is about, so they are personal data in practice. The case is a textbook example of why data flows to third parties must be mapped and minimised.</p>
+      <p class="caveat">Note: This follows the device-check story in our "Worth watching" list of 31 December. We could not open Anthropic's original post ourselves; this summary is based on news reports that quote it.</p>
+      <p class="source">Source: <a href="https://www.unite.ai/anthropic-cto-apologizes-for-claude-privacy-lapses-and-launches-audits/" target="_blank" rel="noopener">Unite.AI</a> · 31 Dec 2026; <a href="https://x.com/AnthropicAI/status/2138823724597948788" target="_blank" rel="noopener">Anthropic on X</a> · 31 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">02</span><span class="pill field">Law · AI regulation</span></div>
+      <h3>A wave of US state AI and privacy laws takes effect on 1 January</h3>
+      <p><span class="label">What happened</span>Colorado's ADMT Act and Chatbot Safety Act are now in force: people get notice before automated "consequential" decisions, explanations of bad outcomes and a route to human review, and chatbots must say they are AI when people could be confused. California's CCPA rules on automated decision-making also start, and its AB 1609 requires large companies' customer-service bots to offer a human on request. New companion-chatbot laws in Washington, Rhode Island, Oregon, Connecticut and New York require repeated AI disclosures and crisis-referral plans.</p>
+      <p><span class="label">Why it matters</span>Universities and public bodies that use automated tools for admissions, hiring or benefits must now document, explain and offer human review of those decisions in several states.</p>
+      <p class="caveat">Note: Colorado's final rules apply from 14 January, and the Attorney General will not enforce the ADMT Act for the first three months. UNILAD Tech also reports new comprehensive privacy laws in Louisiana and Oklahoma; we could not confirm these in an official source.</p>
+      <p class="source">Source: <a href="https://www.hklaw.com/en/insights/publications/2026/12/time-for-a-tune-up-2027-privacy-and-ai-law-changes-and-your" target="_blank" rel="noopener">Holland &amp; Knight</a> · 21 Dec 2026; <a href="https://ogletree.com/insights-resources/blog-posts/colorado-ai-rules-take-effect-january-14-2027-amid-ag-concerns/" target="_blank" rel="noopener">Ogletree</a> · 18 Dec 2026; <a href="https://www.uniladtech.com/news/new-laws-take-effect-us-ai-technology-148668-20261231" target="_blank" rel="noopener">UNILAD Tech</a> · 31 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">03</span><span class="pill field">Security · cryptography</span></div>
+      <h3>US agencies name the encryption schemes most at risk from recent AI findings</h3>
+      <p><span class="label">What happened</span>On 30 December the NSA, CISA, NIST, ODNI and the National Cyber Director issued a follow-up statement to their 2 December warning. They ask for immediate mitigation of DSA signatures, deprecated Diffie-Hellman groups (IKE groups 22–24) and pairing-based elliptic-curve cryptography, and a quick move away from prime-field curves other than P-384 and P-521, including P-256 and Ed25519. Approved algorithms can serve as a bridge to NIST's post-quantum standards, and high-value systems should go first.</p>
+      <p><span class="label">Why it matters</span>P-256 and Ed25519 are used in TLS, SSH, passkeys and many identity systems, so every IT department now has a concrete inventory task.</p>
+      <p class="caveat">Note: The agencies did not raise their earlier view that there is no "immediate and widespread threat", and did not say whether adversaries can reproduce the AI labs' findings. CISA and NIST are expected to publish more guidance soon.</p>
+      <p class="source">Source: <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/" target="_blank" rel="noopener">NSA joint statement</a> · 30 Dec 2026; <a href="https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/" target="_blank" rel="noopener">SiliconANGLE</a> · 30 Dec 2026; <a href="https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/" target="_blank" rel="noopener">Nextgov</a> · 30 Dec 2026</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">04</span><span class="pill field">Security · public sector</span></div>
+      <h3>Virginia declares a cyber emergency after Christmas attacks; at least five US states have now done so</h3>
+      <p><span class="label">What happened</span>On 31 December Governor Abigail Spanberger declared a 45-day state of emergency after attacks on Christmas Eve and Christmas Day hit Department of Social Services systems and a vendor behind the state's hunting and fishing licence site. The order releases up to $12 million and puts National Guard members on cyber duty. Wyoming declared its own emergency on 28 December after attacks in which personal data was stolen; officials there say two attacks were AI-assisted, and Maryland, Missouri and Kansas made declarations earlier in December.</p>
+      <p><span class="label">Why it matters</span>Government information systems for benefits and licences are being hit one after another, which shows how exposed shared vendors and public web applications are.</p>
+      <p class="caveat">Note: The role of AI is an assessment by state officials, based on the speed of the attacks, not a confirmed finding. Virginia's statement mentions "AI agents" but does not show that AI was used in its own incidents.</p>
+      <p class="source">Source: <a href="https://virginiamercury.com/2026/12/31/spanberger-cites-cyberattacks-at-2-more-state-agencies-declares-emergency-over-escalating-digital-threats-in-virginia/" target="_blank" rel="noopener">Virginia Mercury</a> · 31 Dec 2026; <a href="https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/" target="_blank" rel="noopener">SecurityWeek</a> · 30 Dec 2026; <a href="https://www.wyomingpublicmedia.org/politics-government/2026-12-28/gordon-declares-state-of-emergency-over-cyberattacks" target="_blank" rel="noopener">Wyoming Public Media</a> · 28 Dec 2026</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><span class="num">05</span><span class="pill is">Information systems · content provenance</span></div>
+      <h3>California now requires large platforms to detect and show where content came from</h3>
+      <p><span class="label">What happened</span>From 1 January, large online platforms covered by California's AI Transparency Act (as amended by AB 853) must detect provenance data embedded in content and show it to users in a clear interface, for example whether AI made or changed an image. Sites that host generative AI systems may no longer knowingly offer systems that fail the law's hidden-label ("latent disclosure") rules. Camera and recorder makers follow in 2028.</p>
+      <p><span class="label">Why it matters</span>Provenance metadata becomes something platforms must read and display, not just an optional standard, which affects how archives, libraries and newsrooms handle images.</p>
+      <p class="caveat">Note: UNILAD Tech describes a related bill, AB 2713, with similar duties; we could not check its text.</p>
+      <p class="source">Source: <a href="https://www.morganlewis.com/pubs/2026/08/new-california-ai-disclosure-rules-become-operative" target="_blank" rel="noopener">Morgan Lewis</a> · 3 Aug 2026; <a href="https://www.uniladtech.com/news/new-laws-take-effect-us-ai-technology-148668-20261231" target="_blank" rel="noopener">UNILAD Tech</a> · 31 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">06</span><span class="pill ai">Artificial intelligence · open models</span></div>
+      <h3>River AI releases River-1-Base, a 2.66-trillion-parameter open-weight model built by four people</h3>
+      <p><span class="label">What happened</span>River AI, founded by xAI co-founder Igor Babuschkin, published River-1-Base on 31 December: a mixture-of-experts base model with 2.66 trillion parameters, of which 52.8 billion are active per token, and a one-million-token context. It was trained on about 15.4 trillion tokens on 2,304 Nvidia GB300 GPUs for an estimated $6–7.5 million, by a team of four in about 60 days. The weights are on Hugging Face under a licence that allows commercial use and distillation, but derived models must carry "River" in their name.</p>
+      <p><span class="label">Why it matters</span>If the cost figures hold, very large open base models are within reach of small teams and universities, which changes who can study and adapt frontier-scale systems.</p>
+      <p class="caveat">Note: All benchmark results (for example 59.9% on SWE-bench Verified versus 44.4% for DeepSeek-V4 Pro Base) are River's own and not yet independently checked.</p>
+      <p class="source">Source: <a href="https://river.ai/river-1-base" target="_blank" rel="noopener">River AI</a> · 31 Dec 2026; <a href="https://www.unite.ai/river-ai-says-four-person-team-built-river-1-base-in-roughly-60-days/" target="_blank" rel="noopener">Unite.AI</a> · 31 Dec 2026</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">07</span><span class="pill ai">Artificial intelligence · research</span></div>
+      <h3>OpenAI posts 55 AI-made papers claiming results on cosmic censorship, Navier-Stokes and the Riemann hypothesis</h3>
+      <p><span class="label">What happened</span>On 31 December OpenAI added 55 papers to its public "math" repository on GitHub. They claim that both of Roger Penrose's cosmic censorship conjectures can fail, that the unforced 3D Navier-Stokes equations can blow up in finite time at any viscosity, and results toward the grand Riemann hypothesis and Langlands reciprocity for general linear groups. The repository itself says some results are not formalised and may contain errors.</p>
+      <p><span class="label">Why it matters</span>Together with the anonymous Lean proof in our 31 December digest, it shows that AI labs now publish faster than peer review can check, which puts pressure on how science records, verifies and credits results.</p>
+      <p class="caveat">Note: None of these claims has been confirmed by outside mathematicians or physicists.</p>
+      <p class="source">Source: <a href="https://github.com/openai/math/blob/main/history.md#december-31-2026" target="_blank" rel="noopener">OpenAI math repository (changelog)</a> · 31 Dec 2026; <a href="https://interestingengineering.com/ai-robotics/openai-55-papers-cosmic-censorship-navier-stokes-mathematics" target="_blank" rel="noopener">Interesting Engineering</a> · 31 Dec 2026</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>Worth watching</h2>
+  <ul class="watch">
+    <li><strong>EU Data Act: free cloud switching from 12 January</strong>From 12 January 2027, cloud providers in the EU may no longer charge switching or data-egress fees when a customer moves to another provider; normal service fees still apply. <a href="https://captaincompliance.com/education/january-2027-eu-digital-deadlines-data-act-cloud-switching-dsa/" target="_blank" rel="noopener">Captain Compliance</a> · 27 Dec 2026</li>
+    <li><strong>ChatGPT's first DSA duties as a very large search engine</strong>ChatGPT, designated in August, must meet the Digital Services Act's extra obligations by January 2027: risk assessments, yearly independent audits and data access for vetted researchers. The exact date is not published. <a href="https://captaincompliance.com/education/january-2027-eu-digital-deadlines-data-act-cloud-switching-dsa/" target="_blank" rel="noopener">Captain Compliance</a> · 27 Dec 2026</li>
+    <li><strong>Virginia's plan to limit computing power for dangerous AI</strong>Governor Spanberger wants powers to restrict compute for dangerous AI models during emergencies, with fines of up to $1 million a day; the legislature has not approved it yet. <a href="https://virginiamercury.com/2026/12/31/spanberger-cites-cyberattacks-at-2-more-state-agencies-declares-emergency-over-escalating-digital-threats-in-virginia/" target="_blank" rel="noopener">Virginia Mercury</a> · 31 Dec 2026</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Top 3 videos</h2>
+  <p class="note">We found no Claude Desktop video from the last three months that we could confirm, so a second video on AI agents takes its place. YouTube blocked direct checks today; dates and views come from other pages where possible, and anything we could not check says "not confirmed".</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">Editing video with Claude</span></div>
+      <h3>Claude Code Can Now Automate Your Videos (Remotion + Opus 5.5)</h3>
+      <div class="facts"><span><b>Channel:</b> Roboverse</span><span><b>Published:</b> 1 Oct 2026</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>A walkthrough of Claude Code with Opus 5.5 and the Remotion plugin that turns plain prompts into motion graphics and finished MP4 files without hand-written code. It builds podcast lower thirds, animated charts, a 30-second app ad, an AI explainer and a 60-second intro.</p>
+      <p><span class="label">Why it is worth watching</span>It shows many small, reusable video tasks that Claude can automate, which is a realistic starting point for teaching material.</p>
+      <button type="button" class="yt" data-id="6_rCyryA6hg" aria-label="Play video"><img src="https://i.ytimg.com/vi/6_rCyryA6hg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=6_rCyryA6hg" target="_blank" rel="noopener">Watch on YouTube</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">Creating AI agents with Claude</span></div>
+      <h3>Claude Just Revealed How They ACTUALLY Use Opus 5.6</h3>
+      <div class="facts"><span><b>Channel:</b> Nate Herk</span><span><b>Published:</b> about 28 Dec 2026 (date of a summary page; upload date not confirmed)</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>Nate Herk goes through Anthropic's prompting advice for Opus 5.6 and adds a day of his own tests with agents in Claude Code. His tips: state the goal and the proof you want back, show examples, cap review rounds, start at medium effort and ask the model what it could not check.</p>
+      <p><span class="label">Why it is worth watching</span>It turns fresh official guidance into concrete settings for agent work, from a channel that focuses on building agents.</p>
+      <button type="button" class="yt" data-id="4dgCIiKzS8Q" aria-label="Play video"><img src="https://i.ytimg.com/vi/4dgCIiKzS8Q/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=4dgCIiKzS8Q" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://openclawdatabase.com/news/videos/2026-12-28-opus-5-6-prompting-goals-proof-fresh-critic/" target="_blank" rel="noopener">video summary</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">Creating AI agents with Claude (in place of Claude Desktop)</span></div>
+      <h3>Claude Managed Agents for Amazon Bedrock: What's New and Who It's For (Public Preview, AI Update)</h3>
+      <div class="facts"><span><b>Channel:</b> not confirmed</span><span><b>Published:</b> after 2 Dec 2026, when the preview launched (exact date not confirmed)</span><span><b>Views:</b> not confirmed</span></div>
+      <p><span class="label">What it is about</span>An overview of the public preview of Claude Managed Agents on Amazon Bedrock, which lets AWS customers build and run Claude agents inside their own AWS governance. Tools run in sandboxes in the customer's account, and agents can use files in S3 and MCP tools.</p>
+      <p><span class="label">Why it is worth watching</span>It explains where hosted Claude agents fit for organisations that must keep data and controls inside their own cloud.</p>
+      <button type="button" class="yt" data-id="qu-TBHvJXX0" aria-label="Play video"><img src="https://i.ytimg.com/vi/qu-TBHvJXX0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=qu-TBHvJXX0" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://claude.com/blog/claude-managed-agents-for-amazon-bedrock" target="_blank" rel="noopener">official announcement</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>Collected by web search on 1 January 2027. Summaries are written in the agent's own words; follow the links for the full reports.</footer>
+</div>
+
+
+
+<!-- ===================== FARSI ===================== -->
+<div class="lang" lang="fa" dir="rtl" id="content-fa">
+
+<header class="masthead">
+  <p class="hello">سلام کیوان،</p>
+  <h1>خلاصهٔ اخبار</h1>
+  <div class="date">جمعه ۱ ژانویه ۲۰۲۷</div>
+  <a class="archive" href="../index.html#archive">همهٔ خلاصه‌ها</a>
+</header>
+
+<section>
+  <h2>شعرهای روز</h2>
+  <div class="poems">
+    <figure class="quote">
+      <span class="q-label">حافظ</span>
+      <p>سعی نابرده در این راه به جایی نرسی<br>مزد اگر می‌طلبی طاعت استاد ببر</p>
+      <cite>حافظ، دیوان (سدهٔ چهاردهم میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">نظامی</span>
+      <p>دشمن دانا که غم جان بود<br>بهتر از آن دوست که نادان بود</p>
+      <cite>نظامی، مخزن‌الاسرار (سدهٔ دوازدهم میلادی)</cite>
+    </figure>
+    <figure class="quote">
+      <span class="q-label">مولوی</span>
+      <p>گر بریزی بحر را در کوزه‌ای<br>چند گنجد؟ قسمت یک‌روزه‌ای</p>
+      <cite>مولوی، مثنوی معنوی، دفتر اول (سدهٔ سیزدهم میلادی)</cite>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>نگاه کلی</h2>
+  <p class="overview">سال نو با قانون‌های تازه و جبران خطاها آغاز می‌شود. Anthropic برای دو رخداد حریم خصوصی در یک هفته عذرخواهی کرد، از جمله ارسال عنوان گفت‌وگوها به یک شرکت تشخیص تقلب در بیش از دو سال، و وعدهٔ بازبینی همهٔ تأمین‌کنندگانش را داد. در آمریکا موجی از قانون‌های ایالتی هوش مصنوعی و حریم خصوصی از امروز اجرا می‌شود، از قواعد تصمیم‌گیری خودکار در Colorado و California تا برچسب منشأ محتوا در سکوهای بزرگ؛ هم‌زمان Virginia تازه‌ترین ایالتی شد که وضعیت اضطراری سایبری اعلام کرد و نهادهای فدرال الگوریتم‌های رمزنگاری در معرض خطر از یافته‌های اخیر هوش مصنوعی را نام بردند. در پژوهش، یک استارتاپ چهارنفره مدلی باز با ۲٫۶۶ تریلیون پارامتر منتشر کرد و OpenAI پنجاه‌وپنج مقالهٔ تازهٔ ریاضی و فیزیک، بدون راستی‌آزمایی مستقل، منتشر کرد.</p>
+  <p class="note">امروز تعطیل است؛ برخی خبرها از ۳۰ دسامبر هستند و تاریخ‌ها روی هر کارت آمده است. در ۲۴ ساعت گذشته خبر مهم تازه‌ای دربارهٔ کتابخانه‌های دیجیتال یا بازیابی اطلاعات پیدا نشد.</p>
+</section>
+
+<section>
+  <h2>اخبار</h2>
+  <ol class="cards">
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="num">۰۱</span><span class="pill is">حریم خصوصی · حکمرانی داده</span></div>
+      <h3>Anthropic برای دو رخداد حریم خصوصی عذرخواهی کرد و بازبینی همهٔ تأمین‌کنندگانش را آغاز کرد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>Rahul Patil، مدیر ارشد فناوری Anthropic، برای دو رخداد عذرخواهی کرد: از ژوئن ۲۰۲۴ تا دسامبر ۲۰۲۶ عنوان گفت‌وگوها، پروژه‌ها و artifactها در وب و نسخهٔ دسکتاپ به‌اشتباه برای Sift، یک شرکت تشخیص تقلب، فرستاده می‌شد (و در موارد محدودی دادهٔ مکان در موبایل)، و یک آزمون ضدتقلب در Claude Desktop از ۱۵ تا ۲۷ دسامبر بیش از نیاز داده جمع کرد. به گفتهٔ شرکت، متن کامل گفت‌وگوها فرستاده نشده است. Anthropic وعدهٔ بازبینی همهٔ تأمین‌کنندگان، بررسی داخلی برای توقف گردآوری داده‌های غیرضروری، توضیح روشن‌تر برای کاربران و انتشار اصول حریم خصوصی در هفته‌های آینده را داده است.</p>
+      <p><span class="label">چرا مهم است</span>عنوان گفت‌وگو معمولاً موضوع آن را آشکار می‌کند، پس در عمل دادهٔ شخصی است. این ماجرا نمونهٔ روشنی است از این‌که چرا جریان داده به شخص ثالث باید نقشه‌برداری و به حداقل رسانده شود.</p>
+      <p class="caveat">توجه: این دنبالهٔ خبر بررسی دستگاه در بخش «ارزش دنبال کردن» خلاصهٔ ۳۱ دسامبر است. خودمان نتوانستیم پست اصلی Anthropic را باز کنیم؛ این خلاصه بر پایهٔ گزارش‌های خبری است که از آن نقل می‌کنند.</p>
+      <p class="source">منبع: <a href="https://www.unite.ai/anthropic-cto-apologizes-for-claude-privacy-lapses-and-launches-audits/" target="_blank" rel="noopener">Unite.AI</a> · ۳۱ دسامبر ۲۰۲۶; <a href="https://x.com/AnthropicAI/status/2138823724597948788" target="_blank" rel="noopener">Anthropic on X</a> · ۳۱ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">۰۲</span><span class="pill field">حقوق · مقررات هوش مصنوعی</span></div>
+      <h3>موجی از قانون‌های ایالتی آمریکا دربارهٔ هوش مصنوعی و حریم خصوصی از ۱ ژانویه اجرا می‌شود</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>قانون ADMT Act و Chatbot Safety Act ایالت Colorado اکنون اجرایی است: مردم پیش از تصمیم‌های خودکار «سرنوشت‌ساز» مطلع می‌شوند، توضیح نتیجهٔ منفی می‌گیرند و می‌توانند بازبینی انسانی بخواهند، و چت‌بات‌ها باید وقتی احتمال اشتباه هست بگویند هوش مصنوعی‌اند. قواعد CCPA کالیفرنیا دربارهٔ تصمیم‌گیری خودکار هم آغاز شد و قانون AB 1609 از شرکت‌های بزرگ می‌خواهد چت‌بات خدمات مشتری در صورت درخواست، مشتری را به انسان وصل کند. قانون‌های تازهٔ «چت‌بات همدم» در Washington، Rhode Island، Oregon، Connecticut و New York اعلام مکرر هوش مصنوعی بودن و برنامهٔ ارجاع در بحران را الزامی می‌کنند.</p>
+      <p><span class="label">چرا مهم است</span>دانشگاه‌ها و نهادهای عمومی که برای پذیرش، استخدام یا مزایا از ابزارهای خودکار استفاده می‌کنند، اکنون در چند ایالت باید این تصمیم‌ها را مستند کنند، توضیح دهند و امکان بازبینی انسانی بدهند.</p>
+      <p class="caveat">توجه: قواعد نهایی Colorado از ۱۴ ژانویه اعمال می‌شود و دادستان کل تا سه ماه اول قانون ADMT را اجرا نمی‌کند. UNILAD Tech از قانون‌های جامع تازهٔ حریم خصوصی در Louisiana و Oklahoma هم خبر می‌دهد؛ نتوانستیم این را در منبعی رسمی تأیید کنیم.</p>
+      <p class="source">منبع: <a href="https://www.hklaw.com/en/insights/publications/2026/12/time-for-a-tune-up-2027-privacy-and-ai-law-changes-and-your" target="_blank" rel="noopener">Holland &amp; Knight</a> · ۲۱ دسامبر ۲۰۲۶; <a href="https://ogletree.com/insights-resources/blog-posts/colorado-ai-rules-take-effect-january-14-2027-amid-ag-concerns/" target="_blank" rel="noopener">Ogletree</a> · ۱۸ دسامبر ۲۰۲۶; <a href="https://www.uniladtech.com/news/new-laws-take-effect-us-ai-technology-148668-20261231" target="_blank" rel="noopener">UNILAD Tech</a> · ۳۱ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۳</span><span class="pill field">امنیت · رمزنگاری</span></div>
+      <h3>نهادهای آمریکا الگوریتم‌های رمزنگاری در معرض بیشترین خطر از یافته‌های اخیر هوش مصنوعی را نام بردند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>در ۳۰ دسامبر، NSA، CISA، NIST، ODNI و دفتر مدیر ملی سایبری بیانیهٔ تکمیلی هشدار ۲ دسامبر خود را منتشر کردند. آن‌ها خواستار اقدام فوری برای امضای DSA، گروه‌های منسوخ Diffie-Hellman (گروه‌های IKE شمارهٔ ۲۲ تا ۲۴) و رمزنگاری خم بیضوی مبتنی بر pairing شدند و گذار سریع از خم‌های میدان اول به‌جز P-384 و P-521، از جمله P-256 و Ed25519، را توصیه کردند. الگوریتم‌های مجاز می‌توانند پلی به‌سوی استانداردهای پساکوانتومی NIST باشند و سامانه‌های پرارزش باید در اولویت باشند.</p>
+      <p><span class="label">چرا مهم است</span>P-256 و Ed25519 در TLS، SSH، passkeyها و بسیاری از سامانه‌های هویت به کار می‌روند، پس هر بخش فناوری اطلاعات اکنون یک کار مشخص سیاهه‌برداری دارد.</p>
+      <p class="caveat">توجه: این نهادها ارزیابی پیشین خود مبنی بر نبود «تهدید فوری و گسترده» را تغییر ندادند و نگفتند آیا مهاجمان می‌توانند یافته‌های آزمایشگاه‌های هوش مصنوعی را بازتولید کنند. انتظار می‌رود CISA و NIST به‌زودی راهنمایی بیشتری منتشر کنند.</p>
+      <p class="source">منبع: <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/" target="_blank" rel="noopener">NSA joint statement</a> · ۳۰ دسامبر ۲۰۲۶; <a href="https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/" target="_blank" rel="noopener">SiliconANGLE</a> · ۳۰ دسامبر ۲۰۲۶; <a href="https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/" target="_blank" rel="noopener">Nextgov</a> · ۳۰ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card field">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="num">۰۴</span><span class="pill field">امنیت · بخش عمومی</span></div>
+      <h3>Virginia پس از حمله‌های کریسمس وضعیت اضطراری سایبری اعلام کرد؛ دست‌کم پنج ایالت آمریکا چنین کرده‌اند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>فرماندار Abigail Spanberger در ۳۱ دسامبر وضعیت اضطراری ۴۵ روزه اعلام کرد، پس از آن‌که حمله‌هایی در شب و روز کریسمس به سامانه‌های ادارهٔ خدمات اجتماعی و به شرکت پشتیبان سایت مجوز شکار و ماهیگیری ایالت رسید. این فرمان تا ۱۲ میلیون دلار بودجه آزاد می‌کند و نیروهای گارد ملی را به مأموریت سایبری می‌فرستد. Wyoming هم در ۲۸ دسامبر پس از حمله‌هایی که در آن دادهٔ شخصی دزدیده شد وضعیت اضطراری اعلام کرد؛ مقام‌های آن‌جا می‌گویند دو حمله با کمک هوش مصنوعی بوده، و Maryland، Missouri و Kansas هم پیش‌تر در دسامبر چنین اعلامی داشتند.</p>
+      <p><span class="label">چرا مهم است</span>سامانه‌های اطلاعاتی دولتی برای مزایا و مجوزها پشت سر هم هدف قرار می‌گیرند؛ این نشان می‌دهد تأمین‌کنندگان مشترک و برنامه‌های وب عمومی چقدر آسیب‌پذیرند.</p>
+      <p class="caveat">توجه: نقش هوش مصنوعی ارزیابی مقام‌های ایالتی بر پایهٔ سرعت حمله‌هاست، نه یافته‌ای تأییدشده. بیانیهٔ Virginia از «عامل‌های هوش مصنوعی» سخن می‌گوید اما نشان نمی‌دهد که در رخدادهای خود این ایالت از هوش مصنوعی استفاده شده است.</p>
+      <p class="source">منبع: <a href="https://virginiamercury.com/2026/12/31/spanberger-cites-cyberattacks-at-2-more-state-agencies-declares-emergency-over-escalating-digital-threats-in-virginia/" target="_blank" rel="noopener">Virginia Mercury</a> · ۳۱ دسامبر ۲۰۲۶; <a href="https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/" target="_blank" rel="noopener">SecurityWeek</a> · ۳۰ دسامبر ۲۰۲۶; <a href="https://www.wyomingpublicmedia.org/politics-government/2026-12-28/gordon-declares-state-of-emergency-over-cyberattacks" target="_blank" rel="noopener">Wyoming Public Media</a> · ۲۸ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card is">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><span class="num">۰۵</span><span class="pill is">سامانه‌های اطلاعاتی · منشأ محتوا</span></div>
+      <h3>California اکنون سکوهای بزرگ را ملزم می‌کند منشأ محتوا را تشخیص دهند و نشان دهند</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>از ۱ ژانویه، سکوهای بزرگ آنلاین مشمول قانون AI Transparency Act کالیفرنیا (با اصلاحیهٔ AB 853) باید دادهٔ منشأ جاسازی‌شده در محتوا را تشخیص دهند و در رابطی روشن به کاربر نشان دهند؛ مثلاً این‌که آیا تصویری با هوش مصنوعی ساخته یا تغییر داده شده است. سایت‌هایی که سامانه‌های هوش مصنوعی مولد را عرضه می‌کنند دیگر نمی‌توانند آگاهانه سامانه‌هایی را ارائه دهند که قواعد برچسب پنهان («latent disclosure») را رعایت نمی‌کنند. سازندگان دوربین و ضبط‌کننده از ۲۰۲۸ مشمول می‌شوند.</p>
+      <p><span class="label">چرا مهم است</span>فراداده‌های منشأ به چیزی تبدیل می‌شوند که سکوها باید بخوانند و نمایش دهند، نه فقط یک استاندارد اختیاری؛ این بر شیوهٔ کار آرشیوها، کتابخانه‌ها و اتاق‌های خبر با تصاویر اثر می‌گذارد.</p>
+      <p class="caveat">توجه: UNILAD Tech از لایحهٔ مرتبطی به نام AB 2713 با وظایف مشابه خبر می‌دهد؛ نتوانستیم متن آن را بررسی کنیم.</p>
+      <p class="source">منبع: <a href="https://www.morganlewis.com/pubs/2026/08/new-california-ai-disclosure-rules-become-operative" target="_blank" rel="noopener">Morgan Lewis</a> · ۳ اوت ۲۰۲۶; <a href="https://www.uniladtech.com/news/new-laws-take-effect-us-ai-technology-148668-20261231" target="_blank" rel="noopener">UNILAD Tech</a> · ۳۱ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">۰۶</span><span class="pill ai">هوش مصنوعی · مدل‌های باز</span></div>
+      <h3>شرکت River AI مدل River-1-Base با ۲٫۶۶ تریلیون پارامتر و وزن‌های باز را منتشر کرد؛ ساختهٔ یک تیم چهارنفره</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>شرکت River AI، به بنیان‌گذاری Igor Babuschkin از هم‌بنیان‌گذاران xAI، در ۳۱ دسامبر River-1-Base را منتشر کرد: یک مدل پایهٔ mixture-of-experts با ۲٫۶۶ تریلیون پارامتر که ۵۲٫۸ میلیارد آن برای هر توکن فعال است، با پنجرهٔ زمینهٔ یک میلیون توکنی. این مدل با حدود ۱۵٫۴ تریلیون توکن روی ۲٬۳۰۴ پردازندهٔ Nvidia GB300 و با هزینهٔ تخمینی ۶ تا ۷٫۵ میلیون دلار، به دست چهار نفر در حدود ۶۰ روز آموزش دیده است. وزن‌ها در Hugging Face با مجوزی منتشر شده که استفادهٔ تجاری و تقطیر را مجاز می‌داند، اما نام مدل‌های مشتق باید «River» را داشته باشد.</p>
+      <p><span class="label">چرا مهم است</span>اگر ارقام هزینه درست باشند، مدل‌های پایهٔ باز بسیار بزرگ در دسترس تیم‌های کوچک و دانشگاه‌ها قرار می‌گیرند و این تغییر می‌دهد چه کسانی می‌توانند سامانه‌های هم‌ردهٔ مرز دانش را مطالعه و سازگار کنند.</p>
+      <p class="caveat">توجه: همهٔ نتایج محک‌ها (مثلاً ۵۹٫۹٪ در SWE-bench Verified در برابر ۴۴٫۴٪ برای DeepSeek-V4 Pro Base) گزارش خود River است و هنوز به‌طور مستقل بررسی نشده است.</p>
+      <p class="source">منبع: <a href="https://river.ai/river-1-base" target="_blank" rel="noopener">River AI</a> · ۳۱ دسامبر ۲۰۲۶; <a href="https://www.unite.ai/river-ai-says-four-person-team-built-river-1-base-in-roughly-60-days/" target="_blank" rel="noopener">Unite.AI</a> · ۳۱ دسامبر ۲۰۲۶</p>
+    </li>
+    <li class="card ai">
+      <div class="card-top"><span class="icon-tile"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span class="num">۰۷</span><span class="pill ai">هوش مصنوعی · پژوهش</span></div>
+      <h3>OpenAI پنجاه‌وپنج مقالهٔ ساختهٔ هوش مصنوعی با ادعاهایی دربارهٔ سانسور کیهانی، Navier-Stokes و فرضیهٔ Riemann منتشر کرد</h3>
+      <p><span class="label">چه اتفاقی افتاد</span>OpenAI در ۳۱ دسامبر ۵۵ مقاله به مخزن عمومی «math» خود در GitHub افزود. این مقاله‌ها ادعا می‌کنند هر دو حدس سانسور کیهانی Roger Penrose می‌توانند نادرست باشند، معادلات سه‌بعدی Navier-Stokes بدون نیروی خارجی در هر گرانروی می‌توانند در زمان محدود منفجر شوند، و نتایجی به‌سوی فرضیهٔ بزرگ Riemann و هم‌سانی Langlands برای گروه‌های خطی عام به دست آمده است. خود مخزن می‌گوید برخی نتایج صوری‌سازی نشده‌اند و ممکن است خطا داشته باشند.</p>
+      <p><span class="label">چرا مهم است</span>در کنار اثبات ناشناس Lean در خلاصهٔ ۳۱ دسامبر، این نشان می‌دهد آزمایشگاه‌های هوش مصنوعی اکنون سریع‌تر از توان داوری همتا منتشر می‌کنند و این بر شیوهٔ ثبت، راستی‌آزمایی و اعتباردهی نتایج علمی فشار می‌آورد.</p>
+      <p class="caveat">توجه: هیچ‌یک از این ادعاها را ریاضی‌دانان یا فیزیک‌دانان مستقل تأیید نکرده‌اند.</p>
+      <p class="source">منبع: <a href="https://github.com/openai/math/blob/main/history.md#december-31-2026" target="_blank" rel="noopener">OpenAI math repository (changelog)</a> · ۳۱ دسامبر ۲۰۲۶; <a href="https://interestingengineering.com/ai-robotics/openai-55-papers-cosmic-censorship-navier-stokes-mathematics" target="_blank" rel="noopener">Interesting Engineering</a> · ۳۱ دسامبر ۲۰۲۶</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>ارزش دنبال کردن</h2>
+  <ul class="watch">
+    <li><strong>قانون EU Data Act: جابه‌جایی رایگان میان سرویس‌های ابری از ۱۲ ژانویه</strong>از ۱۲ ژانویهٔ ۲۰۲۷، ارائه‌دهندگان ابری در اتحادیهٔ اروپا دیگر نمی‌توانند برای انتقال مشتری به ارائه‌دهندهٔ دیگر هزینهٔ جابه‌جایی یا خروج داده بگیرند؛ هزینه‌های عادی خدمات همچنان پابرجاست. <a href="https://captaincompliance.com/education/january-2027-eu-digital-deadlines-data-act-cloud-switching-dsa/" target="_blank" rel="noopener">Captain Compliance</a> · ۲۷ دسامبر ۲۰۲۶</li>
+    <li><strong>نخستین تعهدهای ChatGPT به‌عنوان موتور جست‌وجوی بسیار بزرگ در DSA</strong>ChatGPT که در ماه اوت چنین نامیده شد، باید تا ژانویهٔ ۲۰۲۷ تعهدهای اضافی قانون Digital Services Act را اجرا کند: ارزیابی ریسک، ممیزی مستقل سالانه و دسترسی پژوهشگران تأییدشده به داده. تاریخ دقیق اعلام نشده است. <a href="https://captaincompliance.com/education/january-2027-eu-digital-deadlines-data-act-cloud-switching-dsa/" target="_blank" rel="noopener">Captain Compliance</a> · ۲۷ دسامبر ۲۰۲۶</li>
+    <li><strong>طرح Virginia برای محدود کردن توان محاسباتی هوش مصنوعی خطرناک</strong>فرماندار Spanberger اختیار محدود کردن توان محاسباتی مدل‌های خطرناک هوش مصنوعی در شرایط اضطراری را، با جریمهٔ روزانه تا یک میلیون دلار، می‌خواهد؛ مجلس ایالتی هنوز آن را تصویب نکرده است. <a href="https://virginiamercury.com/2026/12/31/spanberger-cites-cyberattacks-at-2-more-state-agencies-declares-emergency-over-escalating-digital-threats-in-virginia/" target="_blank" rel="noopener">Virginia Mercury</a> · ۳۱ دسامبر ۲۰۲۶</li>
+  </ul>
+</section>
+
+<section>
+  <h2>سه ویدیوی برتر</h2>
+  <p class="note">ویدیویی دربارهٔ Claude Desktop از سه ماه گذشته پیدا نکردیم که بتوانیم تأییدش کنیم، پس ویدیوی دومی دربارهٔ عامل‌های هوش مصنوعی جای آن را گرفته است. امروز YouTube بررسی مستقیم را مسدود کرد؛ تاریخ‌ها و بازدیدها تا جای ممکن از صفحه‌های دیگر آمده‌اند و هر چه را نتوانستیم بررسی کنیم «تأیید نشده» نوشته‌ایم.</p>
+  <ol class="cards">
+    <li class="card video">
+      <div class="card-top"><span class="num">V1</span><span class="pill video">ویرایش ویدیو با Claude</span></div>
+      <h3>Claude Code Can Now Automate Your Videos (Remotion + Opus 5.5)</h3>
+      <div class="facts"><span><b>کانال:</b> Roboverse</span><span><b>تاریخ انتشار:</b> ۱ اکتبر ۲۰۲۶</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>آموزشی دربارهٔ Claude Code با Opus 5.5 و افزونهٔ Remotion که درخواست‌های ساده را بدون نوشتن کد به موشن‌گرافیک و فایل نهایی MP4 تبدیل می‌کند. در آن زیرنویس‌های معرفی پادکست، نمودارهای متحرک، یک آگهی ۳۰ ثانیه‌ای برای اپ، یک ویدیوی توضیحی هوش مصنوعی و یک تیتراژ ۶۰ ثانیه‌ای ساخته می‌شود.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>کارهای کوچک و تکرارپذیر زیادی در تولید ویدیو را نشان می‌دهد که Claude می‌تواند خودکار کند؛ نقطهٔ شروع واقع‌بینانه‌ای برای تهیهٔ محتوای آموزشی است.</p>
+      <button type="button" class="yt" data-id="6_rCyryA6hg" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/6_rCyryA6hg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=6_rCyryA6hg" target="_blank" rel="noopener">تماشا در YouTube</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V2</span><span class="pill video">ساخت عامل‌های هوش مصنوعی با Claude</span></div>
+      <h3>Claude Just Revealed How They ACTUALLY Use Opus 5.6</h3>
+      <div class="facts"><span><b>کانال:</b> Nate Herk</span><span><b>تاریخ انتشار:</b> حدود ۲۸ دسامبر ۲۰۲۶ (تاریخ یک صفحهٔ خلاصه؛ تاریخ بارگذاری تأیید نشده)</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>Nate Herk توصیه‌های Anthropic برای نوشتن درخواست برای Opus 5.6 را مرور می‌کند و یک روز آزمایش خودش با عامل‌ها در Claude Code را به آن می‌افزاید. پیشنهادهای او: هدف و شاهدی را که می‌خواهید برگردد بگویید، نمونه نشان دهید، تعداد دورهای بازبینی را محدود کنید، با سطح تلاش متوسط شروع کنید و از مدل بپرسید چه چیزی را نتوانسته بررسی کند.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>راهنمای رسمی تازه را به تنظیمات مشخص برای کار با عامل‌ها تبدیل می‌کند، از کانالی که بر ساخت عامل‌ها تمرکز دارد.</p>
+      <button type="button" class="yt" data-id="4dgCIiKzS8Q" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/4dgCIiKzS8Q/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=4dgCIiKzS8Q" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://openclawdatabase.com/news/videos/2026-12-28-opus-5-6-prompting-goals-proof-fresh-critic/" target="_blank" rel="noopener">خلاصهٔ ویدیو</a></p>
+    </li>
+    <li class="card video">
+      <div class="card-top"><span class="num">V3</span><span class="pill video">ساخت عامل‌های هوش مصنوعی با Claude (به‌جای Claude Desktop)</span></div>
+      <h3>Claude Managed Agents for Amazon Bedrock: What's New and Who It's For (Public Preview, AI Update)</h3>
+      <div class="facts"><span><b>کانال:</b> تأیید نشده</span><span><b>تاریخ انتشار:</b> پس از ۲ دسامبر ۲۰۲۶، روز آغاز پیش‌نمایش (تاریخ دقیق تأیید نشده)</span><span><b>بازدید:</b> تأیید نشده</span></div>
+      <p><span class="label">دربارهٔ چیست</span>مروری بر پیش‌نمایش عمومی Claude Managed Agents در Amazon Bedrock که به مشتریان AWS اجازه می‌دهد عامل‌های Claude را در چارچوب حکمرانی AWS خودشان بسازند و اجرا کنند. ابزارها در sandboxهایی در حساب خود مشتری اجرا می‌شوند و عامل‌ها می‌توانند از فایل‌های S3 و ابزارهای MCP استفاده کنند.</p>
+      <p><span class="label">چرا ارزش دیدن دارد</span>توضیح می‌دهد عامل‌های میزبانی‌شدهٔ Claude برای سازمان‌هایی که باید داده و کنترل‌ها را در ابر خودشان نگه دارند، کجا به کار می‌آیند.</p>
+      <button type="button" class="yt" data-id="qu-TBHvJXX0" aria-label="پخش ویدیو"><img src="https://i.ytimg.com/vi/qu-TBHvJXX0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"></span></button>
+      <p class="source"><a href="https://www.youtube.com/watch?v=qu-TBHvJXX0" target="_blank" rel="noopener">تماشا در YouTube</a> · <a href="https://claude.com/blog/claude-managed-agents-for-amazon-bedrock" target="_blank" rel="noopener">اطلاعیهٔ رسمی</a></p>
+    </li>
+  </ol>
+</section>
+
+<footer>گردآوری‌شده با جست‌وجوی وب در ۱ ژانویهٔ ۲۰۲۷. خلاصه‌ها با کلمات خود عامل نوشته شده‌اند؛ برای گزارش کامل روی پیوندها کلیک کنید.</footer>
+</div>
+
+
+
+</div>
+<script>
+(function () {
+  var en = document.getElementById("content-en");
+  var fa = document.getElementById("content-fa");
+  var bEn = document.getElementById("btn-en");
+  var bFa = document.getElementById("btn-fa");
+  function show(lang) {
+    var isFa = lang === "fa";
+    en.hidden = isFa;
+    fa.hidden = !isFa;
+    bEn.setAttribute("aria-pressed", String(!isFa));
+    bFa.setAttribute("aria-pressed", String(isFa));
+    document.documentElement.lang = isFa ? "fa" : "en";
+    try { localStorage.setItem("digest-lang", lang); } catch (e) {}
+  }
+  bEn.addEventListener("click", function () { show("en"); });
+  bFa.addEventListener("click", function () { show("fa"); });
+  var saved = null;
+  try { saved = localStorage.getItem("digest-lang"); } catch (e) {}
+  show(saved === "en" ? "en" : "fa");
+})();
+
+(function () {
+  document.querySelectorAll("button.yt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.className = "yt-frame";
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+      f.title = b.getAttribute("aria-label");
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+})();
+
+(function () {
+  var hues = [215, 160, 280, 25, 340, 195, 95];
+  var d = document.body.getAttribute("data-date") || "";
+  var t = Date.parse(d + "T00:00:00Z");
+  var day = isNaN(t) ? 0 : Math.floor(t / 86400000);
+  document.documentElement.style.setProperty("--h", hues[day % hues.length]);
+  var seed = day * 2654435761 >>> 0;
+  function rnd() { seed = (seed + 0x6D2B79F5) >>> 0; var x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }
+  var c = document.getElementById("hero-art");
+  if (!c || !c.getContext) return;
+  function draw() {
+    var s0 = day * 2654435761 >>> 0; seed = s0;
+    var r = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+    c.width = w * r; c.height = h * r;
+    var g = c.getContext("2d"); g.scale(r, r); g.clearRect(0, 0, w, h);
+    for (var i = 0; i < 16; i++) {
+      g.beginPath(); g.arc(rnd() * w, rnd() * h, 10 + rnd() * 70, 0, Math.PI * 2);
+      g.fillStyle = "rgba(255,255,255," + (0.04 + rnd() * 0.12) + ")"; g.fill();
+    }
+    for (var k = 0; k < 7; k++) {
+      var amp = 8 + rnd() * 28, freq = 0.004 + rnd() * 0.012, ph = rnd() * 6.3, y0 = h * (0.15 + rnd() * 0.7);
+      g.beginPath();
+      for (var x = 0; x <= w; x += 4) { var y = y0 + Math.sin(x * freq + ph) * amp + Math.sin(x * freq * 2.3 + ph) * amp * 0.3; if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+      g.strokeStyle = "rgba(255,255,255," + (0.18 + rnd() * 0.3) + ")"; g.lineWidth = 1 + rnd() * 2; g.stroke();
+    }
+  }
+  draw();
+  var to; window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(draw, 150); });
+})();
+</script>
+</body>
+</html>
